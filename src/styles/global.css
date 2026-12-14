@@ -132,6 +132,19 @@ li { margin-bottom: 0.35em; }
   .header-inner { position: relative; }
 }
 
+/* ---------- Property preview nav (affiliate / education apps) ---------- */
+.property-nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; min-width: 0; }
+.property-nav a {
+  text-decoration: none; font-weight: 600; font-size: 0.98rem;
+  padding: 0.55rem 0.8rem; min-height: 44px; display: inline-flex; align-items: center;
+  border-bottom: 2px solid transparent;
+}
+.property-nav a:hover { border-bottom-color: var(--amber); }
+@media (max-width: 60em) {
+  .header-inner { flex-wrap: wrap; }
+  .property-nav { margin-left: auto; justify-content: flex-end; }
+}
+
 /* ---------- Buttons / actions ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;

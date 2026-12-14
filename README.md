@@ -5,7 +5,9 @@ No Tailwind, no React — one stylesheet, inline progressive-enhancement scripts
 
 This build covers **Phase 0 + 1 + the City Money Index (Phase 2)** of the site
 build brief (`1_4970118017284311411.md` in the owner's Downloads). The affiliate
-and education subdomains are Phase 3/4 and are linked from the footer only.
+and education subdomains are Phase 3/4: local preview apps live in
+`apps/affiliate` and `apps/education`, and the main footer links to them in dev.
+Neither subdomain has DNS yet, and both preview apps are `noindex` until launch.
 
 ## Run locally
 
@@ -13,7 +15,11 @@ and education subdomains are Phase 3/4 and are linked from the footer only.
 cd ~/wheelsapart
 npm install
 npm run dev        # http://127.0.0.1:4321
+npm run dev:affiliate   # http://127.0.0.1:4323 (local property preview)
+npm run dev:education   # http://127.0.0.1:4324 (local property preview)
 npm run build      # -> dist/
+npm run build:affiliate # -> apps/affiliate/dist/
+npm run build:education # -> apps/education/dist/
 npm run preview    # preview the production build
 ```
 

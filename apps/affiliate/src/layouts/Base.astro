@@ -1,0 +1,126 @@
+---
+import '../../../../src/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  preview?: boolean;
+}
+
+const { title, description, path = '/', preview = true } = Astro.props;
+const isLocal = import.meta.env.DEV;
+const mainUrl = isLocal ? 'http://127.0.0.1:4321/' : 'https://wheelsapart.com/';
+const siblingUrl = isLocal ? 'http://127.0.0.1:4324/' : 'https://education.wheelsapart.com/';
+
+const fontUrl =
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fontUrl} rel="stylesheet" />
+    <script is:inline>
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-motion');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <span class="header-route" aria-hidden="true"></span>
+      <div class="wrap header-inner">
+        <a class="logo" href="/" aria-label="Wheels Apart Picks — home">
+          <span class="logo-text">Wheels Apart Picks<small>AFFILIATE.WHEELSAPART.COM</small></span>
+        </a>
+        <nav class="property-nav" aria-label="Wheels Apart properties">
+          <a href={mainUrl}>Main site</a>
+          <a href={siblingUrl}>Education</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap footer-top">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>Wheels Apart Picks</h3>
+            <p>Dated product picks with the test, the price source and the downside stated plainly.</p>
+            <p class="mono small">Your tax money. Your city. Real answers.</p>
+          </div>
+          <nav aria-label="Wheels Apart properties">
+            <h3>The three doors</h3>
+            <a class="prop-card" href={mainUrl}>
+              <strong>wheelsapart.com</strong>
+              <span>Consultancy — websites, workflows and document search.</span>
+            </a>
+            <a class="prop-card" href="/">
+              <strong>affiliate.wheelsapart.com</strong>
+              <span>Dated, honest product picks. You are here.</span>
+            </a>
+            <a class="prop-card" href={siblingUrl}>
+              <strong>education.wheelsapart.com</strong>
+              <span>Free tracks and lesson notes.</span>
+            </a>
+          </nav>
+          <nav aria-label="Main site">
+            <h3>Main site</h3>
+            <ul class="footer-links">
+              <li><a href={`${mainUrl}services`}>Services</a></li>
+              <li><a href={`${mainUrl}work`}>Work</a></li>
+              <li><a href={`${mainUrl}pricing`}>Pricing</a></li>
+              <li><a href={`${mainUrl}legal/affiliate-disclosure`}>Affiliate disclosure</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2026 Wheels Apart</span>
+        <span>Every pick carries a source and a date, or it does not appear.</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      var header = document.querySelector('.site-header');
+      if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+      if (document.documentElement.classList.contains('js-motion')) {
+        var revealEls = document.querySelectorAll('[data-reveal]');
+        var byParent = new Map();
+        revealEls.forEach(function (el) {
+          var p = el.parentElement;
+          var n = (byParent.get(p) || 0) + 1;
+          byParent.set(p, n);
+          el.style.setProperty('--rd', Math.min((n - 1) * 70, 210) + 'ms');
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+    </script>
+  </body>
+</html>

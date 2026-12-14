@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/products.json';
+
+interface Product {
+  name: string;
+  href: string;
+  lastChecked: string;
+  price: string;
+  priceSource: string;
+  bestFor: string;
+  notFor: string;
+  note: string;
+}
+
+const products = (data.products ?? []) as Product[];
+const isLocal = import.meta.env.DEV;
+const mainUrl = isLocal ? 'http://127.0.0.1:4321/' : 'https://wheelsapart.com/';
+const siblingUrl = isLocal ? 'http://127.0.0.1:4324/' : 'https://education.wheelsapart.com/';
+
+const standard = [
+  {
+    t: 'Test first',
+    d: 'A pick appears only after it passes the stated test criteria. A good commission does not rescue a failed test.',
+  },
+  {
+    t: 'Date every price',
+    d: 'Each pick shows when the price was checked and where. Prices move; the page says when it last looked.',
+  },
+  {
+    t: 'Name who it is not for',
+    d: 'Every recommendation states the buyer, the job and the person who should choose something else.',
+  },
+  {
+    t: 'Show the downside',
+    d: 'The awkward limitation goes beside the headline benefit, not in a footnote after the buy button.',
+  },
+  {
+    t: 'Mark every affiliate link',
+    d: 'Links use rel="sponsored nofollow noopener", with the disclosure line before the first link on the page.',
+  },
+  {
+    t: 'No ranking for money',
+    d: 'Commission never buys a place in the list. If a product fails the criteria, it stays out.',
+  },
+];
+
+const fields = [
+  ['Last checked', 'The date the product and price were last verified', 'Required before publish'],
+  ['Price', 'What it cost or was listed at, in Indian formatting', 'Required before publish'],
+  ['Price source', 'The seller page or listing checked on that date', 'Required before publish'],
+  ['Best for', 'The person and job the pick actually fits', 'Required before publish'],
+  ['Not for', 'The person who should not buy this one', 'Required before publish'],
+  ['Disclosure', 'Which links pay a commission, stated before the first link', 'Required before publish'],
+];
+---
+<Base
+  title="Wheels Apart Picks: dated product picks | Wheels Apart"
+  description="Dated product picks with the test criteria, price source, downside and commission disclosure stated plainly. Local preview — no picks published yet."
+  path="/"
+  preview={true}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Local preview · Not launched yet</p>
+      <h1>Dated picks. Plain reasons.</h1>
+      <p class="lede">A separate Wheels Apart property for products worth recommending — with the date checked, the price source, the downside and the commission disclosure on the page.</p>
+      <div class="analytics-note" role="note" style="margin-top:1.5rem">
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>No picks yet.</strong> This is the local build before launch. There are no products listed and no affiliate links on this page.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#standard">See the pick standard</a>
+        <a class="btn btn-ghost" href={`${mainUrl}legal/affiliate-disclosure`}>Read the disclosure</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0" aria-labelledby="standard-h">
+    <div class="wrap">
+      <p class="kicker">The rule before the list</p>
+      <h2 id="standard-h">What every pick has to show</h2>
+      <div class="subtopics">
+        {standard.map((x) => (
+          <div class="subtopic" data-reveal>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 style="margin-top:3rem">What one pick page will show</h2>
+      <div class="table-wrap" data-reveal>
+        <table class="data">
+          <caption>Required fields for every pick</caption>
+          <thead>
+            <tr><th scope="col">Field</th><th scope="col">On the page</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            {fields.map((f) => (
+              <tr><th scope="row">{f[0]}</th><td>{f[1]}</td><td>{f[2]}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="picks-h">
+    <div class="wrap">
+      <p class="kicker">The radar</p>
+      <h2 id="picks-h">Picks</h2>
+      {products.length > 0 ? (
+        <div>
+          {products.map((p) => (
+            <a class="svc-row" href={p.href} rel="sponsored nofollow noopener" target="_blank" data-reveal>
+              <span class="svc-idx">{p.lastChecked}</span>
+              <span>
+                <h3>{p.name}</h3>
+                <span class="svc-one">{p.note}</span>
+              </span>
+              <span class="svc-get"><strong>{p.price}</strong>Checked at {p.priceSource}. Best for: {p.bestFor}. Not for: {p.notFor}.</span>
+              <span class="svc-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="callout" data-reveal>
+          <p>No products are listed yet. The first pick appears only when <span class="mono">src/data/products.json</span> has a real entry with a test note, a checked date, a price source and a “not for” line. An empty list is better than filler.</p>
+        </div>
+      )}
+      <div class="actions">
+        <a class="btn btn-ghost" href={`${mainUrl}legal/affiliate-disclosure`}>Affiliate disclosure</a>
+        <a class="btn btn-ghost" href={siblingUrl}>Education preview</a>
+      </div>
+    </div>
+  </section>
+</Base>

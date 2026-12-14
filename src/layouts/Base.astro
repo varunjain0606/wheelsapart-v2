@@ -29,6 +29,13 @@ const isActive = (href: string) => {
 const fontUrl =
   'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap' +
   (hindi ? '&family=Mukta:wght@500;700&display=swap' : '');
+
+// Sibling properties are separate local apps before launch. In dev the footer points at
+// those previews; in production it points at the future subdomains.
+const affiliateUrl = import.meta.env.DEV ? 'http://127.0.0.1:4323/' : 'https://affiliate.wheelsapart.com';
+const educationUrl = import.meta.env.DEV ? 'http://127.0.0.1:4324/' : 'https://education.wheelsapart.com';
+const affiliateState = import.meta.env.DEV ? 'Local preview — dated, honest product picks.' : 'Coming soon — dated, honest product picks.';
+const educationState = import.meta.env.DEV ? 'Local preview — free tracks and lesson notes.' : 'Coming soon — free tracks and lesson notes.';
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -107,13 +114,13 @@ const fontUrl =
               <strong>wheelsapart.com</strong>
               <span>Consultancy — this site. You are here.</span>
             </a>
-            <a class="prop-card" href="https://affiliate.wheelsapart.com" rel="noopener">
+            <a class="prop-card" href={affiliateUrl} rel="noopener">
               <strong>affiliate.wheelsapart.com</strong>
-              <span>Dated, honest product picks.</span>
+              <span>{affiliateState}</span>
             </a>
-            <a class="prop-card" href="https://education.wheelsapart.com" rel="noopener">
+            <a class="prop-card" href={educationUrl} rel="noopener">
               <strong>education.wheelsapart.com</strong>
-              <span>Free tracks and lesson notes.</span>
+              <span>{educationState}</span>
             </a>
           </nav>
           <nav aria-label="Legal and elsewhere">

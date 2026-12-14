@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/tracks.json';
+
+const isLocal = import.meta.env.DEV;
+const mainUrl = isLocal ? 'http://127.0.0.1:4321/' : 'https://wheelsapart.com/';
+const siblingUrl = isLocal ? 'http://127.0.0.1:4323/' : 'https://affiliate.wheelsapart.com/';
+
+const standard = [
+  {
+    t: 'One lesson, one job',
+    d: 'Each lesson teaches one decision or one working method. No forty-video course hiding three useful minutes.',
+  },
+  {
+    t: 'Worked example first',
+    d: 'The example comes before the theory, so you can see what “good” looks like on real material.',
+  },
+  {
+    t: 'Source and date on figures',
+    d: 'Numbers carry where they came from and when they were checked. If a figure could not be found, the lesson says so.',
+  },
+  {
+    t: 'Mistakes stay visible',
+    d: 'Failed attempts and dead ends are part of the lesson. They are labelled, not quietly edited out.',
+  },
+  {
+    t: 'Free basics stay free',
+    d: 'The concepts needed to judge the work are not paywalled. Paid help is for doing the work, not for hiding the method.',
+  },
+  {
+    t: 'Dated when checked',
+    d: 'Tools change. A lesson says when it was last checked against the current version.',
+  },
+];
+
+const steps = [
+  {
+    num: 'Step 01',
+    title: 'Start from real work',
+    body: 'Lessons come from sites, tests and workflows that already exist — not from a syllabus written before the work happened.',
+  },
+  {
+    num: 'Step 02',
+    title: 'Read the worked example',
+    body: 'See the input, the output and the point where the first attempt went wrong.',
+  },
+  {
+    num: 'Step 03',
+    title: 'Check it on your own material',
+    body: 'Apply the same test to one document, page or workflow of yours before trusting the method.',
+  },
+];
+---
+<Base
+  title="Wheels Apart Learn: free tracks and lesson notes | Wheels Apart"
+  description="Free tracks and lesson notes from work done in public: worked examples, visible mistakes, sources and dates. Local preview — no separate track published yet."
+  path="/"
+  preview={true}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Local preview · Not launched yet</p>
+      <h1>Free tracks and lesson notes.</h1>
+      <p class="lede">Short lessons from work done in public — a worked example, the mistake in the middle, and the test that settled it. No course pitch.</p>
+      <div class="analytics-note" role="note" style="margin-top:1.5rem">
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>Local preview only.</strong> The lessons below currently live on the main site. This property becomes their home at launch; nothing new is locked behind it today.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#available">Start with what exists</a>
+        <a class="btn btn-ghost" href={`${mainUrl}notes`}>Read the notes now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0" aria-labelledby="standard-h">
+    <div class="wrap">
+      <p class="kicker">How a lesson is built</p>
+      <h2 id="standard-h">The standard every track follows</h2>
+      <div class="subtopics">
+        {standard.map((x) => (
+          <div class="subtopic" data-reveal>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="steps">
+        {steps.map((s) => (
+          <div class="step" data-reveal>
+            <p class="step-num">{s.num}</p>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="available-h">
+    <div class="wrap">
+      <p class="kicker">Available now, on the main site</p>
+      <h2 id="available-h">Start here</h2>
+      {data.tracks.map((t) => (
+        <a class="svc-row" href={`${mainUrl}${t.path.replace(/^\//, '')}`} data-reveal>
+          <span class="svc-idx">{t.dateLabel}</span>
+          <span>
+            <h3>{t.title}</h3>
+            <span class="svc-one">{t.summary}</span>
+          </span>
+          <span class="svc-get"><strong>{t.kind}</strong>{t.status}</span>
+          <span class="svc-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <div class="callout" style="margin-top:2rem" data-reveal>
+        <p>No track is listed here until its lessons exist. The first track will be assembled from notes already published on the main site, then moved here with its dates and sources intact.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href={`${mainUrl}channel`}>Watch the channel</a>
+        <a class="btn btn-ghost" href={siblingUrl}>Picks preview</a>
+      </div>
+    </div>
+  </section>
+</Base>

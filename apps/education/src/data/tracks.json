@@ -1,0 +1,20 @@
+{
+  "tracks": [
+    {
+      "title": "10 of 10: preparation beat the search engine",
+      "kind": "Lesson note",
+      "dateLabel": "2026",
+      "status": "Available on the main site",
+      "summary": "What changed a document-search test from fluent wrong answers to answers with the correct cited page.",
+      "path": "/notes/reranking-lesson"
+    },
+    {
+      "title": "All notes",
+      "kind": "Index",
+      "dateLabel": "Published as written",
+      "status": "Available on the main site",
+      "summary": "The existing Wheels Apart notes, including the reranking lesson and the work behind the document-search service.",
+      "path": "/notes"
+    }
+  ]
+}

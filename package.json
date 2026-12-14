@@ -5,8 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "dev:affiliate": "astro dev --root apps/affiliate --host 127.0.0.1 --port 4323",
+    "dev:education": "astro dev --root apps/education --host 127.0.0.1 --port 4324",
     "build": "astro build",
-    "preview": "astro preview --host 127.0.0.1 --port 4322"
+    "build:affiliate": "astro build --root apps/affiliate",
+    "build:education": "astro build --root apps/education",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "preview:affiliate": "astro preview --root apps/affiliate --host 127.0.0.1 --port 4323",
+    "preview:education": "astro preview --root apps/education --host 127.0.0.1 --port 4324"
   },
   "dependencies": {
     "astro": "^5.13.5"
