@@ -1,0 +1,37 @@
+---
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import services from '../../data/services.json';
+---
+<ServiceDetail
+  title="Website design & build for Indian SMEs | Wheels Apart"
+  description="Static, accessible, content-driven websites that load fast on mobile data. ₹75,000–₹2,50,000 bands, 3–5 week timelines, no plugin pile-up."
+  path="/services/websites"
+  h1="Websites"
+  lede="A site your customers can read on a phone, on mobile data, in one visit — prices, contact, and proof included."
+  problemTitle="“Our website is a PDF with a domain name.”"
+  problem={[
+    'Most SME sites fail in three places: the phone number is an image, the price list is a 9 MB PDF, and the contact form goes nowhere.',
+    'Your buyer reads on a phone, often on mobile data. If the page is slow, they are gone before the headline loads.',
+    'You do not need a redesign agency. You need the right words, real numbers, and a page that respects the reader’s connection.',
+  ]}
+  subtopics={services.websites.subtopics}
+  price="₹75,000 – ₹2,50,000"
+  priceNote="Hosting at cost; domain yours"
+  timeline="3 – 5 weeks"
+  need={[
+    'One person who can answer questions for one hour a week.',
+    'Real photographs of your premises or work — a phone is enough.',
+    'Your prices in text, even as a range. “Call for price” is allowed where it is true.',
+    'Access to the domain registrar account, in your name.',
+  ]}
+  notDo={[
+    'It will not be WordPress with eleven plugins and a prayer.',
+    'It will not include a shopping cart in version one. We add commerce only when orders justify it.',
+    'It will not guarantee Google rankings. It will be structured so ranking is possible.',
+  ]}
+  proof={[
+    { href: 'https://www.transitionventurecapital.com/', label: 'Transition Venture Capital (live)', note: 'A venture fund site — dark hero, soft staggered reveals, scroll-depth. Open it and scroll slowly.' },
+    { href: 'https://limitlessfoundation.org/', label: 'Limitless Foundation (live)', note: 'A nonprofit site built in 2026 — technical-drawing grid, drawn hero lines, count-up numbers, accessible forms.' },
+    { href: '/work/this-website', label: 'This website, as a case study', note: 'Built to the same budgets it promises you. Read the constraints.' },
+  ]}
+/>

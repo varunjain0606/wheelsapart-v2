@@ -1,0 +1,66 @@
+{
+  "docs": [
+    { "name": "Sharma Industries — Price List 2026", "kind": "Scanned PDF", "detail": "Sample pages 7, 9 and 14" },
+    { "name": "orders-2026.xlsx", "kind": "Spreadsheet", "detail": "Sheet: Orders and Dealerwise" },
+    { "name": "Stock database", "kind": "Database table", "detail": "Table: SKUs, counted 9 Dec 2026" }
+  ],
+  "questions": [
+    "What is the price of the 24-piece stainless steel dinner set?",
+    "What GST applies to pressure cookers?",
+    "How long does dispatch take after an order is confirmed?",
+    "Which SKUs are below reorder level?",
+    "How many of the March 2026 orders were repeat orders?",
+    "Who was the top dealer in March 2026?"
+  ],
+  "chunks": [
+    {
+      "id": "price-dinner-set",
+      "doc": "Sharma Industries — Price List 2026",
+      "loc": "p. 7",
+      "kind": "Scanned PDF",
+      "text": "24-piece stainless steel dinner set (6 plates, 6 bowls, 6 glasses, 6 spoons) — ₹4,850 per set. GST 12% extra. Prices are ex-works Surat and valid to 31 March 2026. Dinner sets are packed six sets per carton."
+    },
+    {
+      "id": "price-cookers",
+      "doc": "Sharma Industries — Price List 2026",
+      "loc": "p. 9",
+      "kind": "Scanned PDF",
+      "text": "Aluminium pressure cooker, 5 litre — ₹1,275. Pressure cooker, 7 litre — ₹1,640. GST 12% extra on all pressure cookers. Cookers carry a 2-year warranty on the whistle assembly."
+    },
+    {
+      "id": "dispatch",
+      "doc": "Sharma Industries — Price List 2026",
+      "loc": "p. 14",
+      "kind": "Scanned PDF",
+      "text": "Orders confirmed before 2 pm are dispatched within 3 working days. Orders confirmed after 2 pm are dispatched within 5 working days. Transport is charged at actuals and shown separately on the invoice."
+    },
+    {
+      "id": "orders-march",
+      "doc": "orders-2026.xlsx",
+      "loc": "Sheet: Orders",
+      "kind": "Spreadsheet",
+      "text": "March 2026: 48 orders in total, of which 31 were repeat orders from existing dealers and 17 were first orders from new dealers. Repeat order share in March was 65 percent."
+    },
+    {
+      "id": "dealer-top",
+      "doc": "orders-2026.xlsx",
+      "loc": "Sheet: Dealerwise",
+      "kind": "Spreadsheet",
+      "text": "Top dealer by March 2026 volume was Gupta Traders, Indore, with 14 orders. Second was Meena Crockery, Jaipur, with 9 orders. Dealerwise counts cover confirmed orders only."
+    },
+    {
+      "id": "stock-reorder",
+      "doc": "Stock database",
+      "loc": "Table: SKUs",
+      "kind": "Database table",
+      "text": "Below reorder level of 10 units: SKU SS-118 dinner set base has 6 units left, SKU AL-204 5-litre cooker has 4 units left, and SKU PL-330 serving tray has 2 units left. Reorder level for all SKUs is 10 units."
+    },
+    {
+      "id": "stock-count",
+      "doc": "Stock database",
+      "loc": "Table: SKUs",
+      "kind": "Database table",
+      "text": "Warehouse stock is counted every Monday. Last count on 9 Dec 2026 found 312 units across 46 SKUs. The count sheet is signed by the store keeper before the database is updated."
+    }
+  ]
+}

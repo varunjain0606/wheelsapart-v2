@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import liveSites from '../../data/live-sites.json';
+
+const cases = [
+  {
+    href: '/work/rag-poc',
+    num: '10 / 10',
+    title: 'Document search over a scanned price list',
+    note: 'A scanned 40-page price list, a spreadsheet and a database table in one index. Every test answer carried the correct cited page.',
+    date: '2026',
+    tag: 'Chat with your own data',
+  },
+  {
+    href: '/work/youtube-automation',
+    num: '1 pipeline',
+    title: 'YouTube upload automation',
+    note: 'One recording becomes title, description, thumbnail set and schedule — the weekly channel run without manual copy-paste.',
+    date: '2026, in weekly use',
+    tag: 'AI workflows',
+  },
+  {
+    href: '/work/this-website',
+    num: '90 KB',
+    title: 'This website',
+    note: 'The site you are reading, built to the budgets it sells: static HTML, fluid type, no framework JavaScript by default.',
+    date: '2026',
+    tag: 'Websites',
+  },
+];
+---
+<Base
+  title="Work: three real projects, dated | Wheels Apart"
+  description="No client logos — there are none yet. Three dated
+projects with numbers: a cited document-search proof of concept at 10 of 10, a YouTube upload pipeline, and this site."
+  path="/work"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Work with numbers on it</h1>
+      <p class="lede">There are no client logos on this site, because there are no clients yet. What exists is below: three things built, tested, and dated — plus two recent website builds, linked live.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      {cases.map((c) => (
+        <a class="svc-row" href={c.href} data-reveal>
+          <span class="svc-idx">{c.num}</span>
+          <span>
+            <h3>{c.title}</h3>
+            <span class="svc-one">{c.note}</span>
+          </span>
+          <span class="svc-get"><strong>{c.tag}</strong>{c.date}</span>
+          <span class="svc-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <h2 style="margin-top:3rem">Also live: recent website builds</h2>
+      <p class="measure muted">The hero of each site at full size — click either to open the real website (Limitless opens the full-size screenshot: its domain is currently parked). The soft reveals, the drawn lines and the fast phone rendering are the same standard this site now follows.</p>
+    </div>
+    <div class="showcase">
+      {liveSites.map((s) => (
+        <figure class="showcase-card" data-reveal>
+          <a class="showcase-frame" href={s.href} rel="noopener" target="_blank" aria-label={`Open ${s.name}`}>
+            <img class="showcase-shot" src={s.shot} alt={s.shotAlt} width="1600" height="1000" loading="lazy" decoding="async" />
+            <span class="showcase-open">{s.tag} ↗</span>
+          </a>
+          <figcaption class="showcase-meta">
+            <span class="svc-idx">{s.year}</span>
+            <span>
+              <h3>{s.name}</h3>
+              <span class="svc-one showcase-note">{s.note}</span>
+            </span>
+            <span class="svc-get"><strong>{s.tag}</strong>{s.linkLabel}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="wrap">
+      <h2 style="margin-top:3rem">Try it: a sample document search</h2>
+      <p class="measure muted">A working miniature of the document-search service, running in your browser over a labelled sample corpus — a price list, a spreadsheet and a stock table. Ask about prices, dispatch, dealers or stock; every answer cites its source, and questions outside the corpus get an honest “no reliable answer”.</p>
+      <div class="actions">
+        <a class="btn" href="/work/rag-demo">Open the live sample</a>
+        <a class="btn btn-ghost" href="/work/rag-poc">Read the 10 of 10 case study</a>
+      </div>
+      <div class="callout" style="margin-top:2.5rem">
+        <p>Your project could be the next row here — with your permission, your numbers, and a date. That is the honest version of a portfolio at this stage.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/contact">Book a 20-minute call</a>
+        <a class="btn btn-ghost" href="/services">See the services</a>
+      </div>
+    </div>
+  </section>
+</Base>

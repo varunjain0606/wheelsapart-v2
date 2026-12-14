@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '10 of 10: preparation beat the search engine',
+  author: { '@type': 'Person', name: 'Varun Jain' },
+  datePublished: '2026-11-01',
+  publisher: { '@type': 'Organization', name: 'Wheels Apart' },
+};
+---
+<Base
+  title="10 of 10: preparation beat the search engine | Wheels Apart"
+  description="A proof of concept answered 10 of 10 questions with the correct cited page. The variable that mattered was data preparation, not the search engine."
+  path="/notes/reranking-lesson"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/notes">Notes</a> / 10 of 10</p>
+      <h1>10 of 10: preparation beat the search engine</h1>
+      <p class="lede">The system scored perfectly on its test. The interesting part is which knob I turned to get there — it was not the one buyers expect.</p>
+      <p class="mono small muted">Varun Jain · 2026 · canonical at wheelsapart.com</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0"><div class="wrap measure">
+    <p>I built a small proof of concept: one index over a scanned 40-page price list, a spreadsheet, and a database table. Ten questions, written to be awkward. Ten correct answers, each showing the source page.</p>
+    <h2>What I expected to matter</h2>
+    <p>Reranking. It is the fashionable knob, and it did help — the final configuration ran with reranking on. If you are choosing a search vendor, ask about it.</p>
+    <h2>What actually mattered</h2>
+    <p>Preparation. The price list arrived as scans with merged table cells. Early extraction garbled headings, and the answers were fluent and wrong. Fixing page preparation — cleaner extraction, tables kept intact, headings normalised — moved the score more than any ranking change.</p>
+    <p>Visible citations did the rest. When an answer shows its page, a human can verify it in seconds. Trust came from the citation, not from confidence in the model.</p>
+    <div class="callout"><p>Data preparation matters more than the search engine, and visible citations are the product.</p></div>
+    <h2>What this means for a quote</h2>
+    <p>Most of a document-search budget should go to preparation and acceptance testing, not licences. That is how the flagship service is priced: prepare, index, score ten of your hardest questions in writing, then launch.</p>
+    <div class="actions">
+      <a class="btn" href="/services/rag">See the service</a>
+      <a class="btn btn-ghost" href="/work/rag-poc">Read the case study</a>
+    </div>
+    <p class="small muted" style="margin-top:2rem">TODO(owner): add the exact test date and the ten questions (anonymised) before publishing.</p>
+  </div></section>
+</Base>

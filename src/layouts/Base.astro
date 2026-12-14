@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  hindi?: boolean;
+  jsonLd?: object | object[];
+}
+
+const { title, description, path = '/', hindi = false, jsonLd } = Astro.props;
+
+const nav = [
+  { href: '/services/rag', label: 'Document search' },
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Work' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/about', label: 'About' },
+  { href: '/channel', label: 'Channel' },
+];
+// Each service has its own page under /services/. "Services" is the hub, so it stays
+// highlighted on every child page; Document search keeps its own dedicated nav entry.
+const isActive = (href: string) => {
+  if (href === '/services') return path.startsWith('/services') && path !== '/services/rag';
+  return path === href;
+};
+
+const fontUrl =
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap' +
+  (hindi ? '&family=Mukta:wght@500;700&display=swap' : '');
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fontUrl} rel="stylesheet" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+    <script is:inline>
+      // Motion gate: content is only hidden for reveal when this class is set.
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-motion');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <span class="header-route" aria-hidden="true"></span>
+      <div class="wrap header-inner">
+        <a class="logo" href="/" aria-label="Wheels Apart — home">
+          <img class="logo-img" src="/logo-ink.png" width="52" height="40" alt="" fetchpriority="high" />
+          <span class="logo-text">Wheels Apart<small>WHEELSAPART.COM</small></span>
+        </a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-open="false">
+          {nav.map((n) => (
+            <a href={n.href} data-active={isActive(n.href) || undefined} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="nav-cta" href="/contact">Book a 20-minute call</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap footer-top">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img class="logo-img logo-img-footer" src="/logo.png" width="72" height="55" alt="Wheels Apart logo" loading="lazy" />
+            <h3>Wheels Apart</h3>
+            <p>Websites and cited document search for Indian companies. Based in Bengaluru, working in IST.</p>
+            <p class="mono small">Your tax money. Your city. Real answers.</p>
+          </div>
+          <nav aria-label="This site">
+            <h3>This site</h3>
+            <ul class="footer-links">
+              <li><a href="/services">Services</a></li>
+              <li><a href="/work">Work</a></li>
+              <li><a href="/pricing">Pricing</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="/channel">Channel</a></li>
+              <li><a href="/notes">Notes</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Wheels Apart properties">
+            <h3>The three doors</h3>
+            <a class="prop-card" href="/">
+              <strong>wheelsapart.com</strong>
+              <span>Consultancy — this site. You are here.</span>
+            </a>
+            <a class="prop-card" href="https://affiliate.wheelsapart.com" rel="noopener">
+              <strong>affiliate.wheelsapart.com</strong>
+              <span>Dated, honest product picks.</span>
+            </a>
+            <a class="prop-card" href="https://education.wheelsapart.com" rel="noopener">
+              <strong>education.wheelsapart.com</strong>
+              <span>Free tracks and lesson notes.</span>
+            </a>
+          </nav>
+          <nav aria-label="Legal and elsewhere">
+            <h3>Legal &amp; elsewhere</h3>
+            <ul class="footer-links">
+              <li><a href="/legal/privacy">Privacy</a></li>
+              <li><a href="/legal/terms">Terms</a></li>
+              <li><a href="/legal/affiliate-disclosure">Affiliate disclosure</a></li>
+              <li><a href="https://www.youtube.com/@WheelsApart" rel="me noopener">YouTube channel</a></li>
+              <li><a href="/rss.xml">RSS</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2026 Wheels Apart</span>
+        <span>All figures on this site carry a source and a date, or they say they could not be found.</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // Mobile navigation
+      var menuBtn = document.getElementById('menu-btn');
+      var mainNav = document.getElementById('main-nav');
+      if (menuBtn && mainNav) {
+        menuBtn.addEventListener('click', function () {
+          var open = mainNav.getAttribute('data-open') === 'true';
+          mainNav.setAttribute('data-open', open ? 'false' : 'true');
+          menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          menuBtn.textContent = open ? 'Menu' : 'Close';
+        });
+      }
+      // Soft one-time reveals, staggered 70ms within each sibling group (cap 210ms).
+      var revealEls = document.querySelectorAll('[data-reveal]');
+      if (document.documentElement.classList.contains('js-motion')) {
+        var byParent = new Map();
+        revealEls.forEach(function (el) {
+          var p = el.parentElement;
+          var n = (byParent.get(p) || 0) + 1;
+          byParent.set(p, n);
+          el.style.setProperty('--rd', Math.min((n - 1) * 70, 210) + 'ms');
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+        document.querySelectorAll('.bar-fill').forEach(function (el) { io.observe(el); });
+      }
+
+      // Header shadow once the page scrolls.
+      var header = document.querySelector('.site-header');
+      if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    </script>
+  </body>
+</html>

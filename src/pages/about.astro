@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Wheels Apart',
+  url: 'https://wheelsapart.com',
+  logo: 'https://wheelsapart.com/logo.png',
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  description: 'Bengaluru consultancy founded by engineers who have worked at Apple, LG and Agoda. Websites and cited document search for Indian companies; Hindi/Hinglish videos on what cities do with public money.',
+};
+---
+<Base
+  title="About: Bengaluru founders from Apple, LG and Agoda | Wheels Apart"
+  description="Founded by engineers who have worked at Apple, LG and Agoda, based in Bengaluru. Why India, why the channel exists, and why citations matter more than chatbots."
+  path="/about"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <img class="logo-about" src="/logo-ink.png" width="128" height="98" alt="Wheels Apart logo — WA monogram, taken from the YouTube channel" />
+      <h1>Engineers from Apple, LG and Agoda. Based in Bengaluru, for Indian companies.</h1>
+      <p class="lede">Wheels Apart is a Bengaluru consultancy founded by platform engineers who have worked at Apple, LG and Agoda. We build websites and cited document search for Indian companies — and keep the public-money research in the open on YouTube.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="kicker">The founders</p>
+        <h2>Platforms, quietly</h2>
+        <p>Wheels Apart was founded by engineers whose backgrounds include Apple, LG and Agoda — large platform and product organisations where reliability is the product, not a feature. That shapes this consultancy: static sites, boring reliability, preparation before cleverness.</p>
+        <p>When we tested document search ourselves, the search engine was the easy part. The scanned tables were the work. That lesson is now the flagship service.</p>
+        <figure class="diagram" style="margin-top:1.5rem">
+          <svg viewBox="0 0 560 150" role="img" aria-label="Diagram: Bengaluru base, IST working hours, clients across India from Coimbatore to Delhi">
+            <title>Working map — Bengaluru to India</title>
+            <path d="M20 105 H210 L250 60 L430 78 L540 40" stroke="#0C0F0D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="105" r="6" fill="#FFC53D" stroke="#0C0F0D" stroke-width="1.5"/>
+            <circle cx="250" cy="60" r="5" fill="#F7F5F0" stroke="#0C0F0D" stroke-width="1.5"/>
+            <circle cx="430" cy="78" r="5" fill="#F7F5F0" stroke="#0C0F0D" stroke-width="1.5"/>
+            <circle cx="540" cy="40" r="6" fill="#0C0F0D"/>
+            <text x="20" y="132" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0C0F0D">BENGALURU (BASE)</text>
+            <text x="215" y="42" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0C0F0D">COIMBATORE</text>
+            <text x="395" y="105" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0C0F0D">ACROSS INDIA</text>
+            <text x="455" y="28" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0C0F0D">DELHI</text>
+          </svg>
+          <figcaption>Working route, not a coverage claim: clients anywhere in India, hours in IST.</figcaption>
+        </figure>
+        <dl class="spec-list" style="margin-top:1.5rem">
+          <div class="spec"><dt>Base</dt><dd>Bengaluru</dd></div>
+          <div class="spec"><dt>Working hours</dt><dd>IST (UTC+5:30)</dd></div>
+          <div class="spec"><dt>Founders’ backgrounds</dt><dd>Apple · LG · Agoda</dd></div>
+          <div class="spec"><dt>Channel</dt><dd>Hindi · Hinglish, on YouTube</dd></div>
+        </dl>
+      </div>
+      <div data-reveal>
+        <p class="kicker">Why India</p>
+        <h2>The channel exists because the question repeats</h2>
+        <p>On YouTube we answer one question in Hindi and Hinglish: what did the public money buy? Metro per kilometre. Flyover spend per person. Where the project overran.</p>
+        <p>Viewers kept asking where the numbers came from — so the sources and the work log live here, on this site, dated.</p>
+        <p>The consultancy grew from the same habit: a claim is only as good as its citation. That applies to a price list as much as to a metro budget.</p>
+        <div class="callout">
+          <p>No headshot against a wall on this page. A photograph of a real place belongs here instead — TODO(owner): add one from your own shoots.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/contact">Book a 20-minute call</a>
+          <a class="btn btn-ghost" href="/channel">Watch the channel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

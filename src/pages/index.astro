@@ -1,0 +1,428 @@
+---
+import Base from '../layouts/Base.astro';
+import RouteDivider from '../components/RouteDivider.astro';
+import videos from '../data/videos.json';
+import liveSites from '../data/live-sites.json';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Wheels Apart',
+    url: 'https://wheelsapart.com',
+    slogan: 'Your tax money. Your city. Real answers.',
+    sameAs: ['https://www.youtube.com/@WheelsApart'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Varun Jain',
+    jobTitle: 'Platform engineer',
+    address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru' },
+    knowsLanguage: ['en-IN', 'hi'],
+  },
+];
+---
+<Base
+  title="Websites & cited document search for Indian companies | Wheels Apart"
+  description="Fixed-price websites, AI workflows and document search with visible citations for Indian companies of 10–200 staff. Price bands and timelines stated upfront."
+  path="/"
+  hindi={true}
+  jsonLd={jsonLd}
+>
+  <!-- 1. One sentence + primary action -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-hero style="--i:0">Your scattered documents, answered with the <span class="hl">source page</span>.</h1>
+      <p class="hero-lede" data-hero style="--i:1">
+        We build websites and search over your own files for Indian companies of 10–200 people —
+        priced in bands, delivered on a stated date, every answer showing where it came from.
+      </p>
+      <div class="actions" data-hero style="--i:2">
+        <a class="btn" href="/contact">Book a 20-minute call</a>
+        <a class="btn btn-ghost" href="#readiness">Take the 2-minute readiness check</a>
+      </div>
+      <div class="hero-meta" data-hero style="--i:3" aria-label="Quick facts">
+        <span><strong>Bengaluru</strong> base, IST working hours</span>
+        <span><strong>Founders from</strong> Apple · LG · Agoda</span>
+        <span><strong>Hindi / Hinglish</strong> videos, ~6,200 subscribers</span>
+        <span><strong>Fixed bands</strong> before work starts</span>
+      </div>
+
+      <div class="hero-route route-hero" aria-hidden="true">
+        <svg viewBox="0 0 1200 90" preserveAspectRatio="none" style="display:block;width:100%;height:64px" focusable="false">
+          <path class="route-path" d="M0 58 H300 L350 30 L700 66 L760 38 L980 38 L1030 58 H1200" />
+          <circle class="route-dot d1" cx="325" cy="44" r="6" />
+          <circle class="route-dot d2" cx="730" cy="52" r="6" />
+          <circle class="route-halo" cx="1005" cy="48" r="6" aria-hidden="true" />
+          <circle class="route-dot-final" cx="1005" cy="48" r="6" />
+        </svg>
+      </div>
+      <div class="stops" data-hero style="--i:4">
+        <div class="stop">
+          <span class="stop-num">STOP 01 — PROOF</span>
+          <p>10 of 10 test questions answered with the right cited page. <a class="text-link" href="/work/rag-poc">See the test</a></p>
+        </div>
+        <div class="stop">
+          <span class="stop-num">STOP 02 — FLAGSHIP</span>
+          <p>One index over a scanned PDF, a spreadsheet and a database. <a class="text-link" href="/services/rag">How it works</a></p>
+        </div>
+        <div class="stop">
+          <span class="stop-num">STOP 03 — PUBLIC WORK</span>
+          <p>Weekly videos on what Indian cities do with public money. <a class="text-link" href="/channel">The channel</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three proof lines, dated -->
+  <section class="proof-band" aria-labelledby="proof-h">
+    <div class="wrap">
+      <p class="kicker" id="proof-h">Proof, with dates — no client logos, because there are none yet</p>
+      <div class="proof-grid">
+        <div class="proof" data-reveal>
+          <div class="big">10<span class="unit">/ 10</span></div>
+          <p>Test questions answered with the correct cited source, reranking on, over a scanned 40-page price list, a spreadsheet and a database table.</p>
+          <p><span class="when">PROOF OF CONCEPT · 2026</span> — <a href="/work/rag-poc">Read the case study</a></p>
+        </div>
+        <div class="proof" data-reveal>
+          <div class="big">3<span class="unit">→ 1</span></div>
+          <p>Three sources, one index. The lesson: preparing the data mattered more than the search engine, and visible citations are the product.</p>
+          <p><span class="when">SAME TEST · 2026</span> — <a href="/notes/reranking-lesson">What I learned, in writing</a></p>
+        </div>
+        <div class="proof" data-reveal>
+          <div class="big">1<span class="unit">pipeline</span></div>
+          <p>Video upload automation: one recording becomes the upload, thumbnails and schedule without manual copy-paste steps.</p>
+          <p><span class="when">IN WEEKLY USE · 2026</span> — <a href="/work/youtube-automation">How it runs</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b. Recently built, already live -->
+  <section class="block" aria-labelledby="live-h">
+    <div class="wrap">
+      <p class="kicker">Already live — open them yourself</p>
+      <h2 id="live-h">Recently built websites</h2>
+      <p class="measure muted">Two modern sites built recently, linked live so you can judge the work directly: the soft motion, the phone reading, the speed. No screenshots standing in for the real thing.</p>
+      {liveSites.map((s) => (
+        <a class="svc-row" href={s.url} rel="noopener" target="_blank" data-reveal>
+          <span class="svc-idx">{s.year}</span>
+          <span>
+            <h3>{s.name}</h3>
+            <span class="svc-one">{s.note}</span>
+          </span>
+          <span class="svc-get"><strong>{s.tag}</strong>{s.domain}</span>
+          <span class="svc-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Three services -->
+  <section class="block" aria-labelledby="services-h">
+    <div class="wrap">
+      <p class="kicker">Three things, nothing else</p>
+      <h2 id="services-h">What I sell</h2>
+      <p class="measure muted">Each engagement starts with a written scope, a price inside a stated band, and a date. If a service is not listed here, I will tell you on the call who to ask instead.</p>
+
+      <a class="svc-row" href="/services/websites" data-reveal>
+        <span class="svc-idx">S/01</span>
+        <span>
+          <h3>Websites</h3>
+          <span class="svc-one">Fast, accessible, content-driven sites and landing pages. No WordPress with eleven plugins.</span>
+        </span>
+        <span class="svc-get"><strong>First two weeks</strong>You get a homepage draft on a real preview link, with your own words in it — not a mockup.</span>
+        <span class="svc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="svc-row" href="/services/ai-workflows" data-reveal>
+        <span class="svc-idx">S/02</span>
+        <span>
+          <h3>AI workflows</h3>
+          <span class="svc-one">The repetitive work an SME actually has: invoices, lead triage, report generation, scheduled digests.</span>
+        </span>
+        <span class="svc-get"><strong>First two weeks</strong>One workflow running on real inputs from your team, with accuracy checked by hand.</span>
+        <span class="svc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="svc-row" href="/services/rag" data-reveal>
+        <span class="svc-idx">S/03</span>
+        <span>
+          <h3>Chat with your own data</h3>
+          <span class="svc-one">Answers over your documents, spreadsheets and databases — each answer citing the source page.</span>
+        </span>
+        <span class="svc-get"><strong>First two weeks</strong>A working index over one real document set, answering your ten hardest questions.</span>
+        <span class="svc-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><RouteDivider /></div>
+
+  <!-- 4. YouTube channel promo -->
+  <section class="block" aria-labelledby="yt-h">
+    <div class="wrap">
+      <p class="kicker">The public work</p>
+      <h2 id="yt-h">This is the home of the Wheels Apart YouTube channel</h2>
+      <p class="measure">
+        Hindi and Hinglish videos on what Indian cities do with public money — metro cost per
+        kilometre, flyover spend, overruns. About 6,200 subscribers, growing by answering comments
+        with sources. The notes and case studies behind every claim live here, on the channel's own site.
+      </p>
+      <div class="actions">
+        <a class="btn btn-ink" href="https://www.youtube.com/@WheelsApart" rel="me noopener">Subscribe on YouTube</a>
+        <a class="btn btn-ghost" href="/channel">About the channel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Latest videos, small -->
+  <section class="block" aria-labelledby="videos-h" style="border-top:1px solid var(--hairline)">
+    <div class="wrap">
+      <p class="kicker">Evidence of public work</p>
+      <h2 id="videos-h">From the channel</h2>
+      <p class="measure muted">Hindi and Hinglish, about where city budgets go. Small here by design — the consultancy is the main event.</p>
+
+      <div class="ticker" aria-label="Latest video titles">
+        <div class="ticker-track" id="ticker-track">
+          {[...videos, ...videos].map((v, i) => (
+            <span class="ticker-item" aria-hidden={i >= videos.length ? 'true' : undefined}>
+              <span class="dot" aria-hidden="true"></span>
+              {v.titleHi ? <span lang="hi" class="hindi">{v.titleHi}</span> : v.title}
+              <span class="mono small muted">{v.published}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="video-grid">
+        {videos.map((v) => (
+          <a class="video-card" href={v.url} rel="noopener" data-reveal>
+            <span class="video-thumb">
+              <span><span class="play" aria-hidden="true">▶</span><span class="mono small" style="display:block;margin-top:0.6rem;color:var(--paper-dim)">{v.duration} · click to watch on YouTube</span></span>
+            </span>
+            <span class="vc-body">
+              <h3>{v.titleHi ? <span lang="hi" class="hindi">{v.titleHi}</span> : v.title}</h3>
+              <span class="vc-meta">{v.published} · {v.duration}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Readiness check + what happens next -->
+  <section class="block" aria-labelledby="next-h" style="border-top:1px solid var(--hairline)">
+    <div class="wrap">
+      <p class="kicker">Two minutes, no email needed for the result</p>
+      <h2 id="next-h">Find your bottleneck</h2>
+      <p class="measure">Seven questions about your documents and processes. The result names the specific bottleneck and the first step that fixes it. Different answers, different diagnosis — or it would not be worth your two minutes.</p>
+
+      <div class="check" id="readiness" data-reveal>
+        <div class="check-head">
+          <h2 style="font-size:1.4rem">Readiness check</h2>
+          <p>Answer honestly. “I don’t know” is a real answer — it tells us where the records are not.</p>
+        </div>
+        <form class="check-body" id="check-form" novalidate>
+          <p class="progress-line" role="status" aria-live="polite"><span id="check-progress">0 of 7 answered</span></p>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q1</span>Where do your current prices and product specifications live?</legend>
+            <label class="opt"><input type="radio" name="q1" value="scanned:2" /> <span>Printed price lists, scanned into PDFs — with tables</span></label>
+            <label class="opt"><input type="radio" name="q1" value="sheet:2" /> <span>Excel files, several versions, owned by different people</span></label>
+            <label class="opt"><input type="radio" name="q1" value="scatter:2" /> <span>WhatsApp chats, email threads and phone calls</span></label>
+            <label class="opt"><input type="radio" name="q1" value="ready:1" /> <span>One system our software uses every day</span></label>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q2</span>When someone needs a figure, what happens?</legend>
+            <label class="opt"><input type="radio" name="q2" value="person:2" /> <span>They ask one specific person who “knows”</span></label>
+            <label class="opt"><input type="radio" name="q2" value="scanned:2" /> <span>Someone re-types numbers from PDFs into Excel</span></label>
+            <label class="opt"><input type="radio" name="q2" value="scatter:1,sheet:1" /> <span>We search chats and inboxes until it turns up</span></label>
+            <label class="opt"><input type="radio" name="q2" value="ready:1" /> <span>Seconds — it is in the system</span></label>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q3</span>What do your documents mostly look like?</legend>
+            <label class="opt"><input type="radio" name="q3" value="scanned:2" /> <span>Scans and phone photos of pages, some tilted or cut off</span></label>
+            <label class="opt"><input type="radio" name="q3" value="sheet:1,ready:1" /> <span>Born-digital PDFs and documents</span></label>
+            <label class="opt"><input type="radio" name="q3" value="scatter:2" /> <span>A mix nobody can describe in one line</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ready:2" /> <span>Consistent templates, mostly typed by us</span></label>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q4</span>How often does the same question get asked?</legend>
+            <label class="opt"><input type="radio" name="q4" value="person:1,scatter:1" /> <span>Daily — the same few questions, every day</span></label>
+            <label class="opt"><input type="radio" name="q4" value="sheet:2" /> <span>Weekly, and each answer is rebuilt from scratch</span></label>
+            <label class="opt"><input type="radio" name="q4" value="ready:1" /> <span>Rarely; the answer is easy to find</span></label>
+            <label class="opt"><input type="radio" name="q4" value="scatter:2" /> <span>I don’t know — nobody counts them</span></label>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q5</span>If the person who “knows” was away for a month?</legend>
+            <label class="opt"><input type="radio" name="q5" value="person:2" /> <span>Work slows until they are back</span></label>
+            <label class="opt"><input type="radio" name="q5" value="scatter:2" /> <span>Answers would be guessed or delayed badly</span></label>
+            <label class="opt"><input type="radio" name="q5" value="sheet:1" /> <span>We would dig through files, slowly</span></label>
+            <label class="opt"><input type="radio" name="q5" value="ready:2" /> <span>Nothing much changes</span></label>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q6</span>How much material would this need to cover?</legend>
+            <label class="opt"><input type="radio" name="q6" value="scanned:1" /> <span>Hundreds of pages, mostly scanned</span></label>
+            <label class="opt"><input type="radio" name="q6" value="sheet:1" /> <span>Several spreadsheets with years of rows</span></label>
+            <label class="opt"><input type="radio" name="q6" value="scatter:1" /> <span>Thousands of messages and attachments</span></label>
+            <label class="opt"><input type="radio" name="q6" value="ready:1" /> <span>A defined, bounded set — we can list it</span></label>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q7</span>What would make an answer trustworthy for you?</legend>
+            <label class="opt"><input type="radio" name="q7" value="ready:2" /> <span>It must show the exact source page</span></label>
+            <label class="opt"><input type="radio" name="q7" value="scanned:1" /> <span>Tables must come out intact, not garbled</span></label>
+            <label class="opt"><input type="radio" name="q7" value="person:1" /> <span>Our lead should check it first, in plain words</span></label>
+            <label class="opt"><input type="radio" name="q7" value="scatter:1" /> <span>It just needs to be faster than today</span></label>
+          </fieldset>
+
+          <div class="check-result" id="check-result" hidden>
+            <p class="kicker" style="margin-bottom:0.4rem">Your diagnosis</p>
+            <p class="diagnosis" id="diagnosis-title"></p>
+            <div class="score-line" aria-hidden="true" id="score-line"></div>
+            <p id="diagnosis-body"></p>
+            <p><strong>First step:</strong> <span id="diagnosis-step"></span></p>
+            <p id="diagnosis-cta-line"></p>
+            <div class="actions">
+              <a class="btn" href="/contact" id="diagnosis-cta">Book the 20-minute call</a>
+              <a class="btn btn-ghost" href="/services/rag" id="diagnosis-link">See this service</a>
+            </div>
+            <form id="plan-form" style="margin-top:1.6rem" novalidate>
+              <div class="field" style="max-width:32rem">
+                <label for="plan-email">Want the one-page plan for this diagnosis?</label>
+                <p class="hint">Optional. One email with the first step written out. No newsletter, no sequence.</p>
+                <input id="plan-email" type="email" autocomplete="email" placeholder="you@yourcompany.in" />
+              </div>
+              <div class="actions"><button class="btn btn-ink" type="submit">Email my one-page plan</button></div>
+              <p class="form-note" id="plan-note" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </form>
+      </div>
+
+      <h3 style="margin-top:3.5rem">What actually happens after you submit</h3>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <span class="step-num">STEP 1</span>
+          <h3>You write, in your words</h3>
+          <p>The contact form asks what you are trying to fix — plus budget band and timeline. No “services” dropdown filtered through jargon.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step-num">STEP 2</span>
+          <h3>I reply within one working day</h3>
+          <p>With honest next steps: a call time, or a straight statement that this is not my work and who you should ask.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step-num">STEP 3</span>
+          <h3>You get a written quote</h3>
+          <p>Price inside a stated band, a start date, and what I need from your team. Deposit and cancellation terms in the same document.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/contact">Book a 20-minute call</a>
+        <a class="btn btn-ghost" href="/pricing">See price bands first</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var RESULTS = {
+        scanned: {
+          title: 'Your bottleneck is scanned PDFs with tables, not search.',
+          body: 'Your data exists, but it is trapped in images. Putting a search box over garbled tables would give confident wrong answers. The fix is preparation first: better scans, table extraction checked by eye, then indexing.',
+          step: 'Send me one real price list. I will return ten answered questions with cited pages — that is the proof of concept, on your document.',
+          cta: 'Book a call about document preparation',
+          link: '/services/rag', linkLabel: 'Document search, explained'
+        },
+        scatter: {
+          title: 'Your bottleneck is scattered records, not missing ones.',
+          body: 'The answers exist — across WhatsApp, email and drives — but nobody can find them twice the same way. You need one indexed collection with citations, plus a habit change for where new answers get saved.',
+          step: 'List the five questions your team repeats daily. We index just the material that answers those five, first.',
+          cta: 'Book a call about your repeated questions',
+          link: '/services/ai-workflows', linkLabel: 'See AI workflows'
+        },
+        person: {
+          title: 'Your bottleneck is one person’s memory.',
+          body: 'Knowledge concentrated in one colleague is a single point of failure. The useful build is a cited answer system your whole team can check — the source page settles arguments, not seniority.',
+          step: 'Write down the ten questions only they can answer today. That list becomes the test set for the first index.',
+          cta: 'Book a call about unblocking your team',
+          link: '/services/rag', linkLabel: 'Document search, explained'
+        },
+        sheet: {
+          title: 'Your bottleneck is spreadsheet sprawl.',
+          body: 'Several versions of the truth, owned by different people. Before any AI, one canonical table with named owners beats a smarter search over contradictions.',
+          step: 'Pick the one spreadsheet everyone argues about. We freeze a dated, owned version and measure the work around it.',
+          cta: 'Book a call about your spreadsheets',
+          link: '/services/ai-workflows', linkLabel: 'See AI workflows'
+        },
+        ready: {
+          title: 'Your data is ready. You need the cited answer layer.',
+          body: 'Bounded, consistent material is the easy case — the proof of concept passed 10 of 10 on exactly this shape of problem. You can go straight to an index with visible citations and reranking.',
+          step: 'Bring a bounded document set to the call. First two weeks: one index answering your ten hardest questions.',
+          cta: 'Book a call to scope your index',
+          link: '/services/rag', linkLabel: 'Document search, explained'
+        }
+      };
+
+      var form = document.getElementById('check-form');
+      var result = document.getElementById('check-result');
+      var progress = document.getElementById('check-progress');
+      var scoreLine = document.getElementById('score-line');
+      if (!form) return;
+
+      function compute() {
+        var scores = { scanned: 0, scatter: 0, person: 0, sheet: 0, ready: 0 };
+        var answered = 0;
+        for (var i = 1; i <= 7; i++) {
+          var sel = form.querySelector('input[name=q' + i + ']:checked');
+          if (!sel) continue;
+          answered++;
+          sel.value.split(',').forEach(function (part) {
+            var bits = part.split(':');
+            scores[bits[0]] = (scores[bits[0]] || 0) + parseInt(bits[1], 10);
+          });
+        }
+        progress.textContent = answered + ' of 7 answered';
+        if (answered < 7) {
+          result.hidden = true;
+          if (answered > 0) progress.textContent += ' — answer the rest for your diagnosis';
+          return;
+        }
+        var best = null, bestScore = -1;
+        Object.keys(scores).forEach(function (k) { if (scores[k] > bestScore) { bestScore = scores[k]; best = k; } });
+        var r = RESULTS[best];
+        document.getElementById('diagnosis-title').textContent = r.title;
+        document.getElementById('diagnosis-body').textContent = r.body;
+        document.getElementById('diagnosis-step').textContent = r.step;
+        document.getElementById('diagnosis-cta').textContent = r.cta;
+        var link = document.getElementById('diagnosis-link');
+        link.href = r.link; link.textContent = r.linkLabel;
+        var segs = '';
+        for (var s = 0; s < 10; s++) segs += '<span class="seg' + (s < bestScore ? ' on' : '') + '"></span>';
+        scoreLine.innerHTML = segs;
+        result.hidden = false;
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      form.addEventListener('change', compute);
+
+      var planForm = document.getElementById('plan-form');
+      planForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var email = document.getElementById('plan-email');
+        var note = document.getElementById('plan-note');
+        if (!email.value || email.value.indexOf('@') === -1) {
+          note.textContent = 'That email looks incomplete. Check it and try again.';
+          email.focus();
+          return;
+        }
+        note.textContent = 'Noted for ' + email.value + '. In production this sends from the contact worker — see TODO(owner) in the README.';
+      });
+    })();
+  </script>
+</Base>

@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+
+const bands = [
+  {
+    name: 'Websites',
+    flag: 'S/01',
+    band: '₹75,000 – ₹2,50,000',
+    timeline: '3–5 weeks',
+    items: [
+      'Homepage, services, pricing, about, contact',
+      'Static build, your content in markdown you own',
+      'Under 90 KB gzipped per page, phone-first',
+      'Contact form + WhatsApp and email, plainly',
+      'Two revision rounds on the homepage draft',
+    ],
+    cost: 'Hosting at cost. Domain registered in your name.',
+    featured: false,
+  },
+  {
+    name: 'Chat with your own data',
+    flag: 'S/03 · flagship',
+    band: '₹3,00,000 – ₹8,00,000',
+    timeline: '4–8 weeks',
+    items: [
+      'Data preparation: scans, tables, spreadsheets, databases',
+      'One reranked index with visible source citations',
+      'Your ten hardest questions scored before launch',
+      'Simple web interface your team can use untrained',
+      'Written handover with the acceptance score',
+    ],
+    cost: 'Hosting and model usage at cost, itemised monthly.',
+    featured: true,
+  },
+  {
+    name: 'AI workflows',
+    flag: 'S/02',
+    band: '₹1,50,000 – ₹4,00,000',
+    timeline: '3–6 weeks per workflow',
+    items: [
+      'One workflow: invoices, leads, reports or digests',
+      'Human approval step before anything is sent',
+      'Every run logged with its inputs and outputs',
+      'Accuracy checked on fifty real examples',
+      'How-to-switch-it-off documented, in plain words',
+    ],
+    cost: 'API usage billed at cost, shown per run.',
+    featured: false,
+  },
+];
+---
+<Base
+  title="Pricing: stated bands, no ‘contact for price’ | Wheels Apart"
+  description="Website builds ₹75,000–₹2,50,000, AI workflows ₹1,50,000–₹4,00,000, cited document search ₹3,00,000–₹8,00,000. Deposit and cancellation terms stated."
+  path="/pricing"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Prices, stated. Surprises, not included.</h1>
+      <p class="lede">Three bands, what is inside each, and what is billed at cost. Your written quote confirms the exact figure before any work starts.</p>
+      <div class="analytics-note" role="note" style="margin-top:1.5rem">
+        <span class="dot" aria-hidden="true"></span>
+        <span><strong>Indicative bands.</strong> These ranges are the starting point for a quote, confirmed in writing per project. TODO(owner): lock final bands before launch.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="price-grid">
+        {bands.map((b) => (
+          <article class:list={['price-card', { featured: b.featured }]} data-reveal>
+            <span class="price-flag">{b.flag}</span>
+            <h2 style="font-size:1.5rem">{b.name}</h2>
+            <p class="band">{b.band}</p>
+            <p class="mono small muted">Timeline: {b.timeline}</p>
+            <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+            <p class="small" style="margin-top:auto;padding-top:1rem"><strong>Billed at cost:</strong> {b.cost}</p>
+            <div class="actions"><a class:list={['btn', b.featured ? '' : 'btn-ghost']} href="/contact">Start with a call</a></div>
+          </article>
+        ))}
+      </div>
+
+      <div class="split" style="margin-top:3.5rem">
+        <div data-reveal>
+          <p class="kicker">Money terms, plainly</p>
+          <h2>Deposit and cancellation</h2>
+          <ul>
+            <li><strong>Deposit:</strong> 40% to reserve the start date, against a written scope.</li>
+            <li><strong>Milestones:</strong> balance split across delivery points named in the quote — never all at the end.</li>
+            <li><strong>Cancellation:</strong> either side may stop with seven days’ notice. Work done is billed; files built so far are yours.</li>
+            <li><strong>Invoices:</strong> raised in India (IST), rupee figures in Indian grouping. GST treatment follows the invoicing entity — TODO(owner): confirm before launch.</li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <p class="kicker">Why bands, not one price</p>
+          <h2>Scope decides where you land</h2>
+          <p>A five-page website with your photos ready is not an eighty-page catalogue with scans nobody has opened. The band tells you the honest range before the call; the written quote narrows it.</p>
+          <p>If your project falls outside these bands, you will hear that on the first call — with a suggestion for who to ask instead.</p>
+          <div class="actions">
+            <a class="btn" href="/contact">Book a 20-minute call</a>
+            <a class="text-link" href="/">Back to the one-sentence version</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

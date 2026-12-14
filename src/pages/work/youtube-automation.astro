@@ -1,0 +1,28 @@
+---
+import CaseStudy from '../../components/CaseStudy.astro';
+---
+<CaseStudy
+  title="Case study: YouTube upload automation | Wheels Apart"
+  description="One recording becomes the upload package — title, description, thumbnails and schedule — run weekly for a Hindi/Hinglish channel on Indian city budgets."
+  path="/work/youtube-automation"
+  h1="YouTube upload automation"
+  result="1 recording → 1 scheduled publish"
+  resultNote="title, description, thumbnail set and schedule produced from one recording, with a human approving before anything posts."
+  date="in weekly use, 2026"
+  problem={[
+    'Publishing a video by hand means re-typing the same package every week: title variants, description with sources, thumbnail exports, schedule settings.',
+    'The channel publishes in Hindi and Hinglish about what Indian cities do with public money. Each upload carries the same structure and different facts.',
+  ]}
+  constraint={[
+    'Frames and thumbnails must export at exact sizes. Titles need a Hindi variant rendered correctly, not transliterated badly.',
+    'Nothing may publish unattended. Automation drafts; a person approves.',
+  ]}
+  built={[
+    'A single intake: the recording and a short facts file per video.',
+    'Generated draft package: title options, description with source links, thumbnails at platform sizes.',
+    'Schedule prepared for one-click approval in YouTube Studio.',
+    'Runs weekly for the channel, unchanged in shape since adoption.',
+  ]}
+  serviceHref="/services/ai-workflows"
+  serviceLabel="AI workflows"
+/>

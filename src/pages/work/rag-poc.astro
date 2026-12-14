@@ -1,0 +1,28 @@
+---
+import CaseStudy from '../../components/CaseStudy.astro';
+---
+<CaseStudy
+  title="Case study: cited document search, 10 of 10 | Wheels Apart"
+  description="A working proof of concept indexed a scanned 40-page price list, a spreadsheet and a database table. It answered 10 of 10 test questions with the correct cited source."
+  path="/work/rag-poc"
+  h1="Document search over a scanned price list"
+  result="10 of 10 questions answered with the correct cited page"
+  resultNote="on a scanned 40-page price list, a spreadsheet and a database table in one index, with reranking on."
+  date="2026"
+  problem={[
+    'Small companies keep prices in scanned PDFs, stock in Excel, and orders in a database. Answering “what is the price of X?” means opening three places and hoping they agree.',
+    'The question for this test was deliberately unfair: a scanned price list with tables, skew and phone-photo quality. Real SME data looks like this, not like a tidy knowledge base.',
+  ]}
+  constraint={[
+    'Tables survive scanning badly. Optical character recognition garbles merged cells and multi-line headings, and a garbled table produces fluent, wrong answers.',
+    'The three sources disagreed in format, vocabulary and units. Unifying them was data preparation work, not search-engine tuning.',
+  ]}
+  built={[
+    'Page-level extraction with table handling, checked against the original scans.',
+    'One index over the PDF pages, spreadsheet rows and database table, with reranking enabled.',
+    'Answers that carry the source page reference, so every claim can be verified in one click.',
+    'A fixed test set of ten questions, scored by hand against the sources.',
+  ]}
+  serviceHref="/services/rag"
+  serviceLabel="Chat with your own data"
+/>

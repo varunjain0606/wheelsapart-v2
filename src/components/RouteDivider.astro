@@ -1,0 +1,11 @@
+---
+// The one motif: a thin route line, used sparingly (brief §7).
+interface Props { label?: string }
+const { label } = Astro.props;
+---
+<svg class="route-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="route-path" d="M0 14 H430 L470 6 L730 22 L770 14 H1200" />
+  <circle class="route-dot" cx="450" cy="10" r="4" />
+  <circle class="route-dot" cx="750" cy="18" r="4" />
+  {label && <title>{label}</title>}
+</svg>

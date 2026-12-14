@@ -1,0 +1,53 @@
+{
+  "websites": {
+    "flag": "S/01",
+    "name": "Websites",
+    "href": "/services/websites",
+    "band": "₹75,000 – ₹2,50,000",
+    "timeline": "3 – 5 weeks",
+    "more": "The full websites page",
+    "lede": "A site your customers can read on a phone, on mobile data, in one visit — prices, proof and contact included.",
+    "subtopics": [
+      { "t": "Structure and words", "d": "A page-by-page plan before any design: headline, proof, price, one action per page. Written in your voice, not lorem ipsum." },
+      { "t": "Design drawn for your content", "d": "Fluid type, one accent colour, real photographs. Laid out around what you actually sell — not a template with your logo dropped into the header." },
+      { "t": "Build", "d": "Static HTML with Astro: server-rendered, no framework JavaScript by default, under 90 KB gzipped per page. Indian number and date formats, tabular figures for prices." },
+      { "t": "Accessibility", "d": "Keyboard reachable, 4.5:1 contrast, readable at 200% zoom and on a 320px screen." },
+      { "t": "Content you own", "d": "Markdown in your own git repository. No CMS licence, no plugin updates, no lock-in to me." },
+      { "t": "Handover", "d": "One page telling you how to edit a paragraph, how a deploy works, and how to move the site to another host without me." }
+    ]
+  },
+  "ai-workflows": {
+    "flag": "S/02",
+    "name": "AI workflows",
+    "href": "/services/ai-workflows",
+    "band": "₹1,50,000 – ₹4,00,000",
+    "timeline": "3 – 6 weeks",
+    "more": "The full AI workflows page",
+    "lede": "The repetitive work gets drafted by machine and checked by a person. Your team keeps judgement; the copy-paste goes away.",
+    "subtopics": [
+      { "t": "One workflow, chosen with you", "d": "Invoice processing, lead triage, content pipeline, report generation, or a scheduled digest. One at a time, never five at once." },
+      { "t": "Runs where the work arrives", "d": "On a schedule, or the moment a document lands in the inbox or folder it already lands in." },
+      { "t": "A person approves first", "d": "Nothing is sent, filed or paid without someone clicking approve. In version one, always." },
+      { "t": "Every run logged", "d": "Inputs and outputs stored, so a mistake traces back to a document instead of becoming a mystery." },
+      { "t": "Accuracy measured by hand", "d": "Checked against fifty real examples before launch. Your checker defines what “correct” means, in their words." },
+      { "t": "A documented off switch", "d": "One page saying what it does, what each run costs, and how to stop it — without calling me." }
+    ]
+  },
+  "rag": {
+    "flag": "S/03",
+    "name": "Chat with your own data",
+    "href": "/services/rag",
+    "band": "₹3,00,000 – ₹8,00,000",
+    "timeline": "4 – 8 weeks",
+    "more": "The full document search page",
+    "lede": "Ask in plain words. The answer shows its source page, so your team can verify it in seconds and stop re-asking each other.",
+    "subtopics": [
+      { "t": "Data preparation first", "d": "Scans cleaned, tables extracted and checked, spreadsheets normalised, database tables connected. This is where most of the work — and the accuracy — lives." },
+      { "t": "One index over every source", "d": "Price list, spreadsheet and database in a single ranked index, with reranking. The configuration that scored 10 of 10." },
+      { "t": "Citations on every answer", "d": "Source document, page or row, linked and highlighted. No source, no answer." },
+      { "t": "Your ten hardest questions", "d": "Written by the people who answer them today, then scored before launch. Not a demo question I chose myself." },
+      { "t": "A plain interface", "d": "Question in, answer out. No training course, no prompt syntax for your staff to learn." },
+      { "t": "The score, in writing", "d": "The acceptance score goes into your handover, so a future you can check whether it still holds." }
+    ]
+  }
+}

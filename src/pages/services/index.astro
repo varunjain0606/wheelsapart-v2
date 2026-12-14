@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import services from '../../data/services.json';
+
+const list = [services.websites, services['ai-workflows'], services.rag];
+
+const cheapSkips = [
+  'Words nobody wrote — placeholder text left in, or copy lifted from a competitor.',
+  'A slider nobody asked for, taking four seconds of the reader’s attention to prove nothing.',
+  'Five plugins that break on the next update, and a form that silently mails nobody.',
+  'No performance budget, so the hero image is 4 MB and the buyer on mobile data leaves before the headline.',
+  'No handover, so the day I stop answering messages you are stuck with code you cannot edit.',
+];
+---
+<Base
+  title="Services: websites, AI workflows, document search | Wheels Apart"
+  description="Three services for Indian companies of 10–200 staff: websites from ₹75,000, AI workflows from ₹1,50,000, and cited chat over your own data from ₹3,00,000. Each has its own page, band and timeline."
+  path="/services"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Three services. Stated prices. Stated dates.</h1>
+      <p class="lede">No discovery deck, no “synergy” workshop. Each service has its own page: what it costs, how long it takes, every subtopic inside it, and what it will not do.</p>
+      <div class="actions">
+        <a class="btn" href="/contact">Book a 20-minute call</a>
+        <a class="btn btn-ghost" href="/pricing">Compare the bands</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      {list.map((s) => (
+        <a class="svc-row service-row" href={s.href} data-reveal>
+          <span class="svc-idx">{s.flag}</span>
+          <span>
+            <h3>{s.name}</h3>
+            <span class="svc-one">{s.lede}</span>
+            <span class="service-preview">
+              {s.subtopics.map((x) => <span class="service-chip">{x.t}</span>)}
+            </span>
+          </span>
+          <span class="svc-get"><strong>{s.band}</strong>{s.timeline}</span>
+          <span class="svc-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <p class="small muted" style="margin-top:1.5rem">Price bands are indicative until confirmed in a written quote. TODO(owner): confirm bands before launch — see README.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="floor-h">
+    <div class="wrap">
+      <p class="kicker">Why the website floor is ₹75,000</p>
+      <h2 id="floor-h">Complex work, done cleanly — or not done at all</h2>
+      <div class="split">
+        <div data-reveal>
+          <p>The websites I build are complex underneath and quiet on the surface. A page has to carry your real words, your real prices, real photographs, a performance budget, keyboard navigation, and a handover document that lets you edit it without me. That work takes days, not an afternoon.</p>
+          <p>A ₹15,000 website also exists. It is a template with your logo in the header, and it looks like a website — which is exactly the problem. It costs you customers quietly, and it costs you again when someone has to rebuild it properly a year later.</p>
+          <p>So the floor is ₹75,000, and it is a floor for the same reason a structural survey has a floor. Below it, one of the subtopics has to be skipped. I would rather tell you the price and decline the job than ship something that embarrasses us both.</p>
+          <p class="callout">If your budget is ₹20,000, I am the wrong person and I will say so on the first call — with a suggestion for who to ask instead.</p>
+        </div>
+        <div data-reveal>
+          <div class="not-list">
+            <h3>What a ₹15,000 site skips</h3>
+            <ul>{cheapSkips.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="actions">
+            <a class="btn" href="/services/websites">See the website subtopics</a>
+            <a class="btn btn-ghost" href="/pricing">See all three bands</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="actions">
+        <a class="btn" href="/contact">Book a 20-minute call</a>
+        <a class="btn btn-ghost" href="/work">See the work first</a>
+      </div>
+    </div>
+  </section>
+</Base>

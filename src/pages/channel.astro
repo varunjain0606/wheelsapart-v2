@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import videos from '../data/videos.json';
+---
+<Base
+  title="The channel: your tax money, your city | Wheels Apart"
+  description="Hindi and Hinglish videos on what Indian cities do with public money — metro cost per kilometre, flyover spend, overruns. ~6,200 subscribers. This is the channel's official site."
+  path="/channel"
+  hindi={true}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Your tax money. Your city. Real answers.</h1>
+      <p class="lede">Hindi and Hinglish videos on what Indian cities spend — and what it buys, per kilometre and per person. About <strong class="num">6,200 subscribers</strong>, growing by answering comments with sources. wheelsapart.com is this channel's official site.</p>
+      <div class="actions" style="align-items:center">
+        <img class="logo-img" src="/logo-ink.png" width="72" height="55" alt="Wheels Apart channel logo" loading="lazy" style="width:4.5rem;height:auto" />
+        <a class="btn" href="https://www.youtube.com/@WheelsApart" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn btn-ghost" href="/about">Who is behind this</a>
+      </div>
+      <p class="small muted" style="margin-top:1rem">TODO(owner): confirm the exact channel handle and replace the three preview videos in <span class="mono">src/data/videos.json</span> with real latest uploads.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Latest videos — rendered at build time from data</p>
+      <h2>Watch, then check the figures yourself</h2>
+      <div class="video-grid">
+        {videos.map((v) => (
+          <a class="video-card" href={v.url} rel="noopener" data-reveal>
+            <span class="video-thumb">
+              <span><span class="play" aria-hidden="true">▶</span><span class="mono small" style="display:block;margin-top:0.6rem;color:var(--paper-dim)">{v.duration} · YouTube</span></span>
+            </span>
+            <span class="vc-body">
+              <h3>{v.titleHi ? <span lang="hi" class="hindi">{v.titleHi}</span> : v.title}</h3>
+              <span class="vc-meta">Published {v.published} · {v.duration}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="split" style="margin-top:3.5rem">
+        <div data-reveal>
+          <p class="kicker">What the channel covers</p>
+          <h2>Budgets, translated</h2>
+          <ul>
+            <li>Metro and road cost per kilometre, city by city</li>
+            <li>Flyovers, bridges and what “sanctioned” actually bought</li>
+            <li>Capital spend per person, and where the overrun went</li>
+            <li>Every claim linked to a source you can open</li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <p class="kicker">Why it is on a consultancy site</p>
+          <h2>Public work, in the open</h2>
+          <p>The channel is evidence, not the main event here. It shows the same habit this site runs on — a claim is only as good as its citation — and the data preparation behind the document-search service.</p>
+          <p>The education track (physics for JEE Advanced, practical AI for engineers) lives on its own subdomain, linked in the footer.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="/work/rag-poc">See the proof of concept</a>
+            <a class="text-link" href="/work/youtube-automation">How uploads are automated</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,202 @@
+---
+import Base from '../../layouts/Base.astro';
+import corpus from '../../data/demo-corpus.json';
+---
+<Base
+  title="Sample document search: ask it a question | Wheels Apart"
+  description="A working sample of cited document search over three sources — a scanned price list, a spreadsheet and a database table. Runs in your browser. Switch between answers with sources and crisp answers with no citation block."
+  path="/work/rag-demo"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/work">Work</a> / Sample document search</p>
+      <h1>Ask the sample. Cited, or crisp — your call.</h1>
+      <p class="lede">A working miniature of the document-search service, running entirely in your browser over a small sample corpus — a price list, an orders spreadsheet and a stock table. Nothing leaves this page. Some people want the citation under every answer; some want the answer alone. Switch between the two above the question box, and ask the same question both ways.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="split demo-layout">
+        <aside data-reveal aria-label="Sample corpus">
+          <p class="kicker">The sample corpus</p>
+          <h2 style="font-size:1.4rem">Three sources, seven passages</h2>
+          <dl class="spec-list">
+            {corpus.docs.map((d) => (
+              <div class="spec"><dt>{d.name}<br /><span class="muted small">{d.kind} · {d.detail}</span></dt></div>
+            ))}
+          </dl>
+          <p class="small muted" style="margin-top:1rem">Invented for this demo, in the same shape as the real proof of concept: a scanned 40-page price list, a spreadsheet and a database table, scored <a class="text-link" href="/work/rag-poc">10 of 10</a> in 2026. Retrieval here is keyword ranking in plain JavaScript — the production system adds reranking, and is tested before launch.</p>
+          <div class="actions">
+            <a class="btn btn-ghost" href="/work/rag-poc">Read the real case study</a>
+            <a class="btn btn-ghost" href="/services/rag">The service</a>
+          </div>
+        </aside>
+
+        <div class="demo" data-reveal>
+          <div class="demo-head">
+            <div class="demo-head-row">
+              <div>
+                <h2 style="font-size:1.3rem;margin:0">Sample search</h2>
+                <p>{corpus.chunks.length} passages · {corpus.docs.length} sources · runs in your browser</p>
+              </div>
+              <div class="demo-toggle" role="radiogroup" aria-label="Citation display">
+                <label><input type="radio" name="demo-cite-mode" value="source" checked /> <span>With sources</span></label>
+                <label><input type="radio" name="demo-cite-mode" value="crisp" /> <span>Crisp answers</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-log" id="demo-log" aria-live="polite" aria-label="Questions and answers">
+              <p class="demo-empty" id="demo-empty">Ask about prices, GST, dispatch, dealers or stock — or tap a question below.</p>
+            </div>
+            <div class="demo-chips" id="demo-chips" role="group" aria-label="Suggested questions">
+              {corpus.questions.map((q) => (
+                <button type="button" class="demo-chip" data-q={q}>{q}</button>
+              ))}
+            </div>
+            <form class="demo-form" id="demo-form" novalidate>
+              <label for="demo-input">Your question</label>
+              <div class="demo-row">
+                <input id="demo-input" type="text" autocomplete="off" placeholder="e.g. Which SKUs are below reorder level?" />
+                <button class="btn" type="submit">Ask</button>
+              </div>
+              <p class="form-note" id="demo-note" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ corpus }}>
+    (function () {
+      var STOP = {};
+      'the a an is are was were what which who whom how many much of in on at to for and or does do did will would can could should it its this that with from by be been has have had'.split(' ').forEach(function (w) { STOP[w] = 1; });
+      var SYN = { price: ['cost', 'rate'], cost: ['price', 'rate'], rate: ['price', 'cost'], dispatch: ['delivery', 'dispatched'], delivery: ['dispatch', 'dispatched'], stock: ['inventory', 'units'], reorder: ['reorder', 'below'], gst: ['tax'], tax: ['gst'] };
+
+      function tokens(text) {
+        return (text.toLowerCase().match(/[a-z0-9][a-z0-9-]*/g) || []).filter(function (t) { return !STOP[t] && t.length > 1; });
+      }
+      function expand(qTokens) {
+        var out = {};
+        qTokens.forEach(function (t) {
+          out[t] = 1;
+          (SYN[t] || []).forEach(function (s) { out[s] = 1; });
+        });
+        return Object.keys(out);
+      }
+      // IDF over the sample passages, so common words count less.
+      var df = {};
+      corpus.chunks.forEach(function (c) {
+        var seen = {};
+        tokens(c.doc + ' ' + c.loc + ' ' + c.text).forEach(function (t) { seen[t] = 1; });
+        Object.keys(seen).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+      });
+      function idf(t) { return Math.log(1 + corpus.chunks.length / (1 + (df[t] || 0))); }
+
+      function rank(question) {
+        var terms = expand(tokens(question));
+        return corpus.chunks.map(function (c) {
+          var body = tokens(c.text), head = tokens(c.doc + ' ' + c.loc), score = 0;
+          terms.forEach(function (t) {
+            body.forEach(function (b) { if (b === t) score += idf(t); });
+            head.forEach(function (h) { if (h === t) score += idf(t) * 0.5; });
+          });
+          return { chunk: c, score: score };
+        }).sort(function (a, b) { return b.score - a.score; });
+      }
+      function bestSentence(text, terms) {
+        var sentences = text.split(/(?<=\.)\s+/);
+        var best = sentences[0], bestScore = -1;
+        sentences.forEach(function (s) {
+          var st = tokens(s), score = 0;
+          terms.forEach(function (t) { if (st.indexOf(t) !== -1) score++; });
+          if (score > bestScore) { bestScore = score; best = s; }
+        });
+        return best;
+      }
+
+      var log = document.getElementById('demo-log');
+      var empty = document.getElementById('demo-empty');
+      var form = document.getElementById('demo-form');
+      var input = document.getElementById('demo-input');
+      var note = document.getElementById('demo-note');
+      if (!log || !form) return;
+
+      // Citation mode: 'source' shows the full citation and retrieved passages,
+      // 'crisp' shows the answer alone. Both keep the same retrieval underneath.
+      function citeMode() {
+        var picked = document.querySelector('input[name="demo-cite-mode"]:checked');
+        return picked && picked.value === 'crisp' ? 'crisp' : 'source';
+      }
+      document.querySelectorAll('input[name="demo-cite-mode"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          var crisp = citeMode() === 'crisp';
+          log.querySelectorAll('.demo-a').forEach(function (answer) {
+            answer.classList.toggle('is-crisp', crisp);
+          });
+          note.textContent = crisp
+            ? 'Answer-only view: citations are hidden, not discarded — switch back to Source to see them.'
+            : '';
+        });
+      });
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function ask(question) {
+        var q = (question || '').trim();
+        if (!q) { note.textContent = 'Type a question first — prices, dispatch, dealers and stock all work.'; input.focus(); return; }
+        note.textContent = '';
+        if (empty) empty.remove();
+        log.appendChild(el('p', 'demo-q', q));
+        var thinking = el('p', 'demo-thinking', 'Searching ' + corpus.docs.length + ' sources…');
+        log.appendChild(thinking);
+        log.scrollTop = log.scrollHeight;
+
+        setTimeout(function () {
+          var ranked = rank(q);
+          var top = ranked[0];
+          thinking.remove();
+          var wrap = el('div', 'demo-a');
+          if (citeMode() === 'crisp') wrap.classList.add('is-crisp');
+          if (!top || top.score < 2.2) {
+            wrap.appendChild(el('p', null, 'No reliable answer in this sample corpus. The production rule is the same: no source, no answer. Try a price, dispatch, dealer or stock question.'));
+          } else {
+            var terms = expand(tokens(q));
+            wrap.appendChild(el('p', null, bestSentence(top.chunk.text, terms)));
+            var cite = el('p', 'demo-cite');
+            cite.textContent = 'Source: ' + top.chunk.doc + ' · ' + top.chunk.loc + ' (' + top.chunk.kind + ')';
+            wrap.appendChild(cite);
+            var srcs = el('div', 'demo-sources');
+            srcs.appendChild(el('p', 'demo-src-head', 'Retrieved passages'));
+            ranked.slice(0, 2).forEach(function (r) {
+              if (r.score <= 0) return;
+              var row = el('p', 'demo-src');
+              row.textContent = r.chunk.doc + ' · ' + r.chunk.loc + ' — ' + r.chunk.text;
+              srcs.appendChild(row);
+            });
+            wrap.appendChild(srcs);
+          }
+          log.appendChild(wrap);
+          log.scrollTop = log.scrollHeight;
+        }, 450);
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        ask(input.value);
+        input.value = '';
+        input.focus();
+      });
+      document.getElementById('demo-chips').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-q]');
+        if (btn) ask(btn.getAttribute('data-q'));
+      });
+    })();
+  </script>
+</Base>

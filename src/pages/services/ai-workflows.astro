@@ -1,0 +1,35 @@
+---
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import services from '../../data/services.json';
+---
+<ServiceDetail
+  title="AI workflows for repetitive SME work | Wheels Apart"
+  description="Invoice and document processing, lead triage, report generation and scheduled digests for Indian SMEs. One workflow live in the first two weeks."
+  path="/services/ai-workflows"
+  h1="AI workflows"
+  lede="The repetitive work gets drafted by machine and checked by a person. Your team keeps judgement; the copy-paste goes away."
+  problemTitle="“The invoice arrives on WhatsApp, then gets typed three times.”"
+  problem={[
+    'Every SME has work that is boring, frequent and already described somewhere in plain words: invoice in, entry out. Lead in, reply drafted. Week ends, report assembled by hand.',
+    'Tools pitched at you assume clean data and an engineer on staff. You have neither, and that is normal.',
+    'The fix is one workflow at a time, on real inputs, with a human checking output until the error rate is boring too.',
+  ]}
+  subtopics={services['ai-workflows'].subtopics}
+  price="₹1,50,000 – ₹4,00,000"
+  priceNote="API usage billed at cost, shown monthly"
+  timeline="3 – 6 weeks"
+  need={[
+    'Fifty real examples of the input — invoices, leads, reports. Messy is fine; real is required.',
+    'One staff member willing to check outputs for the first two weeks.',
+    'A straight answer on what “correct” means — the checker’s criteria, in their words.',
+  ]}
+  notDo={[
+    'It will not send payments or customer messages unattended. A person approves first, always.',
+    'It will not remove a person’s job in version one. It removes their typing.',
+    'It will not promise a savings figure. We measure your current time first and report what changed.',
+  ]}
+  proof={[
+    { href: '/work/youtube-automation', label: 'YouTube upload automation', note: 'One workflow, in weekly use: recording to scheduled publish.' },
+    { href: '/notes/reranking-lesson', label: 'Note: preparation beats the search engine', note: 'The lesson from the document-search test, written up.' },
+  ]}
+/>

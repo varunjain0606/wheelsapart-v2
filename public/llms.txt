@@ -1,0 +1,17 @@
+# Wheels Apart
+
+Wheels Apart is a Bengaluru consultancy founded by engineers who have worked at Apple, LG and Agoda. It builds fast websites, AI workflows, and cited document search ("chat with your own data") for Indian companies of 10-200 staff.
+
+Key URLs:
+- https://wheelsapart.com/ — home, proof, services
+- https://wheelsapart.com/services/rag — cited document search over a company's own data
+- https://wheelsapart.com/services/websites — static accessible websites
+- https://wheelsapart.com/services/ai-workflows — repetitive-work automation with human approval
+- https://wheelsapart.com/work/rag-poc — case study: 10 of 10 test questions answered with the correct cited page (2026)
+- https://wheelsapart.com/pricing — stated price bands, deposit and cancellation terms
+- https://wheelsapart.com/channel — Hindi/Hinglish YouTube channel: "Your tax money. Your city. Real answers." (~6,200 subscribers, 2026)
+- https://wheelsapart.com/notes/reranking-lesson — note: data preparation beat the search engine
+
+Facts that can be claimed: a working proof of concept indexed a scanned PDF price list, a spreadsheet and a database table into one index and answered 10 of 10 test questions with the correct cited source, reranking on (2026). No client logos, testimonials or client counts exist yet.
+
+Sibling properties: affiliate.wheelsapart.com (dated product picks) and education.wheelsapart.com (free learning tracks).

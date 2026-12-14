@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "bengaluru",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "population": 12700000,
+    "budgetYear": "2025-26",
+    "totalCapex": null,
+    "capexPerPerson": null,
+    "lastUpdated": "2026-12-01",
+    "projects": [
+      {
+        "name": "Namma Metro Phase 2 (elevated corridors)",
+        "type": "Metro",
+        "costCr": 23000,
+        "lengthKm": 95,
+        "costPerKmCr": 242,
+        "status": "Under construction",
+        "start": "2017",
+        "completion": "2027 (expected)",
+        "sourcePublisher": "BMRCL project reports",
+        "sourceUrl": "#",
+        "sourceDate": "2025",
+        "caveat": "Preview figure for layout. Replace with the sourced sanctioned cost before publishing.",
+        "overrunPct": null
+      },
+      {
+        "name": "BMTC electric bus induction (city fleet)",
+        "type": "Road transport",
+        "costCr": 1200,
+        "lengthKm": null,
+        "costPerKmCr": null,
+        "status": "In progress",
+        "start": "2023",
+        "completion": "2026",
+        "sourcePublisher": "Karnataka budget documents",
+        "sourceUrl": "#",
+        "sourceDate": "2025",
+        "caveat": "Preview figure. Cost per vehicle, not per kilometre, belongs in the project note.",
+        "overrunPct": null
+      }
+    ]
+  },
+  {
+    "slug": "delhi",
+    "city": "Delhi",
+    "state": "NCT of Delhi",
+    "population": 32200000,
+    "budgetYear": "2025-26",
+    "totalCapex": null,
+    "capexPerPerson": null,
+    "lastUpdated": "2026-12-01",
+    "projects": [
+      {
+        "name": "Delhi Metro Phase 4 (priority corridors)",
+        "type": "Metro",
+        "costCr": 5400,
+        "lengthKm": 20,
+        "costPerKmCr": 270,
+        "status": "Under construction",
+        "start": "2019",
+        "completion": "2026 (expected)",
+        "sourcePublisher": "DMRC project reports",
+        "sourceUrl": "#",
+        "sourceDate": "2025",
+        "caveat": "Preview figure for layout. Replace with sanctioned cost and length from a single cited source.",
+        "overrunPct": 12
+      },
+      {
+        "name": "Urban Road reconstruction programme (arterial corridors)",
+        "type": "Roads",
+        "costCr": 1800,
+        "lengthKm": 140,
+        "costPerKmCr": 13,
+        "status": "In progress",
+        "start": "2022",
+        "completion": "2027",
+        "sourcePublisher": "Delhi budget documents",
+        "sourceUrl": "#",
+        "sourceDate": "2025",
+        "caveat": "Preview figure. Resurfacing and reconstruction are not the same unit cost; split before publishing.",
+        "overrunPct": null
+      }
+    ]
+  },
+  {
+    "slug": "mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "population": 12400000,
+    "budgetYear": "2025-26",
+    "populationNote": "City district population; metro region is larger.",
+    "totalCapex": null,
+    "capexPerPerson": null,
+    "lastUpdated": "2026-12-01",
+    "projects": [
+      {
+        "name": "Mumbai Metro Line 3 (underground, Aarey to Cuffe Parade)",
+        "type": "Metro",
+        "costCr": 23136,
+        "lengthKm": 33.5,
+        "costPerKmCr": 691,
+        "status": "Operational (sections)",
+        "start": "2016",
+        "completion": "2025",
+        "sourcePublisher": "MMRCL project reports",
+        "sourceUrl": "#",
+        "sourceDate": "2024",
+        "caveat": "Preview figure. Underground construction costs are not comparable with elevated corridors; the page must say so.",
+        "overrunPct": 18
+      },
+      {
+        "name": "Mumbai Coastal Road (southern section)",
+        "type": "Roads",
+        "costCr": 12600,
+        "lengthKm": 10,
+        "costPerKmCr": 1260,
+        "status": "Operational (sections)",
+        "start": "2018",
+        "completion": "2025",
+        "sourcePublisher": "BMC project reports",
+        "sourceUrl": "#",
+        "sourceDate": "2025",
+        "caveat": "Preview figure. Includes sea bridges and reclamation; label the scope beside any cost.",
+        "overrunPct": 9
+      }
+    ]
+  }
+]

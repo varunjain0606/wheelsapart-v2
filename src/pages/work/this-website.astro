@@ -1,0 +1,29 @@
+---
+import CaseStudy from '../../components/CaseStudy.astro';
+---
+<CaseStudy
+  title="Case study: this website, built to its own budgets | Wheels Apart"
+  description="This site is the website-service proof: static Astro output, under 90 KB gzipped per page, fluid type, WCAG 2.2 AA targets, works with JavaScript disabled."
+  path="/work/this-website"
+  h1="This website"
+  result="Under 90 KB gzipped per page"
+  resultNote="static HTML and one stylesheet, no framework JavaScript by default, tables readable with scripts off."
+  date="2026"
+  problem={[
+    'A consultancy selling fast websites needs a site that is itself fast, on the phone and connection its buyers actually have.',
+    'It also has to be credible without client logos. So it carries its own constraints, stated, and its own numbers, dated.',
+  ]}
+  constraint={[
+    'One visual system across three future subdomains, with separate navigation and tone per property.',
+    'No invented proof: no testimonials, no client counts, no “trusted by”. Numbers appear only with a source and a date.',
+    'Phone-first reading: 320 px wide and 200% zoom without sideways scrolling.',
+  ]}
+  built={[
+    'Astro static output with content in markdown and JSON data files; a malformed data file fails the build.',
+    'Design tokens: ink #0C0F0D, paper #F7F5F0, signal amber #FFC53D, data teal #0F766E, hairline #D8D3C7.',
+    'One route-line motif, drawn once on first load, removed under reduced-motion.',
+    'Channel pages: server-rendered video listing from JSON data, no client-side fetching.',
+  ]}
+  serviceHref="/services/websites"
+  serviceLabel="Websites"
+/>

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Transition Venture Capital",
+    "url": "https://www.transitionventurecapital.com/",
+    "href": "https://www.transitionventurecapital.com/",
+    "domain": "transitionventurecapital.com",
+    "linkLabel": "transitionventurecapital.com",
+    "shot": "/work/transitionvc.jpg",
+    "shotAlt": "Transition Venture Capital homepage hero — dark canvas, energy-stream lines, and the headline Engineering the Future of Energy",
+    "year": "2026",
+    "tag": "Venture capital site",
+    "note": "India's first energy-transition venture fund. Dark hero, staggered line reveals and scroll-depth — open it and scroll slowly."
+  },
+  {
+    "name": "Limitless Foundation",
+    "url": "https://limitlessfoundation.org/",
+    "href": "/work/limitless-foundation.jpg",
+    "domain": "limitlessfoundation.org",
+    "linkLabel": "Full-sized screenshot",
+    "shot": "/work/limitless-foundation.jpg",
+    "shotAlt": "Limitless Foundation homepage hero — blueprint grid, technical-drawing marks, and the headline Potential is universal. Opportunity should be, too.",
+    "year": "2026",
+    "tag": "Nonprofit site",
+    "note": "Scholarship foundation site: technical-drawing grid, hero lines that draw themselves in, impact numbers that count up, and a working application form. The domain is currently parked (checked 14 Dec 2026), so this opens the full-size screenshot from the delivered build instead."
+  }
+]

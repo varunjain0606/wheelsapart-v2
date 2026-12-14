@@ -1,0 +1,45 @@
+---
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import services from '../../data/services.json';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Chat with your own data',
+  provider: { '@type': 'Person', name: 'Varun Jain' },
+  areaServed: 'IN',
+  description: 'Retrieval over a company’s own documents, spreadsheets and databases, answering with visible citations to the source page.',
+};
+---
+<ServiceDetail
+  title="Chat with your own data, with citations | Wheels Apart"
+  description="A retrieval system over your scattered documents, spreadsheets and databases — every answer cites the source page. Proven 10 of 10 on a scanned price list."
+  path="/services/rag"
+  h1="Chat with your own data"
+  lede="Ask in plain words. Get an answer that shows its source page — so your team can trust it, check it, and stop re-asking each other."
+  problemTitle="“We have the answer. It is in someone’s WhatsApp.”"
+  problem={[
+    'Prices in a scanned PDF. Stock in Excel. Orders in a database. The same question answered twenty times a day, slightly differently each time.',
+    'Generic chatbots hallucinate fluently, and your team knows it — so nothing changes.',
+    'Visible citations change that. When the answer shows page 14 of the price list, your staff can verify it in seconds and start trusting the system.',
+  ]}
+  subtopics={services.rag.subtopics}
+  price="₹3,00,000 – ₹8,00,000"
+  priceNote="Hosting + model usage at cost"
+  timeline="4 – 8 weeks"
+  need={[
+    'The document set, as it is. Scans and spreadsheets welcome; tidiness is my job.',
+    'Your ten hardest questions, written by the people who answer them now.',
+    'One checker from your team for the acceptance test — two hours, scheduled.',
+  ]}
+  notDo={[
+    'It will not answer from documents you did not give it. No source, no answer — that is the point.',
+    'It will not give legal, tax or medical advice, however confidently a document phrases it.',
+    'It will not replace judgement on customer-specific deals. It retrieves the record; your team decides.',
+  ]}
+  proof={[
+    { href: '/work/rag-demo', label: 'Live sample: ask it a question', note: 'Browser-only sample over a labelled demo corpus. Every answer cites its page.' },
+    { href: '/work/rag-poc', label: 'Case study: 10 of 10, with citations', note: 'Scanned 40-page price list + spreadsheet + database table, 2026.' },
+    { href: '/notes/reranking-lesson', label: 'Note: what the test taught me', note: 'Preparation mattered more than the search engine. Numbers inside.' },
+  ]}
+  jsonLd={jsonLd}
+/>
