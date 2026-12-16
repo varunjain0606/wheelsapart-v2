@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ServiceArt from './ServiceArt.astro';
 
 interface Props {
   title: string;
@@ -20,17 +21,21 @@ interface Props {
   jsonLd?: object;
 }
 const p = Astro.props as Props;
+const art = p.path.endsWith('/rag') ? 'rag' : p.path.endsWith('/ai-workflows') ? 'workflows' : 'websites';
 ---
 <Base title={p.title} description={p.description} path={p.path} jsonLd={p.jsonLd}>
   <section class="page-hero">
-    <div class="wrap">
-      <p class="crumb"><a href="/services">Services</a> / {p.h1}</p>
-      <h1>{p.h1}</h1>
-      <p class="lede">{p.lede}</p>
-      <div class="actions">
-        <a class="btn" href="/contact">Book a 20-minute call</a>
-        <a class="btn btn-ghost" href="/pricing">See price bands</a>
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="crumb"><a href="/services">Services</a> / {p.h1}</p>
+        <h1>{p.h1}</h1>
+        <p class="lede">{p.lede}</p>
+        <div class="actions">
+          <a class="btn" href="/contact">Book a 20-minute call <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/pricing">See price bands</a>
+        </div>
       </div>
+      <ServiceArt kind={art} />
     </div>
   </section>
 

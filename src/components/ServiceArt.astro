@@ -1,0 +1,72 @@
+---
+// Small, honest illustrations of what each service produces. Decorative: the text beside it
+// says the same thing, so the whole figure is hidden from assistive tech.
+interface Props { kind: 'websites' | 'workflows' | 'rag'; class?: string }
+const { kind, class: cls } = Astro.props;
+---
+<div class:list={['art', 'dotgrid', `art--${kind}`, cls]} data-inview aria-hidden="true">
+  {kind === 'websites' && (
+    <>
+      <div class="art-browser">
+        <div class="art-bar"><span class="art-url">yourcompany.in</span></div>
+        <div class="art-page">
+          <div>
+            <span class="art-h" style="--w:92%"></span>
+            <span class="art-h" style="--w:64%"></span>
+            <span class="art-t" style="--w:100%"></span>
+            <span class="art-t" style="--w:80%"></span>
+            <span class="art-btn"></span>
+          </div>
+          <span class="art-img"></span>
+        </div>
+      </div>
+      <div class="art-phone">
+        <span class="art-img"></span>
+        <span class="art-h" style="--w:90%"></span>
+        <span class="art-t" style="--w:100%"></span>
+        <span class="art-t" style="--w:70%"></span>
+        <span class="art-btn" style="width:100%"></span>
+      </div>
+    </>
+  )}
+
+  {kind === 'workflows' && (
+    <ol class="art-flow">
+      <li>
+        <span class="art-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 4.5h12v8H2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 5l6 4 6-4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        Invoice arrives <small>PDF</small>
+      </li>
+      <li>
+        <span class="art-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        Fields extracted <small>auto</small>
+      </li>
+      <li class="is-human">
+        <span class="art-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Your team approves <small>1 click</small>
+      </li>
+      <li>
+        <span class="art-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2.5v6l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        Sent and logged <small>every run</small>
+      </li>
+    </ol>
+  )}
+
+  {kind === 'rag' && (
+    <div class="art-rag">
+      <div class="art-sources">
+        <span class="art-src"><span class="art-ico"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 1.5h5.5L13 5v9.5H4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Scanned PDF</span>
+        <span class="art-src"><span class="art-ico"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M2 6.5h12M6.5 2.5v11" stroke="currentColor" stroke-width="1.6"/></svg></span>Spreadsheet</span>
+        <span class="art-src"><span class="art-ico"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="4" rx="5.5" ry="2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4" stroke="currentColor" stroke-width="1.6"/></svg></span>Database</span>
+      </div>
+      <svg class="art-wires" viewBox="0 0 100 120" preserveAspectRatio="none" fill="none">
+        <path d="M0 22 C 50 22, 50 60, 100 60" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" class="wire" vector-effect="non-scaling-stroke"/>
+        <path d="M0 60 H 100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" class="wire" vector-effect="non-scaling-stroke"/>
+        <path d="M0 98 C 50 98, 50 60, 100 60" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" class="wire" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="art-index">
+        <span class="art-core"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 10.5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>One index</span>
+        <span class="art-ans">₹4,850 per set, GST 12% extra.<br /><span class="answer-cite"><i class="ref">1</i>Price list · p. 7</span></span>
+      </div>
+    </div>
+  )}
+</div>

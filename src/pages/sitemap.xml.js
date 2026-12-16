@@ -13,6 +13,7 @@ const paths = [
   '/about',
   '/channel',
   '/contact',
+  '/check',
   '/notes',
   '/notes/reranking-lesson',
   '/legal/privacy',

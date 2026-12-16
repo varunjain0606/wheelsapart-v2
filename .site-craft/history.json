@@ -1,0 +1,17 @@
+{
+  "palettes": [
+    "advisory-slate",
+    "counsel-graphite",
+    "bridgepoint-ink"
+  ],
+  "pairings": [
+    "classic-humanist",
+    "structured-grotesk",
+    "authoritative-slab"
+  ],
+  "layouts": [
+    "case-study-lead",
+    "centered-statement",
+    "proof-first"
+  ]
+}
