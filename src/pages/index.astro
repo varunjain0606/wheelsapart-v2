@@ -59,9 +59,9 @@ const jsonLd = [
           <p class="demo-cite" data-demo-cite>Source: p.14 · price list</p>
         </div>
         <div class="demo-dots" role="tablist" aria-label="Example questions">
-          <button type="button" class="active" data-demo-dot="0" aria-label="Example 1 of 3" aria-selected="true"></button>
-          <button type="button" data-demo-dot="1" aria-label="Example 2 of 3" aria-selected="false"></button>
-          <button type="button" data-demo-dot="2" aria-label="Example 3 of 3" aria-selected="false"></button>
+          <button type="button" class="active" data-demo-dot="0" aria-selected="true"><span>Dispatch time</span><i class="demo-pill-bar" aria-hidden="true"></i></button>
+          <button type="button" data-demo-dot="1" aria-selected="false"><span>Dinner set price</span><i class="demo-pill-bar" aria-hidden="true"></i></button>
+          <button type="button" data-demo-dot="2" aria-selected="false"><span>Reorder level</span><i class="demo-pill-bar" aria-hidden="true"></i></button>
         </div>
         <p class="sr-only">Example 1: How long does dispatch take after an order is confirmed? Within 3 working days if confirmed before 2 pm; otherwise within 5 working days. Source: p.14.</p>
       </div>
@@ -498,6 +498,15 @@ const jsonLd = [
           var on = parseInt(btn.getAttribute('data-demo-dot'), 10) === i;
           btn.classList.toggle('active', on);
           btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (on) {
+            var bar = btn.querySelector('.demo-pill-bar');
+            if (bar) {
+              bar.style.setProperty('--hold', (DEMOS[i].q.length * 24 + 4330) + 'ms');
+              bar.style.animation = 'none';
+              void bar.offsetWidth;
+              bar.style.animation = '';
+            }
+          }
         });
       }
 
@@ -509,6 +518,7 @@ const jsonLd = [
         card.querySelector('[data-demo-a]').textContent = d.a;
         card.querySelector('[data-demo-cite]').textContent = d.cite;
         setDots(i);
+        card.classList.remove('is-paused');
         var qNode = card.querySelector('[data-demo-q]');
         var answer = card.querySelector('[data-demo-answer]');
         var hl = card.querySelector('[data-demo-hl]');
@@ -550,9 +560,9 @@ const jsonLd = [
       }
 
       if (card) {
-        card.addEventListener('mouseenter', function () { paused = true; clearTimer(); });
+        card.addEventListener('mouseenter', function () { paused = true; clearTimer(); card.classList.add('is-paused'); });
         card.addEventListener('mouseleave', function () { paused = false; clearTimer(); applyDemo(idx, !motion); });
-        card.addEventListener('focusin', function () { paused = true; clearTimer(); });
+        card.addEventListener('focusin', function () { paused = true; clearTimer(); card.classList.add('is-paused'); });
         card.addEventListener('focusout', function () {
           if (card.contains(document.activeElement)) return;
           paused = false;
@@ -572,7 +582,7 @@ const jsonLd = [
       }
 
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) { clearTimer(); paused = true; }
+        if (document.hidden) { clearTimer(); paused = true; if (card) card.classList.add('is-paused'); }
         else { paused = false; clearTimer(); if (card) applyDemo(idx, !motion); }
       });
 
