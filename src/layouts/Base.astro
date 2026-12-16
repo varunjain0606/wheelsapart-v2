@@ -61,11 +61,31 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
       // Motion gate: content is only hidden for reveal when this class is set.
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-motion');
+        try { if (!sessionStorage.getItem('wa-intro-seen')) document.documentElement.classList.add('intro-active'); } catch (e) {}
       }
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="intro-overlay" data-intro aria-hidden="true">
+      <span class="intro-panel intro-panel-l"></span><span class="intro-panel intro-panel-r"></span>
+      <div class="intro-stage">
+        <div class="intro-lockup"><img src="/logo.png" alt="" width="161" height="124" fetchpriority="high" /><p class="intro-sub">Scattered documents → cited answers</p></div>
+        <div class="intro-route">
+          <svg viewBox="0 0 1200 90" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+            <path class="intro-path" pathLength="100" d="M0 58 H300 L350 30 L700 66 L760 38 L980 38 L1030 58 H1200" />
+            <circle class="intro-dot" cx="325" cy="44" r="7" /><circle class="intro-dot" cx="730" cy="52" r="7" /><circle class="intro-end" cx="1168" cy="58" r="9" />
+            <circle class="intro-traveler-halo" r="13"><animateMotion dur="1.15s" begin=".2s" repeatCount="1" fill="freeze" path="M0 58 H300 L350 30 L700 66 L760 38 L980 38 L1030 58 H1200" /></circle>
+            <circle class="intro-traveler" r="6"><animateMotion dur="1.15s" begin=".2s" repeatCount="1" fill="freeze" path="M0 58 H300 L350 30 L700 66 L760 38 L980 38 L1030 58 H1200" /></circle>
+          </svg>
+          <span class="intro-stop" style="left:27%;--d:.5s"><i></i>Collect</span>
+          <span class="intro-stop" style="left:61%;--d:.85s"><i></i>Ask</span>
+          <span class="intro-stop" style="left:86%;--d:1.15s"><i></i>Cite</span>
+          <span class="intro-stop intro-stop-end" style="left:97%;--d:1.35s"><i></i>Next</span>
+        </div>
+      </div>
+      <p class="intro-skip">Click anywhere to skip</p>
+    </div>
     <header class="site-header">
       <span class="header-route" aria-hidden="true"></span>
       <div class="wrap header-inner">
@@ -178,6 +198,49 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
         var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      var intro = document.querySelector('[data-intro]');
+      var introTimer = null;
+      function finishIntro() {
+        if (!intro || intro.classList.contains('intro-exit')) return;
+        try { sessionStorage.setItem('wa-intro-seen', '1'); } catch (e) {}
+        intro.classList.add('intro-exit');
+        document.documentElement.classList.remove('intro-active');
+        setTimeout(function () { intro.classList.remove('intro-exit'); }, 1000);
+      }
+      function startIntro() {
+        if (!intro) return;
+        intro.classList.remove('intro-exit');
+        document.documentElement.classList.add('intro-active');
+        void intro.offsetWidth;
+        var introSvg = intro.querySelector('.intro-route svg');
+        if (introSvg && introSvg.setCurrentTime) introSvg.setCurrentTime(0);
+        clearTimeout(introTimer);
+        introTimer = setTimeout(finishIntro, 2100);
+      }
+      function skipIntro() { clearTimeout(introTimer); finishIntro(); }
+      if (intro) {
+        intro.addEventListener('click', skipIntro);
+        document.addEventListener('keydown', function (e) {
+          if (document.documentElement.classList.contains('intro-active') && ['Escape', 'Enter', ' ', 'Tab'].indexOf(e.key) > -1) skipIntro();
+        });
+      }
+      if (intro && document.documentElement.classList.contains('intro-active')) {
+        introTimer = setTimeout(finishIntro, 2100);
+      }
+      var logoLink = document.querySelector('.logo');
+      if (intro && logoLink && document.documentElement.classList.contains('js-motion')) {
+        logoLink.addEventListener('click', function (e) {
+          if (document.documentElement.classList.contains('intro-active')) return;
+          if (window.location.pathname !== '/') {
+            try { sessionStorage.removeItem('wa-intro-seen'); } catch (err) {}
+            return;
+          }
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          startIntro();
+        });
       }
     </script>
   </body>
