@@ -75,10 +75,10 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
         </a>
         <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-open="false">
-          {nav.map((n) => (
-            <a href={n.href} data-active={isActive(n.href) || undefined} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          {nav.map((n, i) => (
+            <a href={n.href} style={`--i:${i}`} data-active={isActive(n.href) || undefined} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <a class="nav-cta" href="/contact">Book a 20-minute call</a>
+          <a class="nav-cta" href="/contact" style={`--i:${nav.length}`}>Book a 20-minute call</a>
         </nav>
       </div>
     </header>

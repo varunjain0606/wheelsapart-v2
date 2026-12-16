@@ -32,6 +32,7 @@ const jsonLd = [
 >
   <!-- 1. One sentence + primary action -->
   <section class="hero">
+    <div class="hero-glow" aria-hidden="true"><span></span><span></span></div>
     <div class="wrap">
       <h1 data-hero style="--i:0">Your scattered documents, answered with the <span class="hl">source page</span>.</h1>
       <p class="hero-lede" data-hero style="--i:1">
@@ -42,10 +43,32 @@ const jsonLd = [
         <a class="btn" href="/contact">Book a 20-minute call</a>
         <a class="btn btn-ghost" href="#readiness">Take the 2-minute readiness check</a>
       </div>
-      <div class="hero-meta" data-hero style="--i:3" aria-label="Quick facts">
+      <div class="demo-card" data-demo data-hero style="--i:3">
+        <div class="demo-head">
+          <span class="demo-doc" data-demo-doc>Sharma Industries — Price List 2026 · p. 14</span>
+          <span class="demo-live" aria-hidden="true"><i></i>Live example</span>
+        </div>
+        <div class="demo-lines" aria-hidden="true">
+          <span class="skel w92"></span>
+          <span class="demo-hl" data-demo-hl>Orders confirmed before 2 pm are dispatched within 3 working days.</span>
+          <span class="skel w64"></span>
+        </div>
+        <p class="demo-q">Q:&nbsp;<span data-demo-q>How long does dispatch take after an order is confirmed?</span><span class="demo-caret" aria-hidden="true"></span></p>
+        <div class="demo-answer" data-demo-answer>
+          <p data-demo-a>Within 3 working days if confirmed before 2 pm; otherwise within 5 working days.</p>
+          <p class="demo-cite" data-demo-cite>Source: p.14 · price list</p>
+        </div>
+        <div class="demo-dots" role="tablist" aria-label="Example questions">
+          <button type="button" class="active" data-demo-dot="0" aria-label="Example 1 of 3" aria-selected="true"></button>
+          <button type="button" data-demo-dot="1" aria-label="Example 2 of 3" aria-selected="false"></button>
+          <button type="button" data-demo-dot="2" aria-label="Example 3 of 3" aria-selected="false"></button>
+        </div>
+        <p class="sr-only">Example 1: How long does dispatch take after an order is confirmed? Within 3 working days if confirmed before 2 pm; otherwise within 5 working days. Source: p.14.</p>
+      </div>
+      <div class="hero-meta" data-hero style="--i:4" aria-label="Quick facts">
         <span><strong>Bengaluru</strong> base, IST working hours</span>
         <span><strong>Founders from</strong> Apple · LG · Agoda</span>
-        <span><strong>Hindi / Hinglish</strong> videos, ~6,200 subscribers</span>
+        <span><strong>Hindi / Hinglish</strong> videos, ~<span data-count="6200">6,200</span> subscribers</span>
         <span><strong>Fixed bands</strong> before work starts</span>
       </div>
 
@@ -56,9 +79,15 @@ const jsonLd = [
           <circle class="route-dot d2" cx="730" cy="52" r="6" />
           <circle class="route-halo" cx="1005" cy="48" r="6" aria-hidden="true" />
           <circle class="route-dot-final" cx="1005" cy="48" r="6" />
+          <circle class="route-traveler-halo" r="11">
+            <animateMotion dur="9s" begin="1.4s" repeatCount="indefinite" path="M0 58 H300 L350 30 L700 66 L760 38 L980 38 L1030 58 H1200" />
+          </circle>
+          <circle class="route-traveler" r="5">
+            <animateMotion dur="9s" begin="1.4s" repeatCount="indefinite" path="M0 58 H300 L350 30 L700 66 L760 38 L980 38 L1030 58 H1200" />
+          </circle>
         </svg>
       </div>
-      <div class="stops" data-hero style="--i:4">
+      <div class="stops" data-hero style="--i:5">
         <div class="stop">
           <span class="stop-num">STOP 01 — PROOF</span>
           <p>10 of 10 test questions answered with the right cited page. <a class="text-link" href="/work/rag-poc">See the test</a></p>
@@ -73,16 +102,19 @@ const jsonLd = [
         </div>
       </div>
     </div>
+    <div class="scroll-cue-wrap">
+      <a class="scroll-cue" href="#tour">60-second tour <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
 
   <!-- 2. Three proof lines, dated -->
-  <section class="proof-band" aria-labelledby="proof-h">
+  <section class="proof-band" id="tour" aria-labelledby="proof-h">
     <div class="wrap">
       <p class="kicker" id="proof-h">Proof, with dates — no client logos, because there are none yet</p>
       <div class="proof-grid">
         <div class="proof" data-reveal>
-          <div class="big">10<span class="unit">/ 10</span></div>
-          <p>Test questions answered with the correct cited source, reranking on, over a scanned 40-page price list, a spreadsheet and a database table.</p>
+          <div class="big"><span data-count="10">10</span><span class="unit">/ 10</span></div>
+          <p>Test questions answered with the correct cited source, reranking on, over a scanned <span data-count="40">40</span>-page price list, a spreadsheet and a database table.</p>
           <p><span class="when">PROOF OF CONCEPT · 2026</span> — <a href="/work/rag-poc">Read the case study</a></p>
         </div>
         <div class="proof" data-reveal>
@@ -423,6 +455,152 @@ const jsonLd = [
         }
         note.textContent = 'Noted for ' + email.value + '. In production this sends from the contact worker — see TODO(owner) in the README.';
       });
+    })();
+  </script>
+  <script is:inline>
+    (function () {
+      var DEMOS = [
+        {
+          doc: 'Sharma Industries — Price List 2026 · p. 14',
+          hl: 'Orders confirmed before 2 pm are dispatched within 3 working days.',
+          q: 'How long does dispatch take after an order is confirmed?',
+          a: 'Within 3 working days if confirmed before 2 pm; otherwise within 5 working days.',
+          cite: 'Source: p.14 · price list',
+        },
+        {
+          doc: 'Sharma Industries — Price List 2026 · p. 7',
+          hl: '24-piece stainless steel dinner set (6 plates, 6 bowls, 6 glasses, 6 spoons) — ₹4,850 per set.',
+          q: 'What is the price of the 24-piece stainless steel dinner set?',
+          a: '₹4,850 per set (GST 12% extra).',
+          cite: 'Source: p.7 · dinner set',
+        },
+        {
+          doc: 'Stock database · Table: SKUs',
+          hl: 'Below reorder level of 10 units: SKU SS-118 dinner set base has 6 units left',
+          q: 'Which SKUs are below reorder level?',
+          a: 'SS-118 dinner set base (6), AL-204 5-litre cooker (4), PL-330 serving tray (2).',
+          cite: 'Source: Table SKUs · reorder levels',
+        },
+      ];
+
+      var motion = document.documentElement.classList.contains('js-motion');
+      var card = document.querySelector('[data-demo]');
+      var timer = null;
+      var idx = 0;
+      var paused = false;
+      function clearTimer() {
+        if (timer) { clearTimeout(timer); timer = null; }
+      }
+
+      function setDots(i) {
+        if (!card) return;
+        card.querySelectorAll('[data-demo-dot]').forEach(function (btn) {
+          var on = parseInt(btn.getAttribute('data-demo-dot'), 10) === i;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      function applyDemo(i, instant) {
+        if (!card) return;
+        var d = DEMOS[i];
+        card.querySelector('[data-demo-doc]').textContent = d.doc;
+        card.querySelector('[data-demo-hl]').textContent = d.hl;
+        card.querySelector('[data-demo-a]').textContent = d.a;
+        card.querySelector('[data-demo-cite]').textContent = d.cite;
+        setDots(i);
+        var qNode = card.querySelector('[data-demo-q]');
+        var answer = card.querySelector('[data-demo-answer]');
+        var hl = card.querySelector('[data-demo-hl]');
+        answer.classList.remove('show');
+        hl.classList.remove('lit');
+        if (instant || !motion) {
+          qNode.textContent = d.q;
+          answer.classList.add('show');
+          hl.classList.add('lit');
+          return;
+        }
+        qNode.textContent = '';
+        var pos = 0;
+        function typeNext() {
+          if (paused || idx !== i) return;
+          if (pos < d.q.length) {
+            qNode.textContent += d.q.charAt(pos);
+            pos++;
+            timer = setTimeout(typeNext, 24);
+          } else {
+            timer = setTimeout(function () {
+              if (paused || idx !== i) return;
+              answer.classList.add('show');
+              hl.classList.add('lit');
+              timer = setTimeout(function () {
+                if (paused) return;
+                answer.classList.remove('show');
+                hl.classList.remove('lit');
+                timer = setTimeout(function () {
+                  if (paused) return;
+                  idx = (i + 1) % DEMOS.length;
+                  applyDemo(idx, false);
+                }, 180);
+              }, 3800);
+            }, 350);
+          }
+        }
+        typeNext();
+      }
+
+      if (card) {
+        card.addEventListener('mouseenter', function () { paused = true; clearTimer(); });
+        card.addEventListener('mouseleave', function () { paused = false; clearTimer(); applyDemo(idx, !motion); });
+        card.addEventListener('focusin', function () { paused = true; clearTimer(); });
+        card.addEventListener('focusout', function () {
+          if (card.contains(document.activeElement)) return;
+          paused = false;
+          clearTimer();
+          applyDemo(idx, !motion);
+        });
+        card.querySelectorAll('[data-demo-dot]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            idx = parseInt(btn.getAttribute('data-demo-dot'), 10);
+            clearTimer();
+            paused = false;
+            applyDemo(idx, !motion);
+          });
+        });
+        if (motion) applyDemo(0, false);
+        else applyDemo(0, true);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { clearTimer(); paused = true; }
+        else { paused = false; clearTimer(); if (card) applyDemo(idx, !motion); }
+      });
+
+      var counts = document.querySelectorAll('[data-count]');
+      if (counts.length && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+              io.unobserve(el);
+              var target = parseInt(el.getAttribute('data-count'), 10);
+              if (!motion || isNaN(target)) return;
+              var start = performance.now();
+              var dur = 1200;
+              function tick(now) {
+                var t = Math.min(1, (now - start) / dur);
+                var eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(target * eased).toLocaleString('en-IN');
+                if (t < 1) requestAnimationFrame(tick);
+              }
+              requestAnimationFrame(tick);
+            });
+          },
+          { threshold: 0.4 }
+        );
+        counts.forEach(function (el) { io.observe(el); });
+      }
     })();
   </script>
 </Base>
