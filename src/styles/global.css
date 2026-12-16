@@ -5,6 +5,8 @@
   --paper: #f7f5f0;
   --amber: #ffc53d;
   --teal: #0f766e;
+  --blue: #145da0;
+  --blue-hover: color-mix(in srgb, var(--blue) 82%, var(--ink));
   --alert: #b42318;
   --hairline: #d8d3c7;
   --ink-60: rgba(12, 15, 13, 0.6);
@@ -53,10 +55,10 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
 h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
 li { margin-bottom: 0.35em; }
-::selection { background: var(--amber); color: var(--ink); }
+::selection { background: var(--blue); color: #fff; }
 
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 .on-ink :focus-visible, footer :focus-visible { outline-color: var(--amber); }
@@ -77,7 +79,7 @@ li { margin-bottom: 0.35em; }
 .small { font-size: 0.875rem; }
 .kicker {
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--teal); font-weight: 600;
+  text-transform: uppercase; color: var(--blue); font-weight: 600;
   display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;
 }
 .kicker::after { content: ""; height: 1px; flex: 1; background: var(--hairline); }
@@ -97,7 +99,7 @@ li { margin-bottom: 0.35em; }
   border-bottom-color: color-mix(in srgb, var(--ink) 18%, transparent);
   backdrop-filter: blur(12px) saturate(150%);
 }
-.header-route { display: block; height: 3px; background: var(--amber); }
+.header-route { display: block; height: 3px; background: var(--blue); }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   padding-block: 0.85rem;
@@ -108,18 +110,18 @@ li { margin-bottom: 0.35em; }
 .logo-img { flex: none; width: 3.25rem; height: auto; display: block; }
 .logo-img-footer { width: 4.5rem; margin-bottom: 1rem; }
 .logo-about { display: block; width: 8rem; height: auto; margin-bottom: 1.4rem; }
-.logo-text { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1; }
-.logo-text small { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.14em; color: var(--ink-60); margin-top: 0.2rem; }
+.logo-text { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1; color: var(--blue); }
+.logo-text small { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.14em; color: color-mix(in srgb, var(--blue) 65%, var(--ink)); margin-top: 0.2rem; }
 .main-nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
 .main-nav a {
   text-decoration: none; font-weight: 600; font-size: 0.98rem;
   padding: 0.55rem 0.8rem; min-height: 44px; display: inline-flex; align-items: center;
   border-bottom: 2px solid transparent;
 }
-.main-nav a:hover { border-bottom-color: var(--amber); }
+.main-nav a:hover { border-bottom-color: var(--blue); }
 .main-nav a[data-active="true"] { border-bottom-color: var(--ink); }
-.nav-cta { background: var(--amber); color: var(--ink) !important; border-bottom-color: var(--ink) !important; margin-left: 0.5rem; }
-.nav-cta:hover { background: var(--ink); color: var(--amber) !important; }
+.nav-cta { background: var(--blue); color: #fff !important; border-bottom-color: var(--blue) !important; margin-left: 0.5rem; }
+.nav-cta:hover { background: var(--blue-hover); color: #fff !important; }
 .menu-btn {
   display: none; color: var(--ink);
   font: inherit; font-weight: 700; padding: 0.55rem 1.15rem; min-height: 44px; cursor: pointer;
@@ -238,7 +240,7 @@ html.intro-active .route-hero .route-dot-final { animation: none !important; }
   padding: 0.55rem 0.8rem; min-height: 44px; display: inline-flex; align-items: center;
   border-bottom: 2px solid transparent;
 }
-.property-nav a:hover { border-bottom-color: var(--amber); }
+.property-nav a:hover { border-bottom-color: var(--blue); }
 @media (max-width: 60em) {
   .header-inner { flex-wrap: wrap; }
   .property-nav { margin-left: auto; justify-content: flex-end; }
@@ -248,25 +250,25 @@ html.intro-active .route-hero .route-dot-final { animation: none !important; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 48px; padding: 0.8rem 1.5rem; text-decoration: none;
-  font-weight: 700; font-size: 1.02rem; border: 1px solid var(--ink); cursor: pointer;
-  background: var(--amber); color: var(--ink);
+  font-weight: 700; font-size: 1.02rem; border: 1px solid var(--blue); cursor: pointer;
+  background: var(--blue); color: #fff;
   transition: background-color .3s var(--ease-out-quart), color .3s var(--ease-out-quart), transform .3s var(--ease-out-quart);
 }
-.btn:hover { background: var(--ink); color: var(--amber); transform: translateY(-1px); }
+.btn:hover { background: var(--blue-hover); color: #fff; transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
-.btn-ghost { background: transparent; }
+.btn-ghost { background: transparent; color: var(--blue); }
 .btn-ghost:hover { background: var(--ink); color: var(--paper); }
 .btn-ink { background: var(--ink); color: var(--paper); }
-.btn-ink:hover { background: var(--amber); color: var(--ink); }
-.text-link { font-weight: 700; text-underline-offset: 3px; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
-.text-link:hover { background: var(--amber); }
+.btn-ink:hover { background: var(--blue); color: #fff; }
+.text-link { font-weight: 700; text-underline-offset: 3px; text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
+.text-link:hover { background: color-mix(in srgb, var(--blue) 18%, transparent); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
 
 /* ---------- Route line motif ---------- */
 .route-divider { display: block; width: 100%; height: 28px; margin: 0; }
 .route-path { stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.route-traveler { fill: var(--amber); }
-.route-traveler-halo { fill: var(--amber); opacity: .28; }
+.route-traveler { fill: var(--blue); }
+.route-traveler-halo { fill: var(--blue); opacity: .28; }
 .route-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
 .route-hero .route-path {
   stroke-dasharray: 1200; stroke-dashoffset: 1200;
@@ -302,15 +304,12 @@ html.js-motion .page-hero .wrap > * { animation: hero-in .8s var(--ease-out-quar
 html.js-motion .page-hero .wrap > *:nth-child(2) { --i: 1; }
 html.js-motion .page-hero .wrap > *:nth-child(3) { --i: 2; }
 html.js-motion .page-hero .wrap > *:nth-child(4) { --i: 3; }
-/* Amber underline sweeps in once the headline has settled. */
+/* Accent phrase coloured blue, like the newUI headline treatment. */
 .hero h1 .hl {
   box-shadow: none;
-  background-image: linear-gradient(var(--amber), var(--amber));
-  background-repeat: no-repeat; background-position: 0 86%;
-  background-size: 100% .32em;
+  color: var(--blue);
+  background: none;
 }
-html.js-motion .hero h1 .hl { animation: hl-sweep 1s var(--ease-out-expo) .7s both; }
-@keyframes hl-sweep { from { background-size: 0% .32em; } to { background-size: 100% .32em; } }
 /* Scroll depth: the route line recedes as the hero leaves (progressive). */
 @supports (animation-timeline: view()) {
   .hero-route { animation: hero-depth linear both; animation-timeline: view(block); animation-range: exit 0% exit 55%; }
