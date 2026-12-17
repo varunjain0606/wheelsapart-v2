@@ -6,10 +6,12 @@ interface Props {
   description: string;
   path?: string;
   hindi?: boolean;
+  /** Homepage only: play the first-visit intro (src/components/Intro.astro). */
+  intro?: boolean;
   jsonLd?: object | object[];
 }
 
-const { title, description, path = '/', hindi = false, jsonLd } = Astro.props;
+const { title, description, path = '/', hindi = false, intro = false, jsonLd } = Astro.props;
 
 const nav = [
   { href: '/services', label: 'Services' },
@@ -34,7 +36,7 @@ const affiliateState = import.meta.env.DEV ? 'Local preview — dated, honest pr
 const educationState = import.meta.env.DEV ? 'Local preview — free tracks and lesson notes.' : 'Coming soon — free tracks and lesson notes.';
 ---
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-intro={intro ? '1' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,6 +59,12 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
       // Motion gate: content is only hidden for reveal when this class is set.
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-motion');
+        // First-visit intro (homepage only): once per session; ?intro=1 forces it for testing.
+        if (document.documentElement.getAttribute('data-intro') === '1') {
+          try {
+            if (!sessionStorage.getItem('wa-intro-seen') || /[?&]intro=1\b/.test(location.search)) document.documentElement.classList.add('intro-active');
+          } catch (e) {}
+        }
       }
     </script>
   </head>
