@@ -123,7 +123,7 @@ main p a:not([class]):hover, main li a:not([class]):hover, main dd a:not([class]
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
   border-bottom: 1px solid transparent;
-  transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+  transition: border-color .3s var(--ease), box-shadow .3s var(--ease), transform .7s cubic-bezier(.2, .8, .2, 1);
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px -20px rgba(14, 26, 43, .45); }
 .header-route { display: none; }

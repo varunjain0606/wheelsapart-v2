@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServiceArt from '../components/ServiceArt.astro';
+import Intro from '../components/Intro.astro';
 import services from '../data/services.json';
 import liveSites from '../data/live-sites.json';
 
@@ -28,7 +29,9 @@ const jsonLd = [
   description="Fixed-price websites, AI workflows and document search with visible citations for Indian companies of 10–200 staff. Price bands and timelines stated upfront."
   path="/"
   jsonLd={jsonLd}
+  intro
 >
+  <Intro />
 
   <!-- 1. Hero: what is sold, to whom, and the promise shown working -->
   <section class="hero">
@@ -384,9 +387,16 @@ const jsonLd = [
       }, { threshold: 0.2 }).observe(root);
       document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible) schedule(remaining); else freeze(); });
 
-      stage.classList.remove('lit', 'cited'); setAnswer(DATA[0], 0);
-      // First scene plays after the hero entrance settles.
-      setTimeout(function () { root.classList.add('is-running'); show(0, true); schedule(HOLD); }, 600);
+      // With the first-visit intro, the intro's card lands here already answered (scene 0),
+      // and the cycle starts when it hands off. Otherwise scene 0 plays after the entrance.
+      document.addEventListener('wa:intro-start', function () { userPaused = false; freeze(); root.classList.remove('is-running'); });
+      document.addEventListener('wa:intro-done', function () { root.classList.add('is-running'); show(0, false); schedule(HOLD); });
+      if (document.documentElement.classList.contains('intro-active')) {
+        show(0, false);
+      } else {
+        stage.classList.remove('lit', 'cited'); setAnswer(DATA[0], 0);
+        setTimeout(function () { root.classList.add('is-running'); show(0, true); schedule(HOLD); }, 600);
+      }
 
       // Gentle tilt toward the pointer (fine pointers only).
       if (window.matchMedia('(pointer: fine)').matches) {
