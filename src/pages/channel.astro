@@ -28,7 +28,7 @@ import videos from '../data/videos.json';
         {videos.map((v) => (
           <a class="video-card" href={v.url} rel="noopener" data-reveal>
             <span class="video-thumb">
-              <span><span class="play" aria-hidden="true">▶</span><span class="mono small" style="display:block;margin-top:0.6rem;color:var(--paper-dim)">{v.duration} · YouTube</span></span>
+              <span><span class="play" aria-hidden="true">▶</span><span class="mono small" style="display:block;margin-top:0.7rem;color:rgba(255,255,255,.7)">{v.duration} · YouTube</span></span>
             </span>
             <span class="vc-body">
               <h3>{v.titleHi ? <span lang="hi" class="hindi">{v.titleHi}</span> : v.title}</h3>

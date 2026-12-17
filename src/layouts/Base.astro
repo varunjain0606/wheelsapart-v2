@@ -6,29 +6,27 @@ interface Props {
   description: string;
   path?: string;
   hindi?: boolean;
+  /** Homepage only: play the first-visit intro (src/components/Intro.astro). */
+  intro?: boolean;
   jsonLd?: object | object[];
 }
 
-const { title, description, path = '/', hindi = false, jsonLd } = Astro.props;
+const { title, description, path = '/', hindi = false, intro = false, jsonLd } = Astro.props;
 
 const nav = [
-  { href: '/services/rag', label: 'Document search' },
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
-  { href: '/channel', label: 'Channel' },
 ];
-// Each service has its own page under /services/. "Services" is the hub, so it stays
-// highlighted on every child page; Document search keeps its own dedicated nav entry.
-const isActive = (href: string) => {
-  if (href === '/services') return path.startsWith('/services') && path !== '/services/rag';
-  return path === href;
-};
+// Section pages stay highlighted on their children (/services/rag, /work/rag-demo, ...).
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
+// One pairing sitewide: Sora (headings) + Inter (text). Mukta only on pages with Hindi.
 const fontUrl =
-  'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap' +
-  (hindi ? '&family=Mukta:wght@500;700&display=swap' : '');
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Sora:wght@500..700' +
+  (hindi ? '&family=Mukta:wght@500;700' : '') +
+  '&display=swap';
 
 // Sibling properties are separate local apps before launch. In dev the footer points at
 // those previews; in production it points at the future subdomains.
@@ -38,7 +36,7 @@ const affiliateState = import.meta.env.DEV ? 'Local preview — dated, honest pr
 const educationState = import.meta.env.DEV ? 'Local preview — free tracks and lesson notes.' : 'Coming soon — free tracks and lesson notes.';
 ---
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-intro={intro ? '1' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,19 +59,24 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
       // Motion gate: content is only hidden for reveal when this class is set.
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-motion');
+        // First-visit intro (homepage only): once per session; ?intro=1 forces it for testing.
+        if (document.documentElement.getAttribute('data-intro') === '1') {
+          try {
+            if (!sessionStorage.getItem('wa-intro-seen') || /[?&]intro=1\b/.test(location.search)) document.documentElement.classList.add('intro-active');
+          } catch (e) {}
+        }
       }
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
-      <span class="header-route" aria-hidden="true"></span>
       <div class="wrap header-inner">
         <a class="logo" href="/" aria-label="Wheels Apart — home">
           <img class="logo-img" src="/logo-ink.png" width="52" height="40" alt="" fetchpriority="high" />
-          <span class="logo-text">Wheels Apart<small>WHEELSAPART.COM</small></span>
+          <span class="logo-text">Wheels Apart<small>wheelsapart.com</small></span>
         </a>
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav"><span class="menu-icon" aria-hidden="true"><span></span><span></span></span><span class="menu-label">Menu</span></button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-open="false">
           {nav.map((n) => (
             <a href={n.href} data-active={isActive(n.href) || undefined} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
@@ -93,17 +96,17 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
           <div class="footer-brand">
             <img class="logo-img logo-img-footer" src="/logo.png" width="72" height="55" alt="Wheels Apart logo" loading="lazy" />
             <h3>Wheels Apart</h3>
-            <p>Websites and cited document search for Indian companies. Based in Bengaluru, working in IST.</p>
-            <p class="mono small">Your tax money. Your city. Real answers.</p>
+            <p>Websites, AI workflows and cited document search for Indian companies. Based in Bengaluru, working in IST.</p>
           </div>
           <nav aria-label="This site">
             <h3>This site</h3>
             <ul class="footer-links">
               <li><a href="/services">Services</a></li>
+              <li><a href="/services/rag">Document search</a></li>
               <li><a href="/work">Work</a></li>
               <li><a href="/pricing">Pricing</a></li>
+              <li><a href="/check">Readiness check</a></li>
               <li><a href="/about">About</a></li>
-              <li><a href="/channel">Channel</a></li>
               <li><a href="/notes">Notes</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
@@ -129,7 +132,8 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
               <li><a href="/legal/privacy">Privacy</a></li>
               <li><a href="/legal/terms">Terms</a></li>
               <li><a href="/legal/affiliate-disclosure">Affiliate disclosure</a></li>
-              <li><a href="https://www.youtube.com/@WheelsApart" rel="me noopener">YouTube channel</a></li>
+              <li><a href="/channel">The channel</a></li>
+              <li><a href="https://www.youtube.com/@WheelsApart" rel="me noopener">YouTube</a></li>
               <li><a href="/rss.xml">RSS</a></li>
             </ul>
           </nav>
@@ -150,7 +154,11 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
           var open = mainNav.getAttribute('data-open') === 'true';
           mainNav.setAttribute('data-open', open ? 'false' : 'true');
           menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-          menuBtn.textContent = open ? 'Menu' : 'Close';
+          var label = menuBtn.querySelector('.menu-label');
+          if (label) label.textContent = open ? 'Menu' : 'Close';
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && mainNav.getAttribute('data-open') === 'true') { menuBtn.click(); menuBtn.focus(); }
         });
       }
       // Soft one-time reveals, staggered 70ms within each sibling group (cap 210ms).
@@ -163,13 +171,70 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
           byParent.set(p, n);
           el.style.setProperty('--rd', Math.min((n - 1) * 70, 210) + 'ms');
         });
+        // Once revealed, drop the reveal hooks so hover transforms (card lift) work normally.
+        var settle = function (el) {
+          if (!el.hasAttribute('data-reveal')) return;
+          var finish = function () {
+            el.removeEventListener('transitionend', done);
+            el.removeAttribute('data-reveal'); el.classList.remove('in'); el.style.removeProperty('--rd');
+          };
+          var done = function (ev) { if (ev.target === el && ev.propertyName === 'transform') finish(); };
+          el.addEventListener('transitionend', done);
+          setTimeout(finish, 1400); // safety net if transitionend never fires
+        };
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            if (e.isIntersecting) { settle(e.target); e.target.classList.add('in'); io.unobserve(e.target); }
           });
         }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
         revealEls.forEach(function (el) { io.observe(el); });
         document.querySelectorAll('.bar-fill').forEach(function (el) { io.observe(el); });
+
+        // In-view flag for illustrations: they animate only while on screen (loops pause off screen).
+        var vio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            e.target.classList.toggle('in-view', e.isIntersecting);
+            if (e.isIntersecting) e.target.classList.add('seen');
+          });
+        }, { threshold: 0.35 });
+        document.querySelectorAll('[data-inview]').forEach(function (el) { vio.observe(el); });
+
+        // Count-up: a figure counts from 0 to data-to once, when it scrolls into view.
+        var counters = document.querySelectorAll('[data-count]');
+        if (counters.length) {
+          var cio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              cio.unobserve(e.target);
+              var el = e.target, to = Number(el.getAttribute('data-to') || 0), t0 = performance.now(), dur = 1100;
+              (function step(now) {
+                var p = Math.min(1, (now - t0) / dur);
+                el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 4))));
+                if (p < 1) requestAnimationFrame(step);
+              })(t0);
+            });
+          }, { threshold: 0.6 });
+          counters.forEach(function (el) { el.textContent = '0'; cio.observe(el); });
+        }
+
+        // Progress trace: the route line fills as the reader moves through the steps,
+        // and each stop lights up as the line reaches it.
+        document.querySelectorAll('[data-trace]').forEach(function (el) {
+          var stops = el.querySelectorAll('.step');
+          var ticking = false;
+          var update = function () {
+            ticking = false;
+            var r = el.getBoundingClientRect(), vh = window.innerHeight;
+            var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / Math.max(1, Math.min(r.height, vh * 0.6))));
+            el.style.setProperty('--progress', p.toFixed(3));
+            stops.forEach(function (s, i) {
+              s.classList.toggle('reached', p >= (stops.length > 1 ? i / (stops.length - 1) : 0) - 0.02);
+            });
+          };
+          window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        });
       }
 
       // Header shadow once the page scrolls.

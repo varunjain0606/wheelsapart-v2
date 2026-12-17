@@ -53,16 +53,23 @@ Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'se
 (CSP loosens `'unsafe-inline'` for the tiny inline enhancement scripts; tighten
 with nonces when the contact worker lands.)
 
-## Design tokens (brief §7, verbatim)
+## Design system ("White + cobalt", Dec 2026 makeover — replaces the brief §7 tokens)
 
-- Ink `#0C0F0D` · Paper `#F7F5F0` · Signal amber `#FFC53D` · Data teal `#0F766E` · Alert `#B42318` · Hairline `#D8D3C7`
-- Type: Archivo (all UI/headlines), IBM Plex Mono (data/figures, tabular-nums),
-  Mukta loaded only on pages with Hindi text (`hindi` prop in `Base.astro`).
-- Fluid type via `clamp()`; body 18px desktop / 17px mobile; 1200px max width.
-- One motif: the 1.5px route line (hero draw-once 1400ms ease-out-expo, dots land as the line reaches them, section divider, step connector).
-- Motion system: ease-out-quart/expo tokens, 850ms soft reveals staggered 70ms per sibling group, hero entrance + amber sweep, scroll-depth on the hero route, bars grow on reveal. All gated behind `html.js-motion` (set in `Base.astro` only when IntersectionObserver exists and reduced-motion is off), so no-JS and reduced-motion readers always see full content.
-- Reference builds for the motion standard: transitionventurecapital.com and limitlessfoundation.org (linked from home + `/work`).
-- `prefers-reduced-motion` disables draw, reveals, ticker, ping and hover lifts.
+- Colour: white `#FFFFFF` · panel `#EEF2F7` · navy ink `#0E1A2B` · muted `#49586B` · cobalt accent `#145DA0`
+  (site-craft palette "Harborlight Navy"). Every other value is a `color-mix()` of these.
+  `#B42318` is used only for form errors and overrun bars. All text pairs measured ≥ 5.9:1.
+- Type: Sora (headings) + Inter (everything else). Mukta loads only on pages with Hindi (`hindi` prop).
+- Shape: 10px buttons/inputs, 16px cards, 24px panels; soft layered shadows; dot-grid texture behind visuals.
+- Rhythm: sections alternate white → `.surface` → navy (`.ink`) panels.
+- Visuals: home hero shows a scanned price-list page with the cited row lit and the answer that cites it
+  (from `src/data/demo-corpus.json`); `src/components/ServiceArt.astro` draws one illustration per service,
+  used on the home bento and each service page hero; live sites render in browser frames.
+- Motion budget, all behind `html.js-motion` and off under `prefers-reduced-motion`:
+  hero entrance once (page lands → row lights → answer → citation), hover/press on everything interactive,
+  and two home scroll moments: the `10/10` count-up (`data-count`) and the step line (`data-trace`).
+  Inner pages use one soft reveal (`data-reveal`).
+- Home is kept to: hero · proof stats · services · recent websites · how it starts · call to action ·
+  a one-line channel strip. The readiness quiz lives at `/check`. Nav: Services, Work, Pricing, About.
 
 Fonts are loaded from Google Fonts for this preview. Production step: self-host
 subsets (max 2 files/page) per brief §10.

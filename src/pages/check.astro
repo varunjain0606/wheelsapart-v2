@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Readiness check: find your bottleneck in 2 minutes | Wheels Apart"
+  description="Seven questions about your documents and processes. The result names your specific bottleneck and the first step that fixes it — on screen, no email needed."
+  path="/check"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Two minutes · no email needed</p>
+      <h1>Find your bottleneck</h1>
+      <p class="lede">Seven questions about your documents and processes. The result names the specific bottleneck and the first step that fixes it.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="check" id="readiness">
+        <div class="check-head">
+          <div>
+            <h2 class="check-title">Readiness check</h2>
+            <p>Answer honestly. “I don’t know” is a real answer — it tells us where the records are not.</p>
+          </div>
+        </div>
+        <div class="check-body" id="check-body">
+        <form id="check-form" novalidate>
+          <p class="progress-line" role="status" aria-live="polite"><span id="check-progress">0 of 7 answered</span></p>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q1</span>Where do your current prices and product specifications live?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q1" value="scanned:2" /> <span>Printed price lists, scanned into PDFs — with tables</span></label>
+            <label class="opt"><input type="radio" name="q1" value="sheet:2" /> <span>Excel files, several versions, owned by different people</span></label>
+            <label class="opt"><input type="radio" name="q1" value="scatter:2" /> <span>WhatsApp chats, email threads and phone calls</span></label>
+            <label class="opt"><input type="radio" name="q1" value="ready:1" /> <span>One system our software uses every day</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q2</span>When someone needs a figure, what happens?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q2" value="person:2" /> <span>They ask one specific person who “knows”</span></label>
+            <label class="opt"><input type="radio" name="q2" value="scanned:2" /> <span>Someone re-types numbers from PDFs into Excel</span></label>
+            <label class="opt"><input type="radio" name="q2" value="scatter:1,sheet:1" /> <span>We search chats and inboxes until it turns up</span></label>
+            <label class="opt"><input type="radio" name="q2" value="ready:1" /> <span>Seconds — it is in the system</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q3</span>What do your documents mostly look like?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q3" value="scanned:2" /> <span>Scans and phone photos of pages, some tilted or cut off</span></label>
+            <label class="opt"><input type="radio" name="q3" value="sheet:1,ready:1" /> <span>Born-digital PDFs and documents</span></label>
+            <label class="opt"><input type="radio" name="q3" value="scatter:2" /> <span>A mix nobody can describe in one line</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ready:2" /> <span>Consistent templates, mostly typed by us</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q4</span>How often does the same question get asked?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q4" value="person:1,scatter:1" /> <span>Daily — the same few questions, every day</span></label>
+            <label class="opt"><input type="radio" name="q4" value="sheet:2" /> <span>Weekly, and each answer is rebuilt from scratch</span></label>
+            <label class="opt"><input type="radio" name="q4" value="ready:1" /> <span>Rarely; the answer is easy to find</span></label>
+            <label class="opt"><input type="radio" name="q4" value="scatter:2" /> <span>I don’t know — nobody counts them</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q5</span>If the person who “knows” was away for a month?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q5" value="person:2" /> <span>Work slows until they are back</span></label>
+            <label class="opt"><input type="radio" name="q5" value="scatter:2" /> <span>Answers would be guessed or delayed badly</span></label>
+            <label class="opt"><input type="radio" name="q5" value="sheet:1" /> <span>We would dig through files, slowly</span></label>
+            <label class="opt"><input type="radio" name="q5" value="ready:2" /> <span>Nothing much changes</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q6</span>How much material would this need to cover?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q6" value="scanned:1" /> <span>Hundreds of pages, mostly scanned</span></label>
+            <label class="opt"><input type="radio" name="q6" value="sheet:1" /> <span>Several spreadsheets with years of rows</span></label>
+            <label class="opt"><input type="radio" name="q6" value="scatter:1" /> <span>Thousands of messages and attachments</span></label>
+            <label class="opt"><input type="radio" name="q6" value="ready:1" /> <span>A defined, bounded set — we can list it</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="check-q">
+            <legend><span class="q-num">Q7</span>What would make an answer trustworthy for you?</legend>
+            <div class="opt-grid">
+            <label class="opt"><input type="radio" name="q7" value="ready:2" /> <span>It must show the exact source page</span></label>
+            <label class="opt"><input type="radio" name="q7" value="scanned:1" /> <span>Tables must come out intact, not garbled</span></label>
+            <label class="opt"><input type="radio" name="q7" value="person:1" /> <span>Our lead should check it first, in plain words</span></label>
+            <label class="opt"><input type="radio" name="q7" value="scatter:1" /> <span>It just needs to be faster than today</span></label>
+            </div>
+          </fieldset>
+
+        </form>
+          <div class="check-result" id="check-result" hidden>
+            <p class="kicker">Your diagnosis</p>
+            <p class="diagnosis" id="diagnosis-title"></p>
+            <div class="score-line" aria-hidden="true" id="score-line"></div>
+            <p id="diagnosis-body"></p>
+            <p><strong>First step:</strong> <span id="diagnosis-step"></span></p>
+            <p id="diagnosis-cta-line"></p>
+            <div class="actions">
+              <a class="btn" href="/contact" id="diagnosis-cta">Book the 20-minute call</a>
+              <a class="btn btn-ghost" href="/services/rag" id="diagnosis-link">See this service</a>
+            </div>
+            <form id="plan-form" class="mt-l" novalidate>
+              <div class="field plan-field">
+                <label for="plan-email">Want the one-page plan for this diagnosis?</label>
+                <p class="hint">Optional. One email with the first step written out. No newsletter, no sequence.</p>
+                <input id="plan-email" type="email" autocomplete="email" placeholder="you@yourcompany.in" />
+              </div>
+              <div class="actions"><button class="btn btn-ink" type="submit">Email my one-page plan</button></div>
+              <p class="form-note" id="plan-note" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var RESULTS = {
+        scanned: {
+          title: 'Your bottleneck is scanned PDFs with tables, not search.',
+          body: 'Your data exists, but it is trapped in images. Putting a search box over garbled tables would give confident wrong answers. The fix is preparation first: better scans, table extraction checked by eye, then indexing.',
+          step: 'Send me one real price list. I will return ten answered questions with cited pages — that is the proof of concept, on your document.',
+          cta: 'Book a call about document preparation',
+          link: '/services/rag', linkLabel: 'Document search, explained'
+        },
+        scatter: {
+          title: 'Your bottleneck is scattered records, not missing ones.',
+          body: 'The answers exist — across WhatsApp, email and drives — but nobody can find them twice the same way. You need one indexed collection with citations, plus a habit change for where new answers get saved.',
+          step: 'List the five questions your team repeats daily. We index just the material that answers those five, first.',
+          cta: 'Book a call about your repeated questions',
+          link: '/services/ai-workflows', linkLabel: 'See AI workflows'
+        },
+        person: {
+          title: 'Your bottleneck is one person’s memory.',
+          body: 'Knowledge concentrated in one colleague is a single point of failure. The useful build is a cited answer system your whole team can check — the source page settles arguments, not seniority.',
+          step: 'Write down the ten questions only they can answer today. That list becomes the test set for the first index.',
+          cta: 'Book a call about unblocking your team',
+          link: '/services/rag', linkLabel: 'Document search, explained'
+        },
+        sheet: {
+          title: 'Your bottleneck is spreadsheet sprawl.',
+          body: 'Several versions of the truth, owned by different people. Before any AI, one canonical table with named owners beats a smarter search over contradictions.',
+          step: 'Pick the one spreadsheet everyone argues about. We freeze a dated, owned version and measure the work around it.',
+          cta: 'Book a call about your spreadsheets',
+          link: '/services/ai-workflows', linkLabel: 'See AI workflows'
+        },
+        ready: {
+          title: 'Your data is ready. You need the cited answer layer.',
+          body: 'Bounded, consistent material is the easy case — the proof of concept passed 10 of 10 on exactly this shape of problem. You can go straight to an index with visible citations and reranking.',
+          step: 'Bring a bounded document set to the call. First two weeks: one index answering your ten hardest questions.',
+          cta: 'Book a call to scope your index',
+          link: '/services/rag', linkLabel: 'Document search, explained'
+        }
+      };
+
+      var form = document.getElementById('check-form');
+      var result = document.getElementById('check-result');
+      var progress = document.getElementById('check-progress');
+      var scoreLine = document.getElementById('score-line');
+      if (!form) return;
+
+      function compute() {
+        var scores = { scanned: 0, scatter: 0, person: 0, sheet: 0, ready: 0 };
+        var answered = 0;
+        for (var i = 1; i <= 7; i++) {
+          var sel = form.querySelector('input[name=q' + i + ']:checked');
+          if (!sel) continue;
+          answered++;
+          sel.value.split(',').forEach(function (part) {
+            var bits = part.split(':');
+            scores[bits[0]] = (scores[bits[0]] || 0) + parseInt(bits[1], 10);
+          });
+        }
+        progress.textContent = answered + ' of 7 answered';
+        if (answered < 7) {
+          result.hidden = true;
+          if (answered > 0) progress.textContent += ' — answer the rest for your diagnosis';
+          return;
+        }
+        var best = null, bestScore = -1;
+        Object.keys(scores).forEach(function (k) { if (scores[k] > bestScore) { bestScore = scores[k]; best = k; } });
+        var r = RESULTS[best];
+        document.getElementById('diagnosis-title').textContent = r.title;
+        document.getElementById('diagnosis-body').textContent = r.body;
+        document.getElementById('diagnosis-step').textContent = r.step;
+        document.getElementById('diagnosis-cta').textContent = r.cta;
+        var link = document.getElementById('diagnosis-link');
+        link.href = r.link; link.textContent = r.linkLabel;
+        var segs = '';
+        for (var s = 0; s < 10; s++) segs += '<span class="seg' + (s < bestScore ? ' on' : '') + '"></span>';
+        scoreLine.innerHTML = segs;
+        result.hidden = false;
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      form.addEventListener('change', compute);
+
+      var planForm = document.getElementById('plan-form');
+      planForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var email = document.getElementById('plan-email');
+        var note = document.getElementById('plan-note');
+        if (!email.value || email.value.indexOf('@') === -1) {
+          note.textContent = 'That email looks incomplete. Check it and try again.';
+          email.focus();
+          return;
+        }
+        note.textContent = 'Noted for ' + email.value + '. In production this sends from the contact worker — see TODO(owner) in the README.';
+      });
+    })();
+  </script>
+</Base>

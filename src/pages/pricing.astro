@@ -70,10 +70,10 @@ const bands = [
       <div class="price-grid">
         {bands.map((b) => (
           <article class:list={['price-card', { featured: b.featured }]} data-reveal>
-            <span class="price-flag">{b.flag}</span>
-            <h2 style="font-size:1.5rem">{b.name}</h2>
+            {b.featured && <span class="price-flag">Flagship</span>}
+            <h2 class="price-name">{b.name}</h2>
             <p class="band">{b.band}</p>
-            <p class="mono small muted">Timeline: {b.timeline}</p>
+            <p class="small muted">Timeline: <span class="num">{b.timeline}</span></p>
             <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
             <p class="small" style="margin-top:auto;padding-top:1rem"><strong>Billed at cost:</strong> {b.cost}</p>
             <div class="actions"><a class:list={['btn', b.featured ? '' : 'btn-ghost']} href="/contact">Start with a call</a></div>
