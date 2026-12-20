@@ -113,7 +113,18 @@ import Base from '../layouts/Base.astro';
               <div class="field plan-field">
                 <label for="plan-email">Want the one-page plan for this diagnosis?</label>
                 <p class="hint">Optional. One email with the first step written out. No newsletter, no sequence.</p>
-                <input id="plan-email" type="email" autocomplete="email" placeholder="you@yourcompany.in" />
+                <input id="plan-email" type="email" autocomplete="email" placeholder="you@yourcompany.in" aria-describedby="plan-privacy" />
+              </div>
+              <div class="privacy-note" id="plan-privacy">
+                <p class="privacy-note-h">What we do with this</p>
+                <p>Your answers never leave this page. If you ask for the plan, we use your email only to send it, then delete it within 12 months. <a href="/legal/privacy">Privacy notice</a></p>
+              </div>
+              <div class="field consent">
+                <label class="consent-label" for="plan-consent">
+                  <input id="plan-consent" type="checkbox" required aria-describedby="plan-privacy plan-consent-err" />
+                  <span>I agree that Wheels Apart may email me this one-page plan, as described in the <a href="/legal/privacy">privacy notice</a>.</span>
+                </label>
+                <p class="hint" id="plan-consent-err" role="status"></p>
               </div>
               <div class="actions"><button class="btn btn-ink" type="submit">Email my one-page plan</button></div>
               <p class="form-note" id="plan-note" role="status" aria-live="polite"></p>
@@ -215,6 +226,15 @@ import Base from '../layouts/Base.astro';
           email.focus();
           return;
         }
+        var consent = document.getElementById('plan-consent');
+        var consentErr = document.getElementById('plan-consent-err');
+        if (!consent.checked) {
+          consentErr.textContent = 'Please tick the box so we can email you the plan.';
+          consent.setAttribute('aria-invalid', 'true');
+          consent.focus();
+          return;
+        }
+        consentErr.textContent = ''; consent.removeAttribute('aria-invalid');
         note.textContent = 'Noted for ' + email.value + '. In production this sends from the contact worker — see TODO(owner) in the README.';
       });
     })();

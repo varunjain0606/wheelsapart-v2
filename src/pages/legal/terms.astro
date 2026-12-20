@@ -1,23 +1,55 @@
 ---
 import Base from '../../layouts/Base.astro';
+// Terms for using wheelsapart.com and engaging Wheels Apart. Items marked TODO(owner) must be
+// confirmed before launch; have the final text reviewed by a lawyer against the invoicing entity.
+const contact = 'hello@wheelsapart.com'; // TODO(owner): confirm inbox
 ---
-<Base title="Terms | Wheels Apart" description="Terms for using this website and engaging Wheels Apart: quotes, deposits, cancellation, and the limits of published figures." path="/legal/terms">
+<Base title="Terms | Wheels Apart" description="Terms for using this website and engaging Wheels Apart: quotes and price bands, deposits and cancellation, payments, ownership and handover, and liability." path="/legal/terms">
   <section class="page-hero"><div class="wrap">
     <p class="crumb"><a href="/">Home</a> / Legal / Terms</p>
     <h1>Terms</h1>
-    <p class="lede">Plain terms for a one-person consultancy. The written quote for your project is the binding document.</p>
+    <p class="lede">Plain terms for a small consultancy. The written quote for your project is the binding document; these terms fill in the rest.</p>
   </div></section>
-  <section class="block" style="padding-top:0"><div class="wrap measure">
-    <h2>Quotes and engagements</h2>
+  <section class="block legal" style="padding-top:0"><div class="wrap measure">
+    <p class="small muted">Effective 20 December 2026. “We” means Wheels Apart, Bengaluru, India (TODO(owner): legal entity name and address). “You” means the person or company using this site or engaging us.</p>
+
+    <h2 id="services">Services, quotes and price bands</h2>
     <ul>
-      <li>Prices on this site are indicative bands. A written quote confirms the exact price, scope and dates for your project.</li>
-      <li>Engagements begin on a 40% deposit against that written scope.</li>
-      <li>Either side may cancel with seven days’ notice. Completed work is billed; deliverables produced so far are yours.</li>
+      <li>We build websites, AI workflows and cited document search. What we will deliver, by when, and for how much is set out in a written quote for your project.</li>
+      <li>Prices on this site are indicative bands (see <a href="/pricing">pricing</a>). Only a written quote confirms the exact price, scope and dates.</li>
+      <li>Work starts on a 40% deposit against the written scope. Either side may cancel with seven days’ notice; completed work is billed and the deliverables produced so far are yours. The full deposit and cancellation terms are on the <a href="/pricing">pricing page</a> and in your quote.</li>
     </ul>
-    <h2>Figures on this site</h2>
-    <p>Figures quoted on this site carry their source and date. Where no reliable public figure exists, the page says so rather than estimating.</p>
-    <h2>Liability</h2>
-    <p>Content here is general information, not legal, tax or investment advice. Live systems are built to the written scope; warranties, if any, are stated in your quote.</p>
-    <p class="small muted">Last updated 14 Dec 2026. TODO(owner): have final legal text reviewed against the invoicing entity before launch.</p>
+
+    <h2 id="payments">Payments and invoices</h2>
+    <ul>
+      <li>Invoices are raised in Indian rupees and are due within the period stated on them. GST is charged as applicable to the invoicing entity. TODO(owner): confirm payment period and GST treatment.</li>
+      <li>Hosting, model usage and similar third-party costs are billed at cost, as listed in the quote.</li>
+    </ul>
+
+    <h2 id="ip">Ownership and handover</h2>
+    <ul>
+      <li>Once an invoice is paid in full, you own the deliverables made specifically for you (site content, design files, code written for your project).</li>
+      <li>We keep the right to reuse general know-how, tools and code that are not specific to you, and to mention the project in our portfolio unless you ask us not to.</li>
+      <li>Each project ends with a written handover so you can edit, run or move the work without us.</li>
+    </ul>
+
+    <h2 id="site">Using this website</h2>
+    <ul>
+      <li>Content here is general information, not legal, tax or investment advice. Figures carry their source and date; where no reliable figure exists, the page says so.</li>
+      <li>The site’s text, design and code belong to Wheels Apart. Please do not copy them wholesale.</li>
+      <li>Sample tools on this site (the readiness check and the sample document search) are demonstrations and are provided as they are.</li>
+    </ul>
+
+    <h2 id="liability">Liability</h2>
+    <p>Systems are built to the written scope; warranties, if any, are stated in your quote. To the extent the law allows, our total liability for a project is limited to the fees you paid for it, and we are not liable for indirect or consequential losses. Nothing here limits liability that cannot be limited by law.</p>
+
+    <h2 id="law">Governing law</h2>
+    <p>These terms are governed by the laws of India. Disputes go to the courts of Bengaluru, Karnataka. TODO(owner): confirm city.</p>
+
+    <h2 id="privacy">Privacy</h2>
+    <p>How we handle personal data is explained in our <a href="/legal/privacy">privacy notice</a>.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about these terms: <a href={`mailto:${contact}`}>{contact}</a>.</p>
   </div></section>
 </Base>

@@ -13,8 +13,6 @@ const isLocal = import.meta.env.DEV;
 const mainUrl = isLocal ? 'http://127.0.0.1:4321/' : 'https://wheelsapart.com/';
 const siblingUrl = isLocal ? 'http://127.0.0.1:4324/' : 'https://education.wheelsapart.com/';
 
-const fontUrl =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Sora:wght@500..700&display=swap';
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -30,9 +28,6 @@ const fontUrl =
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(path, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={fontUrl} rel="stylesheet" />
     <script is:inline>
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-motion');
@@ -87,6 +82,8 @@ const fontUrl =
               <li><a href={`${mainUrl}work`}>Work</a></li>
               <li><a href={`${mainUrl}pricing`}>Pricing</a></li>
               <li><a href={`${mainUrl}legal/affiliate-disclosure`}>Affiliate disclosure</a></li>
+              <li><a href={`${mainUrl}legal/privacy`}>Privacy</a></li>
+              <li><a href={`${mainUrl}legal/terms`}>Terms</a></li>
             </ul>
           </nav>
         </div>

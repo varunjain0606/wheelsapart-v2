@@ -1,27 +1,75 @@
 ---
 import Base from '../../layouts/Base.astro';
+// Privacy notice aligned with India's Digital Personal Data Protection Act 2023 (DPDP Act),
+// the DPDP Rules 2025, and the IT (Reasonable Security Practices…) Rules 2011 (SPDI Rules).
+// Same structure and wording as the wedding and education sites — keep them in step.
+// Items marked TODO(owner) must be confirmed before launch; have the final text reviewed by a lawyer.
+const contact = 'hello@wheelsapart.com'; // TODO(owner): confirm grievance / privacy inbox
 ---
-<Base title="Privacy | Wheels Apart" description="What this site collects (almost nothing), cookieless analytics, and your rights. Plain words." path="/legal/privacy">
+<Base title="Privacy | Wheels Apart" description="What wheelsapart.com collects, why, how long it is kept, and how to see, correct or delete it. No cookies, no analytics, no tracking." path="/legal/privacy">
   <section class="page-hero"><div class="wrap">
     <p class="crumb"><a href="/">Home</a> / Legal / Privacy</p>
     <h1>Privacy</h1>
-    <p class="lede">Short version: this website sets no analytics cookies and asks for your details only when you write to us.</p>
+    <p class="lede">Short version: no cookies, no analytics, no tracking. We only get your details when you choose to write to us, and we use them only to reply.</p>
   </div></section>
-  <section class="block" style="padding-top:0"><div class="wrap measure">
-    <h2>What is collected</h2>
+  <section class="block legal" style="padding-top:0"><div class="wrap measure">
+    <p class="small muted">Effective 20 December 2026. This notice covers wheelsapart.com. Our sister sites (weddings and education) have their own notices with the same rules.</p>
+
+    <h2 id="who">Who is responsible</h2>
+    <p>The data fiduciary for this website is <strong>Wheels Apart</strong>, Bengaluru, India. TODO(owner): legal entity name and registered address.</p>
+    <p>Questions, requests and complaints about your personal data go to our grievance contact: <a href={`mailto:${contact}`}>{contact}</a>. TODO(owner): name the person responsible and confirm this inbox.</p>
+
+    <h2 id="what">What we collect, and why</h2>
     <ul>
-      <li><strong>Contact form:</strong> name, work email, company, your message, budget band and timeline — used only to reply to your enquiry.</li>
-      <li><strong>Analytics:</strong> one cookieless, self-hosted script under 2 KB. No Google Analytics, no pixel, no tag manager, no cross-site tracking.</li>
-      <li><strong>Server logs:</strong> standard hosting logs (IP, user agent, requested URL) kept by the host for security and operations.</li>
+      <li><strong>Contact form (/contact):</strong> your name, work email, company, optional phone/WhatsApp number, what you are trying to fix, budget band and timeline. Used only to reply to your enquiry and prepare a quote. In this preview build the form opens a draft in your own email app; nothing is stored on this website.</li>
+      <li><strong>Readiness check (/check):</strong> your answers are scored in your browser and never leave it. If you choose to ask for the one-page plan, we use the email address you type only to send that plan.</li>
+      <li><strong>Sample document search (/work/rag-demo):</strong> runs entirely in your browser over a sample corpus. Nothing you type is stored or sent.</li>
+      <li><strong>Hosting logs:</strong> our host keeps standard request logs (IP address, browser type, page requested, time) for security and to keep the site running. We do not use them to profile anyone.</li>
     </ul>
-    <h2>What is not collected</h2>
+    <p>We do not collect sensitive personal data such as passwords, financial details, health or biometric information through this website.</p>
+
+    <h2 id="basis">Consent, and how to withdraw it</h2>
+    <p>We process the details you send on the basis of your consent, which you give by ticking the consent box on a form and sending it. You can withdraw consent at any time by emailing <a href={`mailto:${contact}`}>{contact}</a>; we will then stop using your details and delete them, unless the law requires us to keep a record (for example, an invoice). Withdrawing is as easy as giving consent.</p>
+
+    <h2 id="cookies">Cookies, analytics and tracking</h2>
     <ul>
-      <li>No cookies for analytics. There is no cookie banner because there is nothing to consent to.</li>
-      <li>No shared cookies or sessions across wheelsapart.com, affiliate.wheelsapart.com and education.wheelsapart.com. Each property has separate analytics.</li>
-      <li>Your readiness-check answers stay in your browser. Only an email you choose to send leaves the page.</li>
+      <li>No cookies. No analytics. No advertising or social-media pixels. No cross-site tracking. That is why there is no cookie banner.</li>
+      <li>The homepage stores one flag in your browser’s session storage (<code>wa-intro-seen</code>) so the opening animation plays once. It contains no personal data and is deleted when you close the tab.</li>
+      <li>Fonts are served from our own site, so loading a page does not send your IP address to a font provider.</li>
     </ul>
-    <h2>Your rights</h2>
-    <p>Email <a class="text-link" href="mailto:hello@wheelsapart.com">hello@wheelsapart.com</a> to see, correct or delete anything held about your enquiry. TODO(owner): confirm inbox and retention period before launch.</p>
-    <p class="small muted">Last updated 14 Dec 2026. This page is a draft until the invoicing entity is confirmed.</p>
+
+    <h2 id="sharing">Who we share it with</h2>
+    <p>We never sell or rent personal data. We share it only with the service providers that run the site and our email, who process it on our instructions:</p>
+    <ul>
+      <li>Website hosting: Cloudflare Pages (planned). TODO(owner): confirm host.</li>
+      <li>Email: TODO(owner) — name the email provider used for the enquiry inbox.</li>
+    </ul>
+    <p>We may disclose data if the law or a lawful order requires it.</p>
+
+    <h2 id="retention">How long we keep it</h2>
+    <p>Enquiries are kept for up to 12 months after our last contact, then deleted. If you become a client, project and invoice records are kept as long as Indian tax and accounting law requires. TODO(owner): confirm these periods.</p>
+
+    <h2 id="rights">Your rights</h2>
+    <p>Under the DPDP Act you can ask us to:</p>
+    <ul>
+      <li>tell you what personal data we hold about you and how we use it (access);</li>
+      <li>correct, complete or update it (correction);</li>
+      <li>delete it (erasure), where we no longer need it;</li>
+      <li>resolve a complaint (grievance redressal);</li>
+      <li>record who may exercise these rights on your behalf if you die or become unable to (nomination).</li>
+    </ul>
+    <p>Email <a href={`mailto:${contact}`}>{contact}</a>. We aim to reply within 30 days. TODO(owner): confirm. If you are not satisfied, you may complain to the Data Protection Board of India.</p>
+
+    <h2 id="children">Children</h2>
+    <p>This website is meant for businesses. If you are under 18, please ask a parent or guardian to contact us for you; we do not knowingly collect data from children without verifiable parental consent, and we never track or target children.</p>
+
+    <h2 id="links">Other websites</h2>
+    <p>Links to YouTube, WhatsApp and the sites we have built take you to services with their own privacy policies. We do not control them.</p>
+
+    <h2 id="security">How we protect it</h2>
+    <p>The site is static (no database of visitors), served over HTTPS with strict security headers, and access to the enquiry inbox is limited to the people who answer it. If a breach affecting your data ever happens, we will tell you and the Data Protection Board as the law requires.</p>
+
+    <h2 id="changes">Changes to this notice</h2>
+    <p>If we change how we use personal data, we will update this page and its effective date before the change applies.</p>
   </div></section>
 </Base>

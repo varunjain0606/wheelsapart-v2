@@ -1,0 +1,18 @@
+# Security headers for Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+# Applied to every path. The same file is used by apps/affiliate and apps/education.
+#
+# CSP notes:
+# - script-src / style-src 'unsafe-inline': the site's small progressive-enhancement scripts and a few
+#   style="" attributes are inline by design (no framework bundle). Tighten with nonces/hashes once
+#   the contact form moves to a Cloudflare Worker (README TODO).
+# - img-src data:: a few CSS backgrounds are inline SVG data URIs.
+# - form-action mailto:: the preview contact flow opens a mailto: draft.
+# - frame-src 'none': the site embeds no iframes (YouTube is linked, not embedded).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY

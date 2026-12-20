@@ -15,6 +15,9 @@
     "preview:education": "astro preview --root apps/education --host 127.0.0.1 --port 4324"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
     "astro": "^5.13.5"
   }
 }

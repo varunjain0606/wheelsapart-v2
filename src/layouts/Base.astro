@@ -22,11 +22,7 @@ const nav = [
 // Section pages stay highlighted on their children (/services/rag, /work/rag-demo, ...).
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
-// One pairing sitewide: Sora (headings) + Inter (text). Mukta only on pages with Hindi.
-const fontUrl =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Sora:wght@500..700' +
-  (hindi ? '&family=Mukta:wght@500;700' : '') +
-  '&display=swap';
+// Fonts are self-hosted via @fontsource (imported in global.css): Sora + Inter, Mukta for Hindi.
 
 // Sibling properties are separate local apps before launch. In dev the footer points at
 // those previews; in production it points at the future subdomains.
@@ -48,9 +44,6 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(path, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={fontUrl} rel="stylesheet" />
     <link rel="icon" type="image/jpeg" href="/logo.jpg" />
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -41,17 +41,20 @@ For the brief's monorepo shape (`apps/main`, `apps/affiliate`, `apps/education`,
 `packages/data`. Nothing in the pages references absolute filesystem paths, so the
 move is file relocation only.
 
-Security headers to add at the edge (Cloudflare Pages `_headers`):
+Security headers are set in [`public/_headers`](public/_headers) (Cloudflare Pages reads it at deploy;
+`apps/affiliate/public/_headers` and `apps/education/public/_headers` are identical copies). It sets a
+strict CSP (self only; `'unsafe-inline'` for the small inline scripts, to be tightened with nonces when the
+contact Worker lands), HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP and `X-Frame-Options: DENY`.
 
-```
-Referrer-Policy: strict-origin-when-cross-origin
-X-Content-Type-Options: nosniff
-Strict-Transport-Security: max-age=63072000; includeSubDomains
-Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'
-```
+## Security & privacy
 
-(CSP loosens `'unsafe-inline'` for the tiny inline enhancement scripts; tighten
-with nonces when the contact worker lands.)
+- Privacy notice: `/legal/privacy` (DPDP Act 2023 / DPDP Rules 2025 / SPDI Rules 2011 aligned). Terms: `/legal/terms`.
+- Every form that sends personal data shows a "What we do with this" notice and a required consent checkbox.
+- No cookies, analytics or trackers. One `sessionStorage` flag (`wa-intro-seen`) for the homepage intro.
+- Fonts are self-hosted via `@fontsource` (imported at the top of `src/styles/global.css`) — no Google Fonts request.
+- `SECURITY.md` (private vulnerability reports), `LICENSE` (all rights reserved), `.github/dependabot.yml`.
+- `package-lock.json` resolves from the public registry (`registry.npmjs.org`). If your npm is pointed at a
+  private mirror, rewrite any mirror URLs in the lockfile back to `https://registry.npmjs.org/` before committing.
 
 ## Design system ("White + cobalt", Dec 2026 makeover — replaces the brief §7 tokens)
 
@@ -71,8 +74,7 @@ with nonces when the contact worker lands.)
 - Home is kept to: hero · proof stats · services · recent websites · how it starts · call to action ·
   a one-line channel strip. The readiness quiz lives at `/check`. Nav: Services, Work, Pricing, About.
 
-Fonts are loaded from Google Fonts for this preview. Production step: self-host
-subsets (max 2 files/page) per brief §10.
+Fonts are self-hosted with `@fontsource` (see Security & privacy above).
 
 ## Performance (measured on this build, 14 Dec 2026)
 
@@ -110,7 +112,11 @@ Cloudflare preview URL before launch (brief §15.1).
    + three Search Console properties.
 9. Production contact form: replace mailto preview with the Cloudflare Worker (validate,
    rate-limit, honeypot + min fill time) per brief §10.
-10. Self-host font subsets; add OG image generation (1200×630, one template per property).
+10. Add OG image generation (1200×630, one template per property). (Fonts are now self-hosted.)
+11. Privacy & terms (`/legal/privacy`, `/legal/terms`): legal entity name and address, the named grievance
+    contact and inbox, email provider, hosting provider, retention periods (12 months proposed), the 30-day
+    reply target, payment period / GST treatment, and the courts' city. Have a lawyer review before launch.
+12. Security contact inbox in `SECURITY.md`.
 
 ## Content
 
