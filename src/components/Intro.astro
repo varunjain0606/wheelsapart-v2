@@ -33,7 +33,7 @@ const cards = kinds.map((k, i) => {
 const cmd1 = '$ index price-list.pdf orders-2026.xlsx stock.db';
 const cmd2 = '$ ask "price of the 24-piece dinner set?"';
 ---
-<div class="intro" data-intro-overlay aria-hidden="true">
+<div class="intro" data-intro-overlay data-v="7" aria-hidden="true">
   <div class="intro-bg"></div>
   <div class="intro-bp" data-bp></div>
 
@@ -120,6 +120,10 @@ const cmd2 = '$ ask "price of the 24-piece dinner set?"';
   html.intro-active body { overflow: hidden; }
 
   .intro {
+    /* Version handshake: the script only plays the film when this matches data-v on the overlay.
+       A stale or missing stylesheet (e.g. a dev server left running across a git pull) then skips
+       the intro instead of showing unstyled layers. Bump both together when the markup changes. */
+    --intro-v: 7;
     --lc: color-mix(in srgb, var(--accent) 45%, #fff);   /* light cobalt on navy */
     position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; color: #fff;
   }
@@ -506,7 +510,7 @@ const cmd2 = '$ ask "price of the 24-piece dinner set?"';
     var logo = document.querySelector('.logo');
     if (logo && html.classList.contains('js-motion')) {
       logo.addEventListener('click', function (e) {
-        if (running) return;
+        if (running || !stylesReady()) return;
         e.preventDefault();
         try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) {}
         document.dispatchEvent(new CustomEvent('wa:intro-start'));
@@ -514,6 +518,14 @@ const cmd2 = '$ ask "price of the 24-piece dinner set?"';
       });
     }
 
-    if (html.classList.contains('intro-active')) start();
+    // Only play when the stylesheet that matches this markup is applied (see --intro-v).
+    function stylesReady() {
+      try { return getComputedStyle(intro).getPropertyValue('--intro-v').trim() === intro.getAttribute('data-v'); }
+      catch (e) { return false; }
+    }
+    if (html.classList.contains('intro-active')) {
+      if (stylesReady()) start();
+      else html.classList.remove('intro-active');   // fall back to the normal homepage
+    }
   })();
 </script>
