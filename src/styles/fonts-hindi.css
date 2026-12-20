@@ -1,0 +1,6 @@
+/* Mukta for Devanagari (Hindi) text, self-hosted. Import this only on pages with lang="hi" content
+   (currently /channel), so other pages carry just the Sora + Inter pairing. */
+@import '@fontsource/mukta/latin-500.css';
+@import '@fontsource/mukta/latin-700.css';
+@import '@fontsource/mukta/devanagari-500.css';
+@import '@fontsource/mukta/devanagari-700.css';

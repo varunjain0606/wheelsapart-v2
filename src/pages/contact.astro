@@ -65,6 +65,17 @@ import Base from '../layouts/Base.astro';
             <label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
           </div>
         </div>
+        <div class="privacy-note" id="contact-privacy">
+          <p class="privacy-note-h">What we do with this</p>
+          <p>We use these details only to reply to your enquiry and prepare a quote. No newsletter, no sharing, no selling. Kept up to 12 months after our last contact, then deleted. <a href="/legal/privacy">Privacy notice</a></p>
+        </div>
+        <div class="field consent">
+          <label class="consent-label" for="f-consent">
+            <input id="f-consent" name="consent" type="checkbox" required aria-describedby="contact-privacy err-consent" />
+            <span>I agree that Wheels Apart may use these details to reply to my enquiry, as described in the <a href="/legal/privacy">privacy notice</a>.</span>
+          </label>
+          <p class="hint" id="err-consent" role="status"></p>
+        </div>
         <div class="actions">
           <button class="btn" type="submit">Send — reply within one working day</button>
         </div>
@@ -112,6 +123,11 @@ import Base from '../layouts/Base.astro';
         var email = need('f-email', 'err-email', 'Please add a work email.');
         if (email.value && email.value.indexOf('@') === -1) { ok = false; document.getElementById('err-email').textContent = 'That email looks incomplete.'; }
         var problem = need('f-problem', 'err-problem', 'Two or three sentences are enough — what is the problem, in your words?');
+        // Consent is required before any personal data leaves the page (DPDP Act notice + consent).
+        var consent = document.getElementById('f-consent');
+        var errConsent = document.getElementById('err-consent');
+        if (!consent.checked) { ok = false; errConsent.textContent = 'Please tick the box so we can use your details to reply.'; consent.setAttribute('aria-invalid', 'true'); }
+        else { errConsent.textContent = ''; consent.removeAttribute('aria-invalid'); }
         if (!ok) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
         var subject = encodeURIComponent('Enquiry from ' + document.getElementById('f-company').value + ' — Wheels Apart');
         var body = encodeURIComponent(

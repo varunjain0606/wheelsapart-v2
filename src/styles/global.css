@@ -1,3 +1,9 @@
+/* Self-hosted fonts (no Google Fonts request, so visitors' IPs are not sent to a third party).
+   Variable Inter and Sora cover every weight used. Mukta (Hindi text) is imported only by the pages
+   that show Devanagari — see src/styles/fonts-hindi.css. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/sora/wght.css';
+
 /* Wheels Apart — "White + cobalt".
    Five tokens (site-craft palette "Harborlight Navy"); everything else is a color-mix() of them.
    One type pairing: Sora (headings) + Inter (everything else). Mukta only for Hindi text. */
@@ -22,11 +28,11 @@
   --fg-muted: var(--muted);
   --link: var(--accent);
 
-  --font-heading: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Sora Variable", "Sora", system-ui, "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
   --font-sans: var(--font-body);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;   /* literal code only */
-  --font-hindi: "Mukta", "Inter", system-ui, sans-serif;
+  --font-hindi: "Mukta", "Inter Variable", system-ui, sans-serif;
 
   --step--1: clamp(0.84rem, 0.81rem + 0.12vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
@@ -897,3 +903,15 @@ footer a.prop-card:hover { background: rgba(255, 255, 255, .05); border-color: r
 @media (max-width: 36em) { .footer-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { footer a.prop-card:hover { transform: none; } }
 @media (pointer: coarse) { .btn, .main-nav a, .footer-links a { min-height: 44px; } }
+
+/* ---------- Privacy notices + consent (forms) ---------- */
+.privacy-note { margin-top: 1.4rem; padding: .85rem 1rem; border-radius: var(--radius-sm); background: var(--surface); border-left: 3px solid var(--accent); }
+.privacy-note p { margin: 0; font-size: .92rem; color: var(--muted); max-width: none; }
+.privacy-note .privacy-note-h { font-weight: 600; color: var(--ink); margin-bottom: .2rem; }
+.consent { margin-top: 1rem; }
+.consent-label { display: flex; gap: .65rem; align-items: flex-start; font-weight: 500; font-size: .95rem; line-height: 1.5; color: var(--ink); cursor: pointer; }
+.field.consent .consent-label input { width: 20px; height: 20px; min-height: 0; padding: 0; margin: .15rem 0 0; border: 0; box-shadow: none; flex: none; accent-color: var(--accent); }
+.consent .hint:not(:empty), .consent [aria-invalid="true"] ~ span { color: var(--error); }
+.privacy-inline { font-size: .85rem; margin-top: .4rem; }
+.legal h2 { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); margin-top: 2.2rem; }
+.legal code { font-size: .9em; background: var(--surface); padding: .05em .35em; border-radius: 4px; }

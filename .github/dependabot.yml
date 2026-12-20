@@ -1,0 +1,10 @@
+# Keeps npm dependencies current. Opens pull requests; nothing is merged automatically.
+# apps/affiliate and apps/education have no package.json of their own — they build with the root
+# dependencies (`astro build --root apps/...`), so the root entry covers all three properties.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

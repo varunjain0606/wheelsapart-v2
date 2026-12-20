@@ -1,0 +1,6 @@
+[
+  {
+    "id": "font-consistency",
+    "reason": "Mukta is loaded only on /channel (src/styles/fonts-hindi.css) to render Devanagari video titles; Sora + Inter remain the only pairing for all other text."
+  }
+]
