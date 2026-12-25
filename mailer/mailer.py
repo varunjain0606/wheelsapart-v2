@@ -129,7 +129,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             rec["sent"] = f"error: {e}"
             record(rec)
-            return self._json(502, {"ok": False, "error": "mail send failed"})
+            return self._json(502, {"ok": False, "error": "mail send failed: " + str(e)[:200]})
         record(rec)
         self._json(200, {"ok": True})
 

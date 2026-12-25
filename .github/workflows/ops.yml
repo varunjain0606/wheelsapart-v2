@@ -19,7 +19,7 @@ on:
         required: true
         type: choice
         default: status
-        options: [setup_vhost, setup_mailer, rollback, status]
+        options: [setup_vhost, setup_mailer, show_messages, rollback, status]
 
 permissions:
   contents: read
@@ -145,7 +145,16 @@ jobs:
           systemctl enable wheelsapart-mailer
           systemctl restart wheelsapart-mailer
           nginx -t && systemctl reload nginx
-          curl -sf --retry 8 --retry-delay 1 --retry-all-errors --resolve wheelsapart.com:443:127.0.0.1 -X POST -H "Content-Type: application/json" -d '{"name":"setup-test","email":"hello@wheelsapart.com","problem":"mailer setup check","source":"setup"}' -w "\npublic api via nginx: %{http_code}\n" https://wheelsapart.com/api/contact
+          curl -sf --retry 4 --retry-delay 1 --retry-all-errors --resolve wheelsapart.com:443:127.0.0.1 -X POST -H "Content-Type: application/json" -d '{"name":"setup-test","email":"info@wheelsapart.com","problem":"mailer setup check","source":"setup"}' -w "\npublic api via nginx: %{http_code}\n" https://wheelsapart.com/api/contact
+          EOS
+              ;;
+            show_messages)
+              $SSH "$VPS_USER@$VPS_HOST" 'bash -s' <<'EOS'
+          set -euo pipefail
+          echo "--- wheelsapart-mailer service"
+          systemctl is-active wheelsapart-mailer || true
+          echo "--- recent messages (/var/www/wheelsapart-data/messages.jsonl)"
+          tail -n 10 /var/www/wheelsapart-data/messages.jsonl 2>/dev/null || echo "(none yet)"
           EOS
               ;;
             rollback)
