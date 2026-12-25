@@ -1,0 +1,114 @@
+name: wheelsapart-v2 ops (manual)
+
+# Manual one-off jobs run over SSH from the GitHub runner (no laptop SSH):
+#   setup_vhost - point wheelsapart.com (+www) nginx vhost at
+#                 /var/www/wheelsapart-v2/current using the existing
+#                 LetsEncrypt cert. Backs up any previous vhost first.
+#                 Run ONCE before the first deploy (or to re-apply).
+#   rollback    - point main site `current` back at the previous release
+#   status      - show releases, current targets, certs, site HTTP codes
+#
+# Required GitHub settings: same DEPLOY_SSH_KEY secret / VPS_HOST / VPS_USER
+# variables as the deploy workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Task to run"
+        required: true
+        type: choice
+        default: status
+        options: [setup_vhost, rollback, status]
+
+permissions:
+  contents: read
+
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run ops task on vps4
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST || '72.60.236.32' }}
+          VPS_USER: ${{ vars.VPS_USER || 'root' }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          TASK: ${{ inputs.task }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::DEPLOY_SSH_KEY secret is not set."
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          SSH="ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30"
+          case "$TASK" in
+            setup_vhost)
+              $SSH "$VPS_USER@$VPS_HOST" 'bash -s' <<'EOS'
+          set -euo pipefail
+          TS=$(date +%Y%m%d_%H%M%S)
+          mkdir -p /root/nginx-backups/$TS /var/www/wheelsapart-v2/releases
+          # Back up and disable any existing enabled vhost for wheelsapart.com
+          for f in /etc/nginx/sites-enabled/*; do
+            [ -e "$f" ] || continue
+            if grep -q "wheelsapart\.com" "$f"; then
+              cp -aL "$f" "/root/nginx-backups/$TS/"
+              if [ "$(basename "$f")" != "wheelsapart-v2" ]; then
+                rm -f "$f"
+                echo "moved aside: $f (backup in /root/nginx-backups/$TS)"
+              fi
+            fi
+          done
+          # Bootstrap release so `current` always resolves
+          if [ ! -e /var/www/wheelsapart-v2/current ]; then
+            mkdir -p /var/www/wheelsapart-v2/releases/release_bootstrap
+            printf "<!doctype html><title>wheelsapart.com</title><p>Deploying latest build…</p>\n" > /var/www/wheelsapart-v2/releases/release_bootstrap/index.html
+            ln -sfn /var/www/wheelsapart-v2/releases/release_bootstrap /var/www/wheelsapart-v2/current
+          fi
+          cat > /etc/nginx/sites-available/wheelsapart-v2 <<'NGINX'
+          server {
+              listen 80;
+              server_name wheelsapart.com www.wheelsapart.com;
+              root /var/www/wheelsapart-v2/current;
+              index index.html;
+              gzip on;
+              location / { try_files $uri $uri/ =404; }
+              location ~* \.(css|js|mjs|webp|png|jpg|jpeg|gif|svg|ico|woff2?|txt)$ {
+                  expires 7d;
+                  add_header Cache-Control "public, immutable";
+                  try_files $uri =404;
+              }
+          }
+          server {
+              listen 443 ssl http2;
+              server_name wheelsapart.com www.wheelsapart.com;
+              ssl_certificate /etc/letsencrypt/live/wheelsapart.com/fullchain.pem;
+              ssl_certificate_key /etc/letsencrypt/live/wheelsapart.com/privkey.pem;
+              root /var/www/wheelsapart-v2/current;
+              index index.html;
+              gzip on;
+              location / { try_files $uri $uri/ =404; }
+              location ~* \.(css|js|mjs|webp|png|jpg|jpeg|gif|svg|ico|woff2?|txt)$ {
+                  expires 7d;
+                  add_header Cache-Control "public, immutable";
+                  try_files $uri =404;
+              }
+          }
+          NGINX
+          ln -sfn /etc/nginx/sites-available/wheelsapart-v2 /etc/nginx/sites-enabled/wheelsapart-v2
+          nginx -t
+          systemctl reload nginx
+          echo "vhost installed; backups in /root/nginx-backups/$TS"
+          curl -sk -o /dev/null -w "https wheelsapart.com: %{http_code}\n" -H "Host: wheelsapart.com" https://127.0.0.1/
+          EOS
+              ;;
+            rollback)
+              $SSH "$VPS_USER@$VPS_HOST" 'cd /var/www/wheelsapart-v2/releases && PREV=$(ls -1dt release_* | grep -v bootstrap | sed -n 2p) && test -n "$PREV" && ln -sfn "/var/www/wheelsapart-v2/releases/$PREV" /var/www/wheelsapart-v2/current && echo "rolled back to $PREV" && curl -sk -o /dev/null -w "https: %{http_code}\n" -H "Host: wheelsapart.com" https://127.0.0.1/'
+              ;;
+            status)
+              $SSH "$VPS_USER@$VPS_HOST" "echo '--- v2 releases'; ls -1dt /var/www/wheelsapart-v2/releases/release_* 2>/dev/null | head -n 5; echo '--- current targets'; readlink /var/www/wheelsapart-v2/current /var/www/wheelsapart-affiliate/current /var/www/wheelsapart-education/current 2>/dev/null; echo '--- certs'; ls /etc/letsencrypt/live 2>/dev/null; echo '--- https wheelsapart.com:'; curl -sk -o /dev/null -w '%{http_code}\n' -H 'Host: wheelsapart.com' https://127.0.0.1/; echo '--- nginx test:'; nginx -t 2>&1 | tail -n 1"
+              ;;
+          esac
