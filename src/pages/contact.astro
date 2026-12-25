@@ -80,7 +80,7 @@ import Base from '../layouts/Base.astro';
           <button class="btn" type="submit">Send — reply within one working day</button>
         </div>
         <p class="form-note" id="form-status" role="status" aria-live="polite">
-          On submit here, your message opens in your email app addressed to the contact inbox (preview build — the production form posts to a worker). Nothing is stored on this page.
+          On submit, your enquiry is emailed straight to our inbox at hello@wheelsapart.com. We reply within one working day.
         </p>
       </form>
 
@@ -96,7 +96,7 @@ import Base from '../layouts/Base.astro';
         <div class="not-list" style="margin-top:1.5rem">
           <h3>Before you write</h3>
           <ul>
-            <li>TODO(owner): confirm the contact inbox and WhatsApp number; the addresses above are placeholders until then.</li>
+            <li>TODO(owner): add the WhatsApp number here once confirmed. The inbox above (hello@wheelsapart.com) is live.</li>
             <li>No newsletter will be added to your address. The form is for your enquiry only.</li>
           </ul>
         </div>
@@ -129,17 +129,34 @@ import Base from '../layouts/Base.astro';
         if (!consent.checked) { ok = false; errConsent.textContent = 'Please tick the box so we can use your details to reply.'; consent.setAttribute('aria-invalid', 'true'); }
         else { errConsent.textContent = ''; consent.removeAttribute('aria-invalid'); }
         if (!ok) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
-        var subject = encodeURIComponent('Enquiry from ' + document.getElementById('f-company').value + ' — Wheels Apart');
-        var body = encodeURIComponent(
-          'Name: ' + name.value + '\nEmail: ' + email.value +
-          '\nCompany: ' + document.getElementById('f-company').value +
-          '\nPhone/WhatsApp: ' + document.getElementById('f-phone').value +
-          '\nBudget: ' + document.getElementById('f-budget').value +
-          '\nTimeline: ' + document.getElementById('f-timeline').value +
-          '\n\nTrying to fix:\n' + problem.value
-        );
-        document.getElementById('form-status').textContent = 'Opening your email app with the message addressed to hello@wheelsapart.com. Press send there to deliver it.';
-        window.location.href = 'mailto:hello@wheelsapart.com?subject=' + subject + '&body=' + body;
+        var status = document.getElementById('form-status');
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        var btnText = btn.textContent;
+        btn.textContent = 'Sending…';
+        status.textContent = 'Sending your enquiry to hello@wheelsapart.com…';
+        function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.value.trim(), email: email.value.trim(), company: val('f-company'),
+            phone: val('f-phone'), problem: problem.value.trim(), budget: val('f-budget'),
+            timeline: val('f-timeline'), consent: true, source: 'contact',
+            website: (form.querySelector('input[name="website"]') || {}).value || ''
+          })
+        }).then(function (r) { return r.json().then(function (j) { return r.ok && j.ok; }).catch(function () { return r.ok; }); })
+          .catch(function () { return false; })
+          .then(function (sent) {
+            btn.disabled = false;
+            btn.textContent = btnText;
+            if (sent) {
+              status.textContent = 'Thank you, ' + name.value.trim().split(' ')[0] + ' — your message is on its way to hello@wheelsapart.com. We reply within one working day.';
+              form.reset();
+            } else {
+              status.textContent = 'Sorry, sending failed just now. Please email hello@wheelsapart.com directly — we reply within one working day.';
+            }
+          });
       });
     })();
   </script>

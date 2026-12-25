@@ -235,7 +235,22 @@ import Base from '../layouts/Base.astro';
           return;
         }
         consentErr.textContent = ''; consent.removeAttribute('aria-invalid');
-        note.textContent = 'Noted for ' + email.value + '. In production this sends from the contact worker — see TODO(owner) in the README.';
+        var btn = planForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        note.textContent = 'Sending your plan request…';
+        var diag = document.getElementById('diagnosis-title');
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), consent: true, source: 'check-plan', diagnosis: diag ? diag.textContent.trim() : '' })
+        }).then(function (r) { return r.json().then(function (j) { return r.ok && j.ok; }).catch(function () { return r.ok; }); })
+          .catch(function () { return false; })
+          .then(function (sent) {
+            btn.disabled = false;
+            note.textContent = sent
+              ? 'Done — your one-page plan is on its way to ' + email.value.trim() + ' from hello@wheelsapart.com. (Check spam just in case.)'
+              : 'Sorry, sending failed just now. Please email hello@wheelsapart.com and mention your readiness check.';
+          });
       });
     })();
   </script>

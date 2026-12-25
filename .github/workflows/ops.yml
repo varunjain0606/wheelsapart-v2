@@ -19,7 +19,7 @@ on:
         required: true
         type: choice
         default: status
-        options: [setup_vhost, rollback, status]
+        options: [setup_vhost, setup_mailer, rollback, status]
 
 permissions:
   contents: read
@@ -28,12 +28,14 @@ jobs:
   ops:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Run ops task on vps4
         env:
           VPS_HOST: ${{ vars.VPS_HOST || '72.60.236.32' }}
           VPS_USER: ${{ vars.VPS_USER || 'root' }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           TASK: ${{ inputs.task }}
+          MAILER_SMTP_PASS: ${{ secrets.MAILER_SMTP_PASS }}
         run: |
           set -euo pipefail
           if [ -z "$DEPLOY_SSH_KEY" ]; then
@@ -75,6 +77,11 @@ jobs:
               root /var/www/wheelsapart-v2/current;
               index index.html;
               gzip on;
+              location /api/ {
+                  proxy_pass http://127.0.0.1:8801;
+                  proxy_set_header Host $host;
+                  client_max_body_size 64k;
+              }
               location / { try_files $uri $uri/ =404; }
               location ~* \.(css|js|mjs|webp|png|jpg|jpeg|gif|svg|ico|woff2?|txt)$ {
                   expires 7d;
@@ -90,6 +97,11 @@ jobs:
               root /var/www/wheelsapart-v2/current;
               index index.html;
               gzip on;
+              location /api/ {
+                  proxy_pass http://127.0.0.1:8801;
+                  proxy_set_header Host $host;
+                  client_max_body_size 64k;
+              }
               location / { try_files $uri $uri/ =404; }
               location ~* \.(css|js|mjs|webp|png|jpg|jpeg|gif|svg|ico|woff2?|txt)$ {
                   expires 7d;
@@ -103,6 +115,37 @@ jobs:
           systemctl reload nginx
           echo "vhost installed; backups in /root/nginx-backups/$TS"
           curl -sk -o /dev/null -w "https wheelsapart.com: %{http_code}\n" -H "Host: wheelsapart.com" https://127.0.0.1/
+          EOS
+              ;;
+            setup_mailer)
+              if [ -z "$MAILER_SMTP_PASS" ]; then
+                echo "::error::MAILER_SMTP_PASS secret is not set. Run: gh secret set MAILER_SMTP_PASS --repo wheelsapart/wheelsapart-v2"
+                exit 1
+              fi
+              $SSH "$VPS_USER@$VPS_HOST" "mkdir -p /opt/wheelsapart-mailer /var/www/wheelsapart-data"
+              scp -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new mailer/mailer.py mailer/wheelsapart-mailer.service "$VPS_USER@$VPS_HOST:/opt/wheelsapart-mailer/"
+              if ! $SSH "$VPS_USER@$VPS_HOST" "test -f /opt/wheelsapart-mailer/mailer.env"; then
+                printf 'SMTP_USER=info@wheelsapart.com\nSMTP_PASS=%s\nMAIL_TO=info@wheelsapart.com\nMSG_DIR=/var/www/wheelsapart-data\n' "$MAILER_SMTP_PASS" > /tmp/mailer.env
+                scp -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new /tmp/mailer.env "$VPS_USER@$VPS_HOST:/opt/wheelsapart-mailer/mailer.env"
+                $SSH "$VPS_USER@$VPS_HOST" "chmod 600 /opt/wheelsapart-mailer/mailer.env"
+              fi
+              $SSH "$VPS_USER@$VPS_HOST" 'bash -s' <<'EOS'
+          set -euo pipefail
+          cp /opt/wheelsapart-mailer/wheelsapart-mailer.service /etc/systemd/system/wheelsapart-mailer.service
+          python3 - <<'PY'
+          import re
+          p = "/etc/nginx/sites-available/wheelsapart-v2"
+          s = open(p).read()
+          s = re.sub(r"location /api/ \{[^}]*\}\n?", "", s)
+          block = "    location /api/ {\n        proxy_pass http://127.0.0.1:8801;\n        proxy_set_header Host $host;\n        client_max_body_size 64k;\n    }\n"
+          s = s.replace("    location / {", block + "    location / {")
+          open(p, "w").write(s)
+          PY
+          systemctl daemon-reload
+          systemctl enable wheelsapart-mailer
+          systemctl restart wheelsapart-mailer
+          nginx -t && systemctl reload nginx
+          curl -sf --retry 8 --retry-delay 1 --retry-all-errors --resolve wheelsapart.com:443:127.0.0.1 -X POST -H "Content-Type: application/json" -d '{"name":"setup-test","email":"hello@wheelsapart.com","problem":"mailer setup check","source":"setup"}' -w "\npublic api via nginx: %{http_code}\n" https://wheelsapart.com/api/contact
           EOS
               ;;
             rollback)
