@@ -124,11 +124,9 @@ jobs:
               fi
               $SSH "$VPS_USER@$VPS_HOST" "mkdir -p /opt/wheelsapart-mailer /var/www/wheelsapart-data"
               scp -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new mailer/mailer.py mailer/wheelsapart-mailer.service "$VPS_USER@$VPS_HOST:/opt/wheelsapart-mailer/"
-              if ! $SSH "$VPS_USER@$VPS_HOST" "test -f /opt/wheelsapart-mailer/mailer.env"; then
-                printf 'SMTP_USER=info@wheelsapart.com\nSMTP_PASS=%s\nMAIL_TO=info@wheelsapart.com\nMSG_DIR=/var/www/wheelsapart-data\n' "$MAILER_SMTP_PASS" > /tmp/mailer.env
-                scp -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new /tmp/mailer.env "$VPS_USER@$VPS_HOST:/opt/wheelsapart-mailer/mailer.env"
-                $SSH "$VPS_USER@$VPS_HOST" "chmod 600 /opt/wheelsapart-mailer/mailer.env"
-              fi
+              printf 'SMTP_USER=info@wheelsapart.com\nSMTP_PASS=%s\nMAIL_TO=info@wheelsapart.com\nMSG_DIR=/var/www/wheelsapart-data\n' "$MAILER_SMTP_PASS" > /tmp/mailer.env
+              scp -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new /tmp/mailer.env "$VPS_USER@$VPS_HOST:/opt/wheelsapart-mailer/mailer.env"
+              $SSH "$VPS_USER@$VPS_HOST" "chmod 600 /opt/wheelsapart-mailer/mailer.env"
               $SSH "$VPS_USER@$VPS_HOST" 'bash -s' <<'EOS'
           set -euo pipefail
           cp /opt/wheelsapart-mailer/wheelsapart-mailer.service /etc/systemd/system/wheelsapart-mailer.service
