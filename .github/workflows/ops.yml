@@ -54,7 +54,7 @@ jobs:
           # Back up and disable any existing enabled vhost for wheelsapart.com
           for f in /etc/nginx/sites-enabled/*; do
             [ -e "$f" ] || continue
-            if grep -q "wheelsapart\.com" "$f"; then
+            if grep -qE "server_name[[:space:]]+(www\.)?wheelsapart\.com([[:space:]]|;)" "$f"; then
               cp -aL "$f" "/root/nginx-backups/$TS/"
               if [ "$(basename "$f")" != "wheelsapart-v2" ]; then
                 rm -f "$f"
