@@ -83,6 +83,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self._json(204, {})
 
+    def do_HEAD(self):
+        self.send_response(405)
+        self.send_header("Allow", "POST")
+        self.end_headers()
+
     def do_POST(self):
         if self.path.split("?")[0].removeprefix("/api") != "/contact":
             return self._json(404, {"ok": False, "error": "not found"})

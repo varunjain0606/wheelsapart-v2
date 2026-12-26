@@ -115,6 +115,9 @@ import Base from '../layouts/Base.astro';
                 <p class="hint">Optional. One email with the first step written out. No newsletter, no sequence.</p>
                 <input id="plan-email" type="email" autocomplete="email" placeholder="you@yourcompany.in" aria-describedby="plan-privacy" />
               </div>
+              <div class="hp" aria-hidden="true">
+                <label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
               <div class="privacy-note" id="plan-privacy">
                 <p class="privacy-note-h">What we do with this</p>
                 <p>Your answers never leave this page. If you ask for the plan, we use your email only to send it, then delete it within 12 months. <a href="/legal/privacy">Privacy notice</a></p>
@@ -242,7 +245,7 @@ import Base from '../layouts/Base.astro';
         fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email.value.trim(), consent: true, source: 'check-plan', diagnosis: diag ? diag.textContent.trim() : '' })
+          body: JSON.stringify({ email: email.value.trim(), consent: true, source: 'check-plan', diagnosis: diag ? diag.textContent.trim() : '', website: ((planForm.querySelector('input[name="website"]') || {}).value || '') })
         }).then(function (r) { return r.json().then(function (j) { return r.ok && j.ok; }).catch(function () { return r.ok; }); })
           .catch(function () { return false; })
           .then(function (sent) {

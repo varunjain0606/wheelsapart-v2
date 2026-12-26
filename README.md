@@ -7,7 +7,7 @@ This build covers **Phase 0 + 1 + the City Money Index (Phase 2)** of the site
 build brief (`1_4970118017284311411.md` in the owner's Downloads). The affiliate
 and education subdomains are Phase 3/4: local preview apps live in
 `apps/affiliate` and `apps/education`, and the main footer links to them in dev.
-Neither subdomain has DNS yet, and both preview apps are `noindex` until launch.
+Neither subdomain has DNS yet (footer cards render unlinked in production until DNS lands), and both preview apps are `noindex` until launch.
 
 ## Run locally
 
@@ -101,7 +101,7 @@ Cloudflare preview URL before launch (brief §15.1).
 ## TODO(owner) — decisions and facts only the owner can supply
 
 1. Confirm price bands on `/pricing` (₹75k–₹2.5L / ₹1.5L–₹4L / ₹3L–₹8L are indicative placeholders).
-2. Confirm contact inbox (currently `hello@wheelsapart.com` placeholder) and WhatsApp number.
+2. Confirm contact inbox (`hello@wheelsapart.com`, alias of the info@ mailbox) and WhatsApp number.
 3. Confirm YouTube channel handle; replace preview `src/data/videos.json` with real latest videos.
 4. Attach sources behind every City Money Index row (publisher, URL, access date); figures are
    labelled preview and caveated per project.

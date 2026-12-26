@@ -110,14 +110,28 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
               <strong>wheelsapart.com</strong>
               <span>Consultancy — this site. You are here.</span>
             </a>
-            <a class="prop-card" href={affiliateUrl} rel="noopener">
-              <strong>affiliate.wheelsapart.com</strong>
-              <span>{affiliateState}</span>
-            </a>
-            <a class="prop-card" href={educationUrl} rel="noopener">
-              <strong>education.wheelsapart.com</strong>
-              <span>{educationState}</span>
-            </a>
+            {import.meta.env.DEV ? (
+              <a class="prop-card" href={affiliateUrl} rel="noopener">
+                <strong>affiliate.wheelsapart.com</strong>
+                <span>{affiliateState}</span>
+              </a>
+            ) : (
+              <span class="prop-card">
+                <strong>affiliate.wheelsapart.com</strong>
+                <span>{affiliateState}</span>
+              </span>
+            )}
+            {import.meta.env.DEV ? (
+              <a class="prop-card" href={educationUrl} rel="noopener">
+                <strong>education.wheelsapart.com</strong>
+                <span>{educationState}</span>
+              </a>
+            ) : (
+              <span class="prop-card">
+                <strong>education.wheelsapart.com</strong>
+                <span>{educationState}</span>
+              </span>
+            )}
           </nav>
           <nav aria-label="Legal and elsewhere">
             <h3>Legal &amp; elsewhere</h3>

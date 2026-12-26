@@ -70,33 +70,43 @@ jobs:
             printf "<!doctype html><title>wheelsapart.com</title><p>Deploying latest build…</p>\n" > /var/www/wheelsapart-v2/releases/release_bootstrap/index.html
             ln -sfn /var/www/wheelsapart-v2/releases/release_bootstrap /var/www/wheelsapart-v2/current
           fi
+          mkdir -p /root/nginx-backups/$TS
+          [ -f /etc/nginx/sites-available/wheelsapart-v2 ] && cp -a /etc/nginx/sites-available/wheelsapart-v2 /root/nginx-backups/$TS/wheelsapart-v2.bak || true
           cat > /etc/nginx/sites-available/wheelsapart-v2 <<'NGINX'
           server {
               listen 80;
-              server_name wheelsapart.com www.wheelsapart.com;
-              root /var/www/wheelsapart-v2/current;
-              index index.html;
-              gzip on;
-              location /api/ {
-                  proxy_pass http://127.0.0.1:8801;
-                  proxy_set_header Host $host;
-                  client_max_body_size 64k;
-              }
-              location / { try_files $uri $uri/ =404; }
-              location ~* \.(css|js|mjs|webp|png|jpg|jpeg|gif|svg|ico|woff2?|txt)$ {
-                  expires 7d;
-                  add_header Cache-Control "public, immutable";
+              server_name www.wheelsapart.com;
+              location / { return 301 https://wheelsapart.com$request_uri; }
+          }
+          server {
+              listen 80;
+              server_name wheelsapart.com;
+              location /.well-known/acme-challenge/ {
+                  root /var/www/html;
                   try_files $uri =404;
               }
+              location / { return 301 https://wheelsapart.com$request_uri; }
           }
           server {
               listen 443 ssl http2;
-              server_name wheelsapart.com www.wheelsapart.com;
+              server_name www.wheelsapart.com;
+              ssl_certificate /etc/letsencrypt/live/wheelsapart.com/fullchain.pem;
+              ssl_certificate_key /etc/letsencrypt/live/wheelsapart.com/privkey.pem;
+              location / { return 301 https://wheelsapart.com$request_uri; }
+          }
+          server {
+              listen 443 ssl http2;
+              server_name wheelsapart.com;
               ssl_certificate /etc/letsencrypt/live/wheelsapart.com/fullchain.pem;
               ssl_certificate_key /etc/letsencrypt/live/wheelsapart.com/privkey.pem;
               root /var/www/wheelsapart-v2/current;
               index index.html;
               gzip on;
+              add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+              add_header X-Content-Type-Options "nosniff" always;
+              add_header X-Frame-Options "SAMEORIGIN" always;
+              add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+              error_page 404 /404.html;
               location /api/ {
                   proxy_pass http://127.0.0.1:8801;
                   proxy_set_header Host $host;
