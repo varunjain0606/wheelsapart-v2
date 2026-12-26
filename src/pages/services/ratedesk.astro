@@ -1,0 +1,356 @@
+---
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import services from '../../data/services.json';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'RateDesk',
+  applicationCategory: 'BusinessApplication',
+  description: 'Cited price, availability and spec answers over a distributor’s own supplier documents.',
+  offers: { '@type': 'Offer', priceCurrency: 'INR', description: services.ratedesk.band },
+};
+
+const subtopics = [
+  { t: 'One search box', d: 'PDF price lists, Excel or CSV rate sheets and stock exports in one ranked index. Ask in plain words; the answer copies only from stored facts with validity windows.' },
+  { t: 'Cited answers', d: 'Every number carries document · page or sheet · cell, plus the list validity date. No source, no answer — refusals are deliberate.' },
+  { t: 'Glean-style home', d: 'Answer and numbered sources on the left; chart and live dashboard rail on desktop, stacked on mobile. Dashboard tab, review queue and document upload stay one click away in production.' },
+  { t: 'Review before serve', d: 'Owners approve, edit or reject landed documents and facts. Viewers search; sensitive cost fields stay gated by role.' },
+  { t: 'WhatsApp for field staff', d: 'Registered phone numbers get the same cited pipeline on WhatsApp; unknown numbers get a registration reply (pilot wiring on your call).' },
+  { t: 'Connectors and alerts', d: 'Drive, Confluence, read-only DB SELECT or listed URLs ingest on a schedule; expiry bands and pass-through reports for list windows (scoped in pilot).' },
+];
+---
+<ServiceDetail
+  title="RateDesk: cited answers over your price lists | Wheels Apart"
+  description="RateDesk is the productised S/03 shape for distributors: one search over supplier PDFs and spreadsheets, cited answers, chart and dashboard rail, review queue and WhatsApp — priced in the S/03 band."
+  path="/services/ratedesk"
+  h1="RateDesk"
+  lede="One search box over your supplier price lists, stock sheets and spec tables — cited answers with numbered sources, a chart beside them on desktop, and a review queue before anything goes live. Built for distributors and dealers sitting on PDF and Excel from suppliers; pilot terms on a call."
+  problemTitle="“Three suppliers, three spellings, three prices in three WhatsApp forwards.”"
+  problem={[
+    'Your staff quote from scanned PDFs and forwarded Excel files. The same SKU shows up as Kirti, KIRTI and Sharma with different rupee rates — and nobody is sure which list is still valid.',
+    'A fluent chatbot makes that worse. RateDesk only answers from landed facts with citations and validity windows — otherwise it refuses.',
+    'This page is the product framing for service S/03 (“Chat with your own data”). Same price band, scoped to price/availability/spec retrieval for distributors.',
+  ]}
+  subtopics={subtopics}
+  price={services.ratedesk.band}
+  priceNote="Hosting + model usage at cost; written quote after pilot scope on a call"
+  timeline={services.ratedesk.timeline}
+  need={[
+    'A sample of real supplier lists as you already store them (PDF, Excel, CSV) — scans welcome.',
+    'Ten questions your counter staff actually ask, written by the people who answer them today.',
+    'One owner for the review queue during pilot — two scheduled hours for the acceptance test.',
+  ]}
+  notDo={[
+    'No source, no answer — prices and counts are never invented.',
+    'No unauthorised sensitive fields (e.g. landed cost) for roles that should not see them.',
+    'Superseded prices are never shown as current; expired lists surface in alerts, not as today’s rate.',
+  ]}
+  proof={[
+    { href: '#ratedesk-real', label: 'Real Bengaluru menus, asked cold', note: 'Public Zomato order pages processed 25 Dec 2026 — dosa and biryani prices below, each with its source page.' },
+    { href: '#ratedesk-mini', label: 'Miniature on this page', note: 'Browser-only Glean-style sample below — invented fixture data, not a live tenant.' },
+    { href: '/work/rag-demo', label: 'Broader document-search sample', note: 'Keyword retrieval over a labelled demo corpus; production adds reranking.' },
+    { href: '/work/rag-poc', label: 'Case study: 10 of 10, with citations', note: 'Scanned 40-page price list + spreadsheet + database table, POC 2026 (site proof).' },
+    { href: '/services/rag', label: 'Parent service S/03', note: 'Full “Chat with your own data” scope and subtopics.' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="block ratedesk-mini-block" id="ratedesk-real" slot="extra">
+    <div class="wrap">
+      <p class="kicker">Real public data — Bengaluru, 25 Dec 2026</p>
+      <h2>Famous names, public menus, asked cold</h2>
+      <p class="measure muted">On 25–26 Dec 2026 the demo processed pages anyone can open: Zomato order pages for twelve famous Bengaluru restaurants — <a class="text-link" href="https://www.zomato.com/bangalore/toit-indiranagar/order" rel="noopener">Toit (Indiranagar)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/meghana-foods-indiranagar/order" rel="noopener">Meghana Foods</a>, <a class="text-link" href="https://www.zomato.com/bangalore/ctr-shri-sagar-since-1920-malleshwaram-bangalore/order" rel="noopener">CTR Shri Sagar (since 1920, Malleshwaram)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/vidyarthi-bhavan-since-1943-basavanagudi-bangalore/order" rel="noopener">Vidyarthi Bhavan (since 1943, Basavanagudi)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/airlines-hotel-lavelle-road/order" rel="noopener">Airlines Hotel (Lavelle Road)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/empire-restaurant-since-1966-koramangala-5th-block-bangalore/order" rel="noopener">Empire (since 1966, Koramangala)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/truffles-indiranagar/order" rel="noopener">Truffles (Indiranagar)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/nagarjuna-since-1984-indiranagar-bangalore/order" rel="noopener">Nagarjuna (since 1984, Indiranagar)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/donne-biriyani-mane-1-indiranagar/order" rel="noopener">Donne Biriyani Mane</a>, <a class="text-link" href="https://www.zomato.com/bangalore/sharief-bhai-biryani-koramangala-5th-block-bangalore/order" rel="noopener">Sharief Bhai Biryani</a>, <a class="text-link" href="https://www.zomato.com/bangalore/veena-stores-since-1977-malleshwaram-bangalore/order" rel="noopener">Veena Stores (since 1977, Malleshwaram)</a>, <a class="text-link" href="https://www.zomato.com/bangalore/new-taaza-thindi-electronic-city-bangalore/order" rel="noopener">New Taaza Thindi</a> — 1,217 priced items in all — and Eternal&rsquo;s FY25 annual report. Every question below was typed exactly as written. Prices are as shown on Zomato that day; decimals are pre-tax where Zomato shows them that way.</p>
+
+      <div class="rd-real-grid">
+        <article class="ratedesk-panel" data-reveal>
+          <p class="ratedesk-panel-k">Question: &ldquo;cheapest masala dose&rdquo;</p>
+          <div class="ratedesk-bar-row"><span class="ratedesk-bar-label">CTR Shri Sagar</span><div class="ratedesk-bar-track"><div class="ratedesk-bar-fill" style="width:83%"></div></div><span class="ratedesk-bar-val">₹95.24</span></div>
+          <div class="ratedesk-bar-row"><span class="ratedesk-bar-label">Vidyarthi Bhavan</span><div class="ratedesk-bar-track"><div class="ratedesk-bar-fill" style="width:100%"></div></div><span class="ratedesk-bar-val">₹115</span></div>
+          <p class="small muted">RateDesk compare answer, both rows cited to their menu tables. CTR spells it &ldquo;Masala Dosa&rdquo;, Vidyarthi &ldquo;Masale Dose&rdquo; — the search handles both. Sources: Zomato order pages above, fetched 25–26 Dec 2026. Also in the same index: Airlines Hotel Masala Dosa ₹110 and New Taaza Thindi Masala Dosa ₹109 (asked as &ldquo;compare Masala Dosa price across suppliers&rdquo;, 26 Dec 2026).</p>
+          <p class="small">Same Masale Dose on <a class="text-link" href="https://vidyarthibhavanonline.com/menu" rel="noopener">Vidyarthi Bhavan&rsquo;s own ordering site</a>: ₹90 (accessed 25 Dec 2026). A ₹25 channel gap — seconds here, minutes of clicking by hand.</p>
+        </article>
+
+        <article class="ratedesk-panel" data-reveal>
+          <p class="ratedesk-panel-k">Meghana Foods, Indiranagar</p>
+          <dl class="ratedesk-stats">
+            <div><dt>Chicken Biryani</dt><dd>₹365</dd></div>
+            <div><dt>Mutton Biryani</dt><dd>₹490</dd></div>
+          </dl>
+          <p class="small muted">Asked: &ldquo;Meghana Chicken Biryani price&rdquo; and &ldquo;Mutton Biryani price Meghana&rdquo; — each answered from its menu row, cited. Source: <a class="text-link" href="https://www.zomato.com/bangalore/meghana-foods-indiranagar/order" rel="noopener">Zomato order page</a>, fetched 25 Dec 2026. The same page carried 158 priced items into the demo index. Same index, bigger ticket: Empire&rsquo;s Party Combo at ₹2,011 and Nagarjuna&rsquo;s Andhra Meals box at ₹400, each asked cold on 26 Dec 2026 (sources: their Zomato pages above).</p>
+        </article>
+
+        <article class="ratedesk-panel" data-reveal>
+          <p class="ratedesk-panel-k">The corpus behind the questions</p>
+          <p class="small" style="margin-top:0">Eternal (Zomato&rsquo;s parent) FY25, from its <a class="text-link" href="https://b.zmtcdn.com/investor-relations/Eternal_Annual_Report_2024-25.pdf" rel="noopener">Annual Report 2024-25</a>: Blinkit — 424 million orders, ₹22,371 crore net order value, 1,301 stores at Mar-25. Zomato food delivery — 853 million orders, ₹32,862 crore net order value. Swiggy FY25 revenue from operations: ₹15,226.76 crore, up 35% year on year (<a class="text-link" href="https://www.swiggy.com/corporate/wp-content/uploads/2025/07/Swiggy-Annual-Report-FY-2024-25.pdf" rel="noopener">Swiggy Annual Report 2024-25</a>).</p>
+          <p class="small muted">Honest limit, on the record: Eternal&rsquo;s Q4FY25 shareholders-letter annexure tables are images. Quarter-column questions from that letter are not yet reliable in RateDesk. Menu tables and report text tables are the proven shape today.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block ratedesk-mini-block" id="ratedesk-mini" slot="extra">
+    <div class="wrap">
+      <p class="kicker">Try the layout</p>
+      <h2>Miniature console (this page only)</h2>
+      <p class="measure muted">A static browser-only sketch of the production Glean-style home: search on the left with numbered source chips, bar chart and dashboard stats in the right rail on wide screens; stacked below on narrow screens. All numbers below are <strong>invented sample data</strong> from the same synthetic fixture shape as the offline eval tenant — not a live API call.</p>
+
+      <div class="ratedesk-glean" data-reveal>
+        <div class="ratedesk-glean-main">
+          <div class="demo ratedesk-demo">
+            <div class="demo-head">
+              <h2 style="font-size:1.2rem;margin:0">Search</h2>
+              <p>Sample tenant · fixture data only · no network</p>
+            </div>
+            <div class="demo-body">
+              <div id="rd-answer" class="ratedesk-answer" aria-live="polite">
+                <p class="demo-empty">Pick a sample question or type one that matches the fixture set.</p>
+              </div>
+              <div id="rd-sources" class="ratedesk-sources" hidden></div>
+              <div class="demo-chips" id="rd-chips" role="group" aria-label="Sample questions">
+                <button type="button" class="demo-chip" data-rd-q="cpvc">Compare 25mm CPVC Pipe SDR 11 rates across suppliers</button>
+                <button type="button" class="demo-chip" data-rd-q="valid">Which Sharma CPVC list is valid today?</button>
+                <button type="button" class="demo-chip" data-rd-q="refuse">What is the Mumbai depot phone number?</button>
+              </div>
+              <form class="demo-form" id="rd-form" novalidate>
+                <label for="rd-input">Your question</label>
+                <div class="demo-row">
+                  <input id="rd-input" type="text" autocomplete="off" placeholder="e.g. compare CPVC 25mm SDR 11" />
+                  <button class="btn" type="submit">Ask</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <aside class="ratedesk-glean-rail" aria-label="Chart and dashboard sample">
+          <div class="ratedesk-panel">
+            <p class="ratedesk-panel-k">Compare · sample rates</p>
+            <div class="ratedesk-bars" id="rd-chart" role="img" aria-label="Bar chart of sample per-piece rates"></div>
+            <p class="small muted">Per pc, invented demo rows — Kirti ₹388, KIRTI ₹398, Sharma ₹412 (fixture labels).</p>
+          </div>
+          <div class="ratedesk-panel">
+            <p class="ratedesk-panel-k">Dashboard · sample</p>
+            <dl class="ratedesk-stats">
+              <div><dt>Current rate rows</dt><dd>1,248</dd></div>
+              <div><dt>Lists expiring ≤7d</dt><dd>2</dd></div>
+              <div><dt>Documents in review</dt><dd>4</dd></div>
+              <div><dt>Suppliers</dt><dd>11</dd></div>
+            </dl>
+            <p class="small muted">Counts labelled invented for this miniature — production serves from <code>GET /v1/dashboard</code> on your tenant.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</ServiceDetail>
+
+<script>
+  (function () {
+    var FIXTURES = {
+      cpvc: {
+        text: 'For 25mm CPVC Pipe SDR 11 (per pc), the landed sample rows are: Kirti ₹388 [1], KIRTI ₹398 [2], Sharma ₹412 [3]. Sharma is highest in this invented trio; confirm validity dates before quoting.',
+        sources: [
+          { n: 1, doc: 'Kirti Plastics — Nov 2026 PDF', page: 'p. 6' },
+          { n: 2, doc: 'KIRTI rate sheet — CSV export', page: 'row 142' },
+          { n: 3, doc: 'Sharma Polymers — Oct 2026 scan', page: 'p. 9' },
+        ],
+        bars: [
+          { label: 'Kirti', val: 388 },
+          { label: 'KIRTI', val: 398 },
+          { label: 'Sharma', val: 412 },
+        ],
+      },
+      valid: {
+        text: 'Sharma Polymers CPVC list valid 1 Oct 2026 – 31 Dec 2026 [1]. An older Sharma scan dated Mar 2026 is superseded and must not be quoted as current.',
+        sources: [{ n: 1, doc: 'Sharma Polymers — Oct 2026 scan', page: 'cover + p. 1' }],
+        bars: [{ label: 'Sharma (current)', val: 412 }],
+      },
+      refuse: {
+        text: 'No reliable answer in the sample corpus. RateDesk refuses when no cited fact matches — phone numbers and depot contacts are out of scope for this miniature.',
+        sources: [],
+        bars: [],
+      },
+    };
+
+    function matchKey(q) {
+      var s = q.toLowerCase();
+      if (/cpvc|25\s*mm|sdr\s*11|compare|rate|kirti|sharma/.test(s) && !/phone|depot|mumbai/.test(s)) return 'cpvc';
+      if (/valid|expir|sharma|current|today/.test(s)) return 'valid';
+      return 'refuse';
+    }
+
+    var answerEl = document.getElementById('rd-answer');
+    var srcEl = document.getElementById('rd-sources');
+    var chartEl = document.getElementById('rd-chart');
+    var input = document.getElementById('rd-input');
+
+    function renderSources(list) {
+      if (!list.length) {
+        srcEl.hidden = true;
+        srcEl.innerHTML = '';
+        return;
+      }
+      srcEl.hidden = false;
+      srcEl.innerHTML =
+        '<p class="demo-src-head">Numbered sources</p>' +
+        list
+          .map(function (x) {
+            return (
+              '<article class="ratedesk-src-card"><span class="ratedesk-src-n">' +
+              x.n +
+              '</span><span><strong>' +
+              x.doc +
+              '</strong><br /><span class="muted small">' +
+              x.page +
+              '</span></span></article>'
+            );
+          })
+          .join('');
+    }
+
+    function renderChart(bars) {
+      if (!bars.length) {
+        chartEl.innerHTML = '<p class="small muted">No chart for this answer.</p>';
+        return;
+      }
+      var max = Math.max.apply(null, bars.map(function (b) { return b.val; }));
+      chartEl.innerHTML = bars
+        .map(function (b) {
+          var h = Math.round((b.val / max) * 100);
+          return (
+            '<div class="ratedesk-bar-row"><span class="ratedesk-bar-label">' +
+            b.label +
+            '</span><div class="ratedesk-bar-track"><div class="ratedesk-bar-fill" style="width:' +
+            h +
+            '%"></div></div><span class="ratedesk-bar-val">₹' +
+            b.val +
+            '</span></div>'
+          );
+        })
+        .join('');
+    }
+
+    function show(key) {
+      var pack = FIXTURES[key] || FIXTURES.refuse;
+      answerEl.innerHTML = '<p>' + pack.text + '</p>';
+      renderSources(pack.sources);
+      renderChart(pack.bars);
+    }
+
+    document.getElementById('rd-chips').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-rd-q]');
+      if (!btn) return;
+      var key = btn.getAttribute('data-rd-q');
+      if (input) input.value = btn.textContent.trim();
+      show(key);
+    });
+
+    document.getElementById('rd-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      show(matchKey(input.value || ''));
+    });
+
+    show('cpvc');
+  })();
+</script>
+
+<style>
+  .ratedesk-mini-block { padding-top: 0; border-top: 1px solid var(--hairline); }
+  .ratedesk-glean {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 56em) {
+    .ratedesk-glean {
+      grid-template-columns: 1fr min(22rem, 34vw);
+      align-items: start;
+    }
+  }
+  .ratedesk-glean-rail { display: grid; gap: 1rem; }
+  .ratedesk-panel {
+    border: 1px solid var(--ink);
+    padding: 1rem 1.1rem;
+    background: var(--paper);
+  }
+  .ratedesk-panel-k {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin: 0 0 0.75rem;
+  }
+  .ratedesk-answer {
+    border: 1px solid var(--hairline);
+    border-left: 4px solid var(--amber);
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    min-height: 4rem;
+  }
+  .ratedesk-answer p { margin: 0; }
+  .ratedesk-sources { margin-bottom: 1rem; }
+  .ratedesk-src-card {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.5rem 0.75rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 0.92rem;
+  }
+  .ratedesk-src-n {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .ratedesk-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem 1rem;
+    margin: 0;
+  }
+  .ratedesk-stats dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-60);
+    margin: 0;
+  }
+  .ratedesk-stats dd {
+    margin: 0.15rem 0 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .ratedesk-bar-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.45rem;
+    font-size: 0.88rem;
+  }
+  .ratedesk-bar-label { font-weight: 600; }
+  .ratedesk-bar-track {
+    height: 0.65rem;
+    background: var(--ink-08);
+    border: 1px solid var(--hairline);
+  }
+  .ratedesk-bar-fill {
+    height: 100%;
+    background: var(--amber);
+  }
+  .ratedesk-bar-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+  }
+  .rd-real-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 56em) {
+    .rd-real-grid { grid-template-columns: 1fr 1fr; }
+    .rd-real-grid article:last-child { grid-column: 1 / -1; }
+  }
+</style>

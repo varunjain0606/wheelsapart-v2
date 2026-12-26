@@ -49,5 +49,12 @@
       { "t": "A plain interface", "d": "Question in, answer out. No training course, no prompt syntax for your staff to learn." },
       { "t": "The score, in writing", "d": "The acceptance score goes into your handover, so a future you can check whether it still holds." }
     ]
+  },
+  "ratedesk": {
+    "href": "/services/ratedesk",
+    "name": "RateDesk",
+    "parent": "S/03",
+    "band": "₹3,00,000 – ₹8,00,000",
+    "timeline": "4 – 8 weeks"
   }
 }
