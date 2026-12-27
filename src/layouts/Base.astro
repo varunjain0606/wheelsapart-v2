@@ -29,7 +29,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const affiliateUrl = import.meta.env.DEV ? 'http://127.0.0.1:4323/' : 'https://affiliate.wheelsapart.com';
 const educationUrl = import.meta.env.DEV ? 'http://127.0.0.1:4324/' : 'https://education.wheelsapart.com';
 const affiliateState = import.meta.env.DEV ? 'Local preview — dated, honest product picks.' : 'Coming soon — dated, honest product picks.';
-const educationState = import.meta.env.DEV ? 'Local preview — free tracks and lesson notes.' : 'Coming soon — free tracks and lesson notes.';
+const educationState = import.meta.env.DEV ? 'Local preview — free tracks and lesson notes.' : 'Free tracks and lesson notes — live now.';
 ---
 <!doctype html>
 <html lang="en-IN" data-intro={intro ? '1' : undefined}>
@@ -121,17 +121,10 @@ const educationState = import.meta.env.DEV ? 'Local preview — free tracks and 
                 <span>{affiliateState}</span>
               </span>
             )}
-            {import.meta.env.DEV ? (
-              <a class="prop-card" href={educationUrl} rel="noopener">
-                <strong>education.wheelsapart.com</strong>
-                <span>{educationState}</span>
-              </a>
-            ) : (
-              <span class="prop-card">
-                <strong>education.wheelsapart.com</strong>
-                <span>{educationState}</span>
-              </span>
-            )}
+            <a class="prop-card" href={educationUrl} rel="noopener">
+              <strong>education.wheelsapart.com</strong>
+              <span>{educationState}</span>
+            </a>
           </nav>
           <nav aria-label="Legal and elsewhere">
             <h3>Legal &amp; elsewhere</h3>
