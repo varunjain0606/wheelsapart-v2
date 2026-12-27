@@ -122,4 +122,20 @@ const steps = [
       </div>
     </div>
   </section>
+
+<style>
+  /* Steps: the shared .step-num is a dot sized for a single digit (main site).
+     This preview labels steps "Step 01", so render the label as a pill instead. */
+  .steps { margin-top: 2.75rem; }
+  .step-num {
+    width: auto; min-width: var(--dot); height: auto; min-height: var(--dot);
+    padding: 0.45rem 0.9rem; border-radius: 999px; white-space: nowrap;
+  }
+  @media (max-width: 48em) {
+    .steps::before, .steps::after { display: none; }
+    .step { padding-left: 0; }
+    .step-num { position: static; margin-bottom: 0.8rem; }
+    .step h3 { padding-top: 0; }
+  }
+</style>
 </Base>
