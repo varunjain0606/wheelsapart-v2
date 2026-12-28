@@ -49,5 +49,22 @@
       { "t": "A plain interface", "d": "Question in, answer out. No training course, no prompt syntax for your staff to learn." },
       { "t": "The score, in writing", "d": "The acceptance score goes into your handover, so a future you can check whether it still holds." }
     ]
+  },
+  "webstore": {
+    "flag": "S/04",
+    "name": "Online storefronts",
+    "href": "/services/webstore",
+    "band": "₹1,50,000 – ₹3,50,000",
+    "timeline": "3 – 5 weeks",
+    "more": "The full storefront page",
+    "lede": "Live stock, honest prices, and every enquiry counted — RFQ, WhatsApp and callback in one dashboard.",
+    "subtopics": [
+      { "t": "Catalogue with live stock", "d": "Products with photographs, specifications and prices in Indian format. Stock status is visible to buyers and changes the moment you update it." },
+      { "t": "Enquiries, counted", "d": "RFQ, WhatsApp and callback enquiries per product, saved to a dashboard with follow-up status. Nothing dies inside a chat thread." },
+      { "t": "Owner dashboard", "d": "Add a product with a photo, edit price and stock inline, see enquiry counts. Your team runs it from a phone; no developer per change." },
+      { "t": "Honest price presentation", "d": "MRP struck through with the percentage off, making-charge breakup in the specifications. “Call for price” only where it is true." },
+      { "t": "Fast on mobile data", "d": "One small server program serves the whole shop. Pages and the hero loop are compressed to budgets, phone-first." },
+      { "t": "Your data, portable", "d": "Catalogue and enquiry list are yours, hosted under your domain. Exported for you at handover, no lock-in to keep them." }
+    ]
   }
 }

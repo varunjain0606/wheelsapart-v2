@@ -18,6 +18,7 @@ interface Props {
   need: string[];
   notDo: string[];
   proof: { href: string; label: string; note: string }[];
+  media?: { src: string; poster?: string; caption?: string };
   jsonLd?: object;
 }
 const p = Astro.props as Props;
@@ -35,7 +36,14 @@ const art = p.path.endsWith('/rag') ? 'rag' : p.path.endsWith('/ai-workflows') ?
           <a class="btn btn-ghost" href="/pricing">See price bands</a>
         </div>
       </div>
-      <ServiceArt kind={art} />
+      {p.media ? (
+        <figure style="margin:0">
+          <video src={p.media.src} poster={p.media.poster} autoplay muted loop playsinline style="width:100%;height:auto;border-radius:16px;border:1px solid #e7dfd2;background:#171310" />
+          {p.media.caption && <figcaption class="small muted" style="margin-top:.6rem">{p.media.caption}</figcaption>}
+        </figure>
+      ) : (
+        <ServiceArt kind={art} />
+      )}
     </div>
   </section>
 

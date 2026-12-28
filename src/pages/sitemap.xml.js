@@ -4,6 +4,7 @@ const paths = [
   '/services/websites',
   '/services/ai-workflows',
   '/services/rag',
+  '/services/webstore',
   '/work',
   '/work/rag-poc',
   '/work/rag-demo',

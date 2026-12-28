@@ -1,0 +1,42 @@
+---
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import services from '../../data/services.json';
+---
+<ServiceDetail
+  title="Online storefronts for Indian SMEs | Wheels Apart"
+  description="A real shop: live stock, honest prices in ₹, RFQ and WhatsApp enquiries counted in your dashboard. From ₹1,50,000; outcome-based pilots for jewellery, hotels and high-value products."
+  path="/services/webstore"
+  h1="Online storefronts"
+  lede="A shop that takes enquiries on WhatsApp and RFQ, shows live stock and honest prices, and counts every lead in a dashboard you own."
+  problemTitle="“We are on Instagram. Orders come on WhatsApp. Nothing is counted.”"
+  problem={[
+    'Enquiries arrive as chat threads. Two weeks later nobody knows which products were asked about, or who promised what price.',
+    'Stock and prices are retyped on every reply. The buyer cannot check what is in stock, so every question costs your team a round-trip.',
+    'There is no follow-up list. The enquiry that does not convert this week is forgotten, not counted.',
+  ]}
+  subtopics={services.webstore.subtopics}
+  price="₹1,50,000 – ₹3,50,000"
+  priceNote="Managed hosting, updates and backups quoted monthly; domain yours"
+  timeline="3 – 5 weeks"
+  media={{
+    src: '/work/webstore-demo.mp4',
+    poster: '/work/webstore-demo-poster.jpg',
+    caption: 'A live customer storefront — catalogue, product enquiries and the owner dashboard behind it. Shared as a recording, not a link, so the catalogue cannot be scraped.',
+  }}
+  need={[
+    'Photographs of your products, or one afternoon to shoot them on a phone.',
+    'Your price list in text or a spreadsheet — even a rough one to start.',
+    'One WhatsApp number your team already answers within shop hours.',
+    'One person who can approve the catalogue before launch.',
+  ]}
+  notDo={[
+    'It will not take card payments in version one. Enquiries first; payment links are added when order volume justifies it.',
+    'It will not guarantee sales. It counts enquiries, follow-ups and conversions so you can see what the shop earns.',
+    'It is not a marketplace account. Your customers, your catalogue, your enquiry list — portable on request.',
+  ]}
+  proof={[
+    { href: '/contact', label: 'Ask for the live demo link', note: 'The demo runs with real stock handling and a working owner dashboard. The link is shared on enquiry, so the catalogue is not scraped by competitors.' },
+    { href: '/work/this-website', label: 'This website, as a case study', note: 'Built to the same budgets the storefront service promises. Read the constraints.' },
+    { href: '/services/websites', label: 'Websites, if you do not sell online yet', note: 'Start with a fast brochure site; add the shop when enquiries justify it.' },
+  ]}
+/>

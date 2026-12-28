@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import services from '../../data/services.json';
 
-const list = [services.websites, services['ai-workflows'], services.rag];
+const list = [services.websites, services.webstore, services['ai-workflows'], services.rag];
 
 const cheapSkips = [
   'Words nobody wrote — placeholder text left in, or copy lifted from a competitor.',
@@ -13,13 +13,13 @@ const cheapSkips = [
 ];
 ---
 <Base
-  title="Services: websites, AI workflows, document search | Wheels Apart"
-  description="Three services for Indian companies of 10–200 staff: websites from ₹75,000, AI workflows from ₹1,50,000, and cited chat over your own data from ₹3,00,000. Each has its own page, band and timeline."
+  title="Services: websites, storefronts, AI workflows, document search | Wheels Apart"
+  description="Four services for Indian companies of 10–200 staff: websites from ₹75,000, online storefronts from ₹1,50,000, AI workflows from ₹1,50,000, and cited chat over your own data from ₹3,00,000. Each has its own page, band and timeline."
   path="/services"
 >
   <section class="page-hero">
     <div class="wrap">
-      <h1>Three services. Stated prices. Stated dates.</h1>
+      <h1>Four services. Stated prices. Stated dates.</h1>
       <p class="lede">No discovery deck, no “synergy” workshop. Each service has its own page: what it costs, how long it takes, every subtopic inside it, and what it will not do.</p>
       <div class="actions">
         <a class="btn" href="/contact">Book a 20-minute call</a>
@@ -65,7 +65,7 @@ const cheapSkips = [
           </div>
           <div class="actions">
             <a class="btn" href="/services/websites">See the website subtopics</a>
-            <a class="btn btn-ghost" href="/pricing">See all three bands</a>
+            <a class="btn btn-ghost" href="/pricing">See all four bands</a>
           </div>
         </div>
       </div>
